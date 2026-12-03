@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #FAF7F2;
+  --champagne: #F5EDD8;
+  --burgundy: #6B1A2A;
+  --burgundy-light: #8B2E42;
+  --gold: #B8914A;
+  --gold-light: #D4A85A;
+  --rose: #C4847A;
+  --espresso: #2C1810;
+  --cream: #F9F4EC;
+  --muted-rose: #E8C4BC;
+  --warm-gray: #8C7B72;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.font-sans-ui {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.text-gold { color: var(--gold); }
+.text-burgundy { color: var(--burgundy); }
+.bg-ivory { background-color: var(--ivory); }
+.bg-champagne { background-color: var(--champagne); }
+.bg-burgundy { background-color: var(--burgundy); }
+.bg-gold { background-color: var(--gold); }
+.border-gold { border-color: var(--gold); }
+.border-burgundy { border-color: var(--burgundy); }
+
+.editorial-serif {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  letter-spacing: -0.02em;
+}
+
+.btn-primary {
+  background-color: var(--burgundy);
+  color: white;
+  padding: 0.875rem 2.5rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.1s;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background-color: var(--burgundy-light);
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.875rem 2.5rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: var(--gold);
+  color: white;
+}
+
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--gold);
+  opacity: 0.4;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
