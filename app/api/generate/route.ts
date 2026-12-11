@@ -21,7 +21,7 @@ function geminiRequest(prompt: string): Promise<string> {
     const req = https.request(
       {
         hostname: 'generativelanguage.googleapis.com',
-        path: `/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        path: `/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${apiKey}`,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
         agent: httpsAgent,
