@@ -1,0 +1,558 @@
+// ── SHRUNGAAR FASHION CATALOGUE ───────────────────────────────────────────
+
+export interface SkinTone {
+  id: string;
+  name: string;
+  hex: string;
+  undertone: 'warm' | 'cool' | 'neutral' | 'golden' | 'olive';
+}
+
+export interface HairStyle {
+  id: string;
+  name: string;
+  category: string;
+  paths: string; // SVG path data
+}
+
+export interface HairColor {
+  id: string;
+  name: string;
+  hex: string;
+}
+
+export interface Garment {
+  id: string;
+  name: string;
+  category: GarmentCategory;
+  subcategory: string;
+  region?: string;
+  occasion?: string[];
+  baseColor: string;
+  accentColor: string;
+  borderColor: string;
+  svgType: GarmentSvgType;
+  description: string;
+  editableRegions: EditableRegion[];
+}
+
+export interface Jewellery {
+  id: string;
+  name: string;
+  category: JewelleryCategory;
+  region?: string;
+  metalColor: string;
+  stoneColor: string;
+  svgType: JewellerySvgType;
+  description: string;
+}
+
+export interface Pattern {
+  id: string;
+  name: string;
+  category: string;
+  svgPatternDef: string;
+}
+
+export type GarmentCategory = 'saree' | 'lehenga' | 'anarkali' | 'suit' | 'kurta' | 'sharara' | 'gown' | 'dress' | 'top' | 'bottom' | 'coord' | 'indo-western';
+export type JewelleryCategory = 'necklace' | 'earring' | 'maangtikka' | 'bangles' | 'ring' | 'waistbelt' | 'payal' | 'nose';
+export type GarmentSvgType = 'saree_nivi' | 'saree_gujarati' | 'saree_maharashtrian' | 'lehenga_aline' | 'lehenga_circular' | 'lehenga_mermaid' | 'anarkali_floor' | 'anarkali_mid' | 'sharara' | 'straight_suit' | 'palazzo_suit' | 'gown_ball' | 'gown_mermaid' | 'dress_midi' | 'dress_maxi' | 'crop_lehenga';
+export type JewellerySvgType = 'choker' | 'princess' | 'rani_haar' | 'layered' | 'temple' | 'kundan' | 'jhumka' | 'chandbali' | 'stud' | 'chandelier' | 'drop' | 'maangtikka_simple' | 'maangtikka_matha_patti' | 'bangle_set' | 'chooda' | 'haath_phool' | 'waist_kamarbandh' | 'payal_simple';
+
+export interface EditableRegion {
+  id: string;
+  label: string;
+  currentColor: string;
+}
+
+// ── SKIN TONES ─────────────────────────────────────────────────────────────
+export const SKIN_TONES: SkinTone[] = [
+  { id: 'porcelain',    name: 'Porcelain Warm',  hex: '#FCEEE3', undertone: 'warm' },
+  { id: 'ivory',        name: 'Light Ivory',      hex: '#F5DFC8', undertone: 'warm' },
+  { id: 'fair_golden',  name: 'Fair Golden',      hex: '#EDD0A8', undertone: 'golden' },
+  { id: 'wheatish',     name: 'Wheatish',         hex: '#D4A87A', undertone: 'warm' },
+  { id: 'warm_wheat',   name: 'Warm Wheatish',    hex: '#C49060', undertone: 'golden' },
+  { id: 'olive',        name: 'Olive',            hex: '#B8864E', undertone: 'olive' },
+  { id: 'honey',        name: 'Honey',            hex: '#A67540', undertone: 'golden' },
+  { id: 'caramel',      name: 'Caramel',          hex: '#956035', undertone: 'warm' },
+  { id: 'golden_brown', name: 'Golden Brown',     hex: '#7E4E2C', undertone: 'golden' },
+  { id: 'medium_brown', name: 'Medium Brown',     hex: '#6B3D22', undertone: 'neutral' },
+  { id: 'deep_brown',   name: 'Deep Brown',       hex: '#4A2515', undertone: 'cool' },
+  { id: 'espresso',     name: 'Rich Espresso',    hex: '#2E1508', undertone: 'cool' },
+];
+
+// ── HAIR COLORS ────────────────────────────────────────────────────────────
+export const HAIR_COLORS: HairColor[] = [
+  { id: 'natural_black',  name: 'Natural Black',       hex: '#1A1008' },
+  { id: 'soft_black',     name: 'Soft Black',           hex: '#2C2015' },
+  { id: 'dark_brown',     name: 'Dark Brown',           hex: '#3D2410' },
+  { id: 'chocolate',      name: 'Chocolate Brown',      hex: '#5C3317' },
+  { id: 'chestnut',       name: 'Chestnut',             hex: '#7B4428' },
+  { id: 'auburn',         name: 'Auburn',               hex: '#8B3A2A' },
+  { id: 'burgundy',       name: 'Burgundy',             hex: '#6B1F3A' },
+  { id: 'copper',         name: 'Copper',               hex: '#B55A30' },
+  { id: 'caramel',        name: 'Caramel Highlights',   hex: '#A07040' },
+  { id: 'honey',          name: 'Honey Highlights',     hex: '#B08040' },
+  { id: 'ash_brown',      name: 'Ash Brown',            hex: '#7A6355' },
+];
+
+// ── GARMENT CATALOGUE ──────────────────────────────────────────────────────
+export const GARMENTS: Garment[] = [
+  // SAREES
+  {
+    id: 'banarasi_bridal',
+    name: 'Royal Banarasi',
+    category: 'saree',
+    subcategory: 'Banarasi Silk',
+    region: 'North Indian',
+    occasion: ['wedding', 'reception'],
+    baseColor: '#B22222',
+    accentColor: '#C5962D',
+    borderColor: '#8B0000',
+    svgType: 'saree_nivi',
+    description: 'Crimson Banarasi silk with intricate gold zari weave and brocade motifs',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#B22222' },
+      { id: 'border', label: 'Border', currentColor: '#8B0000' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#8B0000' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
+      { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'kanjeevaram_silk',
+    name: 'Kanjeevaram Elegance',
+    category: 'saree',
+    subcategory: 'Kanjeevaram Silk',
+    region: 'South Indian',
+    occasion: ['wedding', 'sangeet'],
+    baseColor: '#3B0764',
+    accentColor: '#C5962D',
+    borderColor: '#1E0338',
+    svgType: 'saree_nivi',
+    description: 'Deep purple Kanjeevaram silk with temple motifs and golden border',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#3B0764' },
+      { id: 'border', label: 'Border', currentColor: '#1E0338' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#4A0080' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
+      { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'paithani_maharashtrian',
+    name: 'Paithani Nauvari',
+    category: 'saree',
+    subcategory: 'Paithani Silk',
+    region: 'Maharashtrian',
+    occasion: ['wedding', 'festival'],
+    baseColor: '#1A5C45',
+    accentColor: '#C5962D',
+    borderColor: '#0E3828',
+    svgType: 'saree_maharashtrian',
+    description: 'Green Paithani silk with peacock motifs, draped in nauvari style',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#1A5C45' },
+      { id: 'border', label: 'Border', currentColor: '#0E3828' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#B22222' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
+      { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'bengali_banarasi',
+    name: 'Bengali Bou Shaj',
+    category: 'saree',
+    subcategory: 'Banarasi Silk',
+    region: 'Bengali',
+    occasion: ['wedding'],
+    baseColor: '#CC2200',
+    accentColor: '#FFFFFF',
+    borderColor: '#CC2200',
+    svgType: 'saree_nivi',
+    description: 'Red and white Banarasi saree with shankha-pola inspired palette',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#CC2200' },
+      { id: 'border', label: 'Border', currentColor: '#8B0000' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#CC2200' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#FFFFFF' },
+      { id: 'zari', label: 'Gold Work', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'bandhani_gujarati',
+    name: 'Bandhani Silk',
+    category: 'saree',
+    subcategory: 'Bandhani',
+    region: 'Gujarati',
+    occasion: ['festival', 'sangeet'],
+    baseColor: '#FF6B35',
+    accentColor: '#FFD700',
+    borderColor: '#CC3300',
+    svgType: 'saree_gujarati',
+    description: 'Vibrant bandhani silk with traditional tie-dye dots and gold border',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#FF6B35' },
+      { id: 'border', label: 'Border', currentColor: '#CC3300' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#FFD700' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#3B0764' },
+      { id: 'zari', label: 'Gold Work', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'chikankari_lucknowi',
+    name: 'Chikankari Georgette',
+    category: 'saree',
+    subcategory: 'Chikankari',
+    region: 'North Indian',
+    occasion: ['party', 'formal'],
+    baseColor: '#F8F0E8',
+    accentColor: '#C5962D',
+    borderColor: '#E0D0C0',
+    svgType: 'saree_nivi',
+    description: 'Ivory georgette with delicate chikankari hand embroidery',
+    editableRegions: [
+      { id: 'base', label: 'Saree Colour', currentColor: '#F8F0E8' },
+      { id: 'border', label: 'Border', currentColor: '#E0D0C0' },
+      { id: 'pallu', label: 'Pallu', currentColor: '#D4B896' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#6B1F3A' },
+      { id: 'embroidery', label: 'Embroidery', currentColor: '#FFFFFF' },
+    ],
+  },
+
+  // LEHENGAS
+  {
+    id: 'bridal_red_lehenga',
+    name: 'Royal Bridal Lehenga',
+    category: 'lehenga',
+    subcategory: 'Bridal',
+    region: 'North Indian',
+    occasion: ['wedding'],
+    baseColor: '#8B1A1A',
+    accentColor: '#C5962D',
+    borderColor: '#5A0E0E',
+    svgType: 'lehenga_circular',
+    description: 'Crimson bridal lehenga with heavy gold zardozi embroidery and gota patti border',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga', currentColor: '#8B1A1A' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#5A0E0E' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#8B1A1A' },
+      { id: 'border', label: 'Border / Hem', currentColor: '#5A0E0E' },
+      { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'pink_sangeet_lehenga',
+    name: 'Blush Sangeet Lehenga',
+    category: 'lehenga',
+    subcategory: 'Festive',
+    occasion: ['sangeet', 'mehndi'],
+    baseColor: '#E8A0B8',
+    accentColor: '#C5962D',
+    borderColor: '#C06080',
+    svgType: 'lehenga_aline',
+    description: 'Blush pink A-line lehenga with sequin embroidery and organza dupatta',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga', currentColor: '#E8A0B8' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#C06080' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#F0C8D8' },
+      { id: 'border', label: 'Border / Hem', currentColor: '#C06080' },
+      { id: 'sequins', label: 'Sequins', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'emerald_reception_lehenga',
+    name: 'Emerald Reception Lehenga',
+    category: 'lehenga',
+    subcategory: 'Reception',
+    occasion: ['reception', 'engagement'],
+    baseColor: '#1A5C45',
+    accentColor: '#C5962D',
+    borderColor: '#0E3828',
+    svgType: 'lehenga_circular',
+    description: 'Deep emerald velvet lehenga with kundan work and antique gold embroidery',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga', currentColor: '#1A5C45' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#0E3828' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#1A5C45' },
+      { id: 'border', label: 'Border / Hem', currentColor: '#0E3828' },
+      { id: 'kundan', label: 'Kundan / Gold', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'navratri_chaniya_choli',
+    name: 'Navratri Chaniya Choli',
+    category: 'lehenga',
+    subcategory: 'Chaniya Choli',
+    region: 'Gujarati',
+    occasion: ['festival', 'navratri'],
+    baseColor: '#FF6B00',
+    accentColor: '#FFD700',
+    borderColor: '#CC4400',
+    svgType: 'lehenga_circular',
+    description: 'Vibrant orange chaniya choli with mirror work and gota patti',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga', currentColor: '#FF6B00' },
+      { id: 'blouse', label: 'Blouse / Choli', currentColor: '#CC4400' },
+      { id: 'dupatta', label: 'Dupatta / Odhni', currentColor: '#FFD700' },
+      { id: 'mirror', label: 'Mirror Work', currentColor: '#FFFFFF' },
+      { id: 'gota', label: 'Gota Patti', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'mermaid_bridal',
+    name: 'Mermaid Bridal Gown',
+    category: 'lehenga',
+    subcategory: 'Mermaid',
+    occasion: ['reception', 'engagement'],
+    baseColor: '#2D1B2E',
+    accentColor: '#C5962D',
+    borderColor: '#1A0D1E',
+    svgType: 'lehenga_mermaid',
+    description: 'Deep plum mermaid silhouette lehenga with silver threadwork',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga', currentColor: '#2D1B2E' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#1A0D1E' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#3D2F4E' },
+      { id: 'border', label: 'Border', currentColor: '#1A0D1E' },
+      { id: 'embroidery', label: 'Silver Work', currentColor: '#C0C0C0' },
+    ],
+  },
+
+  // ANARKALIS
+  {
+    id: 'floorlength_anarkali',
+    name: 'Floor-Length Anarkali',
+    category: 'anarkali',
+    subcategory: 'Bridal Anarkali',
+    occasion: ['engagement', 'reception', 'party'],
+    baseColor: '#6B1F3A',
+    accentColor: '#C5962D',
+    borderColor: '#3D0F20',
+    svgType: 'anarkali_floor',
+    description: 'Regal burgundy floor-length anarkali with zari embroidery and churidar',
+    editableRegions: [
+      { id: 'kurta', label: 'Anarkali', currentColor: '#6B1F3A' },
+      { id: 'churidar', label: 'Churidar', currentColor: '#3D0F20' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#6B1F3A' },
+      { id: 'border', label: 'Border', currentColor: '#3D0F20' },
+      { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'angrakha_anarkali',
+    name: 'Angrakha Anarkali',
+    category: 'anarkali',
+    subcategory: 'Festive',
+    occasion: ['festival', 'sangeet', 'party'],
+    baseColor: '#1A5C45',
+    accentColor: '#C5962D',
+    borderColor: '#0E3828',
+    svgType: 'anarkali_mid',
+    description: 'Emerald green angrakha-style anarkali with block print detailing',
+    editableRegions: [
+      { id: 'kurta', label: 'Anarkali', currentColor: '#1A5C45' },
+      { id: 'churidar', label: 'Churidar', currentColor: '#0E3828' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#B8860B' },
+      { id: 'border', label: 'Border', currentColor: '#0E3828' },
+      { id: 'print', label: 'Block Print', currentColor: '#C5962D' },
+    ],
+  },
+
+  // SUITS
+  {
+    id: 'straight_cut_suit',
+    name: 'Straight Kurta Set',
+    category: 'suit',
+    subcategory: 'Straight Cut',
+    occasion: ['office', 'casual', 'family'],
+    baseColor: '#3D1F47',
+    accentColor: '#C5962D',
+    borderColor: '#2A1430',
+    svgType: 'straight_suit',
+    description: 'Elegant straight-cut kurta with palazzo and chiffon dupatta',
+    editableRegions: [
+      { id: 'kurta', label: 'Kurta', currentColor: '#3D1F47' },
+      { id: 'palazzo', label: 'Palazzo', currentColor: '#2A1430' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#C5962D' },
+      { id: 'border', label: 'Border', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'palazzo_suit',
+    name: 'Palazzo Suit',
+    category: 'suit',
+    subcategory: 'Palazzo',
+    occasion: ['office', 'casual', 'party'],
+    baseColor: '#B8860B',
+    accentColor: '#FAF6EE',
+    borderColor: '#8B6508',
+    svgType: 'palazzo_suit',
+    description: 'Mustard yellow palazzo suit with mirror work and printed dupatta',
+    editableRegions: [
+      { id: 'kurta', label: 'Kurta', currentColor: '#B8860B' },
+      { id: 'palazzo', label: 'Palazzo', currentColor: '#B8860B' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#FAF6EE' },
+      { id: 'mirror', label: 'Mirror Work', currentColor: '#C5962D' },
+    ],
+  },
+
+  // SHARARA
+  {
+    id: 'sharara_set',
+    name: 'Bridal Sharara Set',
+    category: 'sharara',
+    subcategory: 'Sharara',
+    region: 'North Indian',
+    occasion: ['mehndi', 'sangeet', 'engagement'],
+    baseColor: '#FF9933',
+    accentColor: '#C5962D',
+    borderColor: '#CC6600',
+    svgType: 'sharara',
+    description: 'Saffron sharara set with gota patti work and organza dupatta',
+    editableRegions: [
+      { id: 'kurta', label: 'Kurti / Top', currentColor: '#FF9933' },
+      { id: 'sharara', label: 'Sharara', currentColor: '#FF9933' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#C5962D' },
+      { id: 'gota', label: 'Gota Patti', currentColor: '#FFD700' },
+    ],
+  },
+
+  // WESTERN / INDO-WESTERN
+  {
+    id: 'ball_gown',
+    name: 'Princess Ball Gown',
+    category: 'gown',
+    subcategory: 'Ball Gown',
+    occasion: ['reception', 'party', 'formal'],
+    baseColor: '#2D1B2E',
+    accentColor: '#C5962D',
+    borderColor: '#1A0D1E',
+    svgType: 'gown_ball',
+    description: 'Midnight plum ball gown with crystal embellishments and voluminous skirt',
+    editableRegions: [
+      { id: 'bodice', label: 'Bodice', currentColor: '#2D1B2E' },
+      { id: 'skirt', label: 'Skirt', currentColor: '#3D2F4E' },
+      { id: 'embellishments', label: 'Crystals', currentColor: '#C5962D' },
+      { id: 'waist', label: 'Waist Detail', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'mermaid_gown',
+    name: 'Mermaid Evening Gown',
+    category: 'gown',
+    subcategory: 'Mermaid Gown',
+    occasion: ['reception', 'party', 'formal'],
+    baseColor: '#1A5C45',
+    accentColor: '#C5962D',
+    borderColor: '#0E3828',
+    svgType: 'gown_mermaid',
+    description: 'Emerald mermaid gown with floral lace overlay and train',
+    editableRegions: [
+      { id: 'base', label: 'Gown', currentColor: '#1A5C45' },
+      { id: 'lace', label: 'Lace Overlay', currentColor: '#1E6B50' },
+      { id: 'embellishments', label: 'Embellishments', currentColor: '#C5962D' },
+    ],
+  },
+  {
+    id: 'crop_lehenga_indowestern',
+    name: 'Indo-Western Crop Lehenga',
+    category: 'indo-western',
+    subcategory: 'Indo-Western',
+    occasion: ['reception', 'party', 'engagement'],
+    baseColor: '#6B1F3A',
+    accentColor: '#C5962D',
+    borderColor: '#3D0F20',
+    svgType: 'crop_lehenga',
+    description: 'Contemporary crop blouse with flared lehenga skirt — fusion silhouette',
+    editableRegions: [
+      { id: 'skirt', label: 'Lehenga Skirt', currentColor: '#6B1F3A' },
+      { id: 'blouse', label: 'Crop Blouse', currentColor: '#3D0F20' },
+      { id: 'border', label: 'Border', currentColor: '#3D0F20' },
+      { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
+    ],
+  },
+];
+
+// ── JEWELLERY CATALOGUE ────────────────────────────────────────────────────
+export const JEWELLERY: Jewellery[] = [
+  // NECKLACES
+  { id: 'kundan_choker',     name: 'Kundan Choker',         category: 'necklace', region: 'Rajasthani', metalColor: '#C5962D', stoneColor: '#E8D5A3', svgType: 'choker',    description: 'Elaborate kundan choker with polki stones and meenakari reverse' },
+  { id: 'temple_necklace',   name: 'Temple Necklace',       category: 'necklace', region: 'South Indian', metalColor: '#B8860B', stoneColor: '#CC0000', svgType: 'temple',   description: 'South Indian temple jewellery with ruby stones and gold lakshmi motif' },
+  { id: 'rani_haar',         name: 'Rani Haar',             category: 'necklace', region: 'North Indian', metalColor: '#C5962D', stoneColor: '#1A5C45', svgType: 'rani_haar', description: 'Long layered gold rani haar with emerald drops and pearl strings' },
+  { id: 'layered_pearl',     name: 'Pearl Layered',         category: 'necklace', metalColor: '#C5962D', stoneColor: '#F5F0E8', svgType: 'layered',   description: 'Three-layer pearl necklace with antique gold spacers' },
+  { id: 'princess_necklace', name: 'Princess Necklace',     category: 'necklace', metalColor: '#C5962D', stoneColor: '#3B0764', svgType: 'princess',  description: 'Classic princess-length necklace with amethyst stones' },
+  { id: 'minimal_gold',      name: 'Minimal Gold Chain',    category: 'necklace', metalColor: '#C5962D', stoneColor: '#C5962D', svgType: 'choker',    description: 'Delicate minimal gold chain with small pendant' },
+
+  // EARRINGS
+  { id: 'jhumka_classic',    name: 'Classic Jhumka',        category: 'earring', region: 'North Indian', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'jhumka',     description: 'Traditional bell-shaped jhumka with ruby insets and pearl drops' },
+  { id: 'chandbali',         name: 'Chandbali',             category: 'earring', region: 'Mughal',       metalColor: '#C5962D', stoneColor: '#1A5C45', svgType: 'chandbali',  description: 'Crescent moon chandbali with emerald stones and pearl tassels' },
+  { id: 'temple_earring',    name: 'Temple Earring',        category: 'earring', region: 'South Indian', metalColor: '#B8860B', stoneColor: '#CC0000', svgType: 'chandelier', description: 'South Indian temple earring with lakshmi motif and ruby accents' },
+  { id: 'kundan_drop',       name: 'Kundan Drop',           category: 'earring', region: 'Rajasthani',   metalColor: '#C5962D', stoneColor: '#E8D5A3', svgType: 'drop',       description: 'Long kundan drop earrings with polki stones and pearl ends' },
+  { id: 'pearl_stud',        name: 'Pearl Stud',            category: 'earring', metalColor: '#C5962D', stoneColor: '#F5F0E8', svgType: 'stud',       description: 'Classic pearl stud earrings with gold setting' },
+  { id: 'modern_hoop',       name: 'Statement Hoop',        category: 'earring', metalColor: '#C5962D', stoneColor: '#C5962D', svgType: 'stud',       description: 'Contemporary gold hoops with diamond-cut finish' },
+
+  // MAANG TIKKA
+  { id: 'maangtikka_simple', name: 'Classic Maang Tikka',  category: 'maangtikka', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'maangtikka_simple',    description: 'Classic maang tikka with ruby centre and pearl chain' },
+  { id: 'matha_patti',       name: 'Matha Patti',          category: 'maangtikka', region: 'North Indian', metalColor: '#C5962D', stoneColor: '#1A5C45', svgType: 'maangtikka_matha_patti', description: 'Full matha patti forehead ornament with emerald stones' },
+
+  // BANGLES
+  { id: 'gold_bangles',      name: 'Gold Bangles Set',     category: 'bangles', metalColor: '#C5962D', stoneColor: '#C5962D', svgType: 'bangle_set', description: 'Set of 6 classic gold bangles' },
+  { id: 'kundan_bangles',    name: 'Kundan Bangles',       category: 'bangles', region: 'Rajasthani', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'bangle_set', description: 'Kundan-studded bangles with ruby and emerald stones' },
+  { id: 'chooda_bridal',     name: 'Bridal Chooda',        category: 'bangles', region: 'Punjabi', metalColor: '#CC0000', stoneColor: '#CC0000', svgType: 'chooda', description: 'Red and ivory bridal chooda set' },
+
+  // WAIST
+  { id: 'kamarbandh',        name: 'Kamarbandh',           category: 'waistbelt', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'waist_kamarbandh', description: 'Intricate gold waist belt with kundan and pearl drops' },
+
+  // PAYAL
+  { id: 'payal_simple',      name: 'Silver Payal',         category: 'payal', metalColor: '#C0C0C0', stoneColor: '#C0C0C0', svgType: 'payal_simple', description: 'Delicate silver anklets with small bells' },
+];
+
+// ── OCCASIONS ──────────────────────────────────────────────────────────────
+export const OCCASIONS = [
+  { id: 'wedding',    label: 'Wedding Ceremony',  icon: '◈', color: '#8B1A1A' },
+  { id: 'reception',  label: 'Reception',         icon: '◇', color: '#2D1B2E' },
+  { id: 'sangeet',    label: 'Sangeet',           icon: '◉', color: '#6B1F3A' },
+  { id: 'mehndi',     label: 'Mehndi',            icon: '◈', color: '#1A5C45' },
+  { id: 'haldi',      label: 'Haldi',             icon: '◇', color: '#B8860B' },
+  { id: 'engagement', label: 'Engagement',        icon: '◉', color: '#3B0764' },
+  { id: 'festival',   label: 'Festival',          icon: '◈', color: '#CC6600' },
+  { id: 'navratri',   label: 'Navratri',          icon: '◇', color: '#FF6B00' },
+  { id: 'party',      label: 'Party / Cocktail',  icon: '◉', color: '#1A0D1E' },
+  { id: 'office',     label: 'Office / Formal',   icon: '◈', color: '#2A1430' },
+  { id: 'casual',     label: 'Casual / Everyday', icon: '◇', color: '#5C3317' },
+  { id: 'formal',     label: 'Formal Event',      icon: '◉', color: '#0E3828' },
+];
+
+// ── PATTERNS ───────────────────────────────────────────────────────────────
+export const PATTERNS = [
+  { id: 'floral_mughal',   name: 'Mughal Floral',    category: 'Traditional' },
+  { id: 'paisley_classic', name: 'Classic Paisley',  category: 'Traditional' },
+  { id: 'bandhani_dots',   name: 'Bandhani Dots',    category: 'Traditional' },
+  { id: 'ajrakh_geo',      name: 'Ajrakh Geometric', category: 'Traditional' },
+  { id: 'kalamkari',       name: 'Kalamkari',        category: 'Traditional' },
+  { id: 'buta_motif',      name: 'Buta Motif',       category: 'Traditional' },
+  { id: 'geometric_mod',   name: 'Modern Geometric', category: 'Contemporary' },
+  { id: 'minimal_stripe',  name: 'Minimal Stripe',   category: 'Contemporary' },
+  { id: 'abstract_print',  name: 'Abstract Print',   category: 'Contemporary' },
+  { id: 'solid',           name: 'Solid',            category: 'Basic' },
+];
+
+// ── CATEGORY DISPLAY CONFIG ────────────────────────────────────────────────
+export const GARMENT_CATEGORIES = [
+  { id: 'saree',        label: 'Sarees',         icon: '𝑺' },
+  { id: 'lehenga',      label: 'Lehengas',       icon: '𝑳' },
+  { id: 'anarkali',     label: 'Anarkalis',      icon: '𝑨' },
+  { id: 'suit',         label: 'Suits',          icon: '𝑲' },
+  { id: 'sharara',      label: 'Sharara',        icon: '𝑺𝑯' },
+  { id: 'gown',         label: 'Gowns',          icon: '𝑮' },
+  { id: 'indo-western', label: 'Indo-Western',   icon: '𝑰𝑾' },
+];
+
+export const JEWELLERY_CATEGORIES = [
+  { id: 'necklace',    label: 'Necklaces',       icon: '◎' },
+  { id: 'earring',     label: 'Earrings',        icon: '◑' },
+  { id: 'maangtikka',  label: 'Head Jewellery',  icon: '◈' },
+  { id: 'bangles',     label: 'Bangles',         icon: '◉' },
+  { id: 'waistbelt',   label: 'Waist Belt',      icon: '◇' },
+  { id: 'payal',       label: 'Payal',           icon: '◌' },
+];
