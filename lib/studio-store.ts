@@ -21,6 +21,7 @@ export interface ModelConfig {
   hairHex: string;
   hairStyleId: string;
   poseId: string;
+  morphTargets: Record<string, number>;
 }
 
 export interface GarmentConfig {
@@ -65,6 +66,7 @@ export interface StudioState {
   selectJewellery: (j: Jewellery) => void;
   updateJewelleryColor: (category: string, field: string, color: string) => void;
   removeJewellery: (category: string) => void;
+  setMorphTarget: (key: string, value: number) => void;
   setActiveTab: (tab: StudioTab) => void;
   setActiveGarmentCategory: (cat: string) => void;
   setActiveJewelleryCategory: (cat: string) => void;
@@ -82,6 +84,7 @@ const DEFAULT_MODEL: ModelConfig = {
   hairHex: '#1A1008',
   hairStyleId: 'long_straight',
   poseId: 'neutral',
+  morphTargets: {},
 };
 
 const DEFAULT_JEWELLERY: JewelleryConfig = {
@@ -117,6 +120,9 @@ export const useStudioStore = create<StudioState>()(
 
       setPose: (id) =>
         set(s => ({ model: { ...s.model, poseId: id } })),
+
+      setMorphTarget: (key, value) =>
+        set(s => ({ model: { ...s.model, morphTargets: { ...s.model.morphTargets, [key]: value } } })),
 
       selectGarment: (garment) => {
         const colors: Record<string, string> = {};

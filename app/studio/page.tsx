@@ -1,13 +1,17 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import ShrungaarModel from '@/components/model/ShrungaarModel';
+import dynamic from 'next/dynamic';
 import { useStudioStore, type StudioState } from '@/lib/studio-store';
 import {
   SKIN_TONES, HAIR_COLORS, GARMENTS, JEWELLERY, PATTERNS,
   GARMENT_CATEGORIES, JEWELLERY_CATEGORIES,
   type Garment,
 } from '@/lib/catalogue';
+import type { CameraPreset } from '@/components/viewer/ModelViewer';
+
+// Three.js canvas cannot SSR — load client-only
+const ModelViewer = dynamic(() => import('@/components/viewer/ModelViewer'), { ssr: false });
 
 export default function StudioPage() {
   return (
@@ -24,8 +28,8 @@ function StudioInner() {
   const [saveOccasion, setSaveOccasion] = useState('');
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('fullBody');
 
-  // Apply deep-link params on mount
   useEffect(() => {
     const garmentId = params.get('garment');
     if (garmentId) {
@@ -73,22 +77,23 @@ function StudioInner() {
         </div>
       </aside>
 
-      {/* ── CENTER: Model ─────────────────────────────────────────────────── */}
+      {/* ── CENTER: 3D Viewer ─────────────────────────────────────────────── */}
       <section className="studio-center">
         <div className="studio-model-wrapper">
-          <ShrungaarModel
-            model={store.model}
-            garment={store.garment}
-            jewellery={store.jewellery}
-            scale={1}
+          <ModelViewer
+            store={{
+              model: store.model,
+              garment: store.garment,
+              jewellery: store.jewellery,
+            }}
+            cameraPreset={cameraPreset}
+            onPresetChange={setCameraPreset}
+            baseModelReady={false}
           />
         </div>
 
         <div className="studio-center-actions">
-          <button
-            className="btn-gold"
-            onClick={() => setShowSaveDialog(true)}
-          >
+          <button className="btn-gold" onClick={() => setShowSaveDialog(true)}>
             Save Look
           </button>
           <a href="/lookbook" className="btn-outline">
@@ -133,7 +138,10 @@ function StudioInner() {
           <h4 className="studio-right-heading">Current Look</h4>
           {activeGarment ? (
             <div className="current-garment-card">
-              <div className="current-garment-swatch" style={{ background: store.garment?.colors.base ?? store.garment?.colors.skirt ?? activeGarment.baseColor }} />
+              <div
+                className="current-garment-swatch"
+                style={{ background: store.garment?.colors.base ?? store.garment?.colors.skirt ?? activeGarment.baseColor }}
+              />
               <div>
                 <p className="current-garment-name">{activeGarment.name}</p>
                 <p className="current-garment-sub">{activeGarment.subcategory}</p>
@@ -167,11 +175,46 @@ function StudioInner() {
           </div>
         )}
 
-        {/* Active jewellery */}
+        {/* Jewellery colour editor */}
+        {(store.jewellery.necklaceId || store.jewellery.earringId) && (
+          <div className="studio-right-section">
+            <h4 className="studio-right-heading">Jewellery Colours</h4>
+            <div className="color-editor">
+              <div className="color-row">
+                <label className="color-row-label">Metal</label>
+                <input
+                  type="color"
+                  className="color-picker"
+                  value={store.jewellery.necklaceColors.metal}
+                  onChange={e => {
+                    store.updateJewelleryColor('necklace', 'metal', e.target.value);
+                    store.updateJewelleryColor('earring', 'metal', e.target.value);
+                  }}
+                />
+                <span className="color-row-hex">{store.jewellery.necklaceColors.metal.toUpperCase()}</span>
+              </div>
+              <div className="color-row">
+                <label className="color-row-label">Stone</label>
+                <input
+                  type="color"
+                  className="color-picker"
+                  value={store.jewellery.necklaceColors.stone}
+                  onChange={e => {
+                    store.updateJewelleryColor('necklace', 'stone', e.target.value);
+                    store.updateJewelleryColor('earring', 'stone', e.target.value);
+                  }}
+                />
+                <span className="color-row-hex">{store.jewellery.necklaceColors.stone.toUpperCase()}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Active jewellery summary */}
         <div className="studio-right-section">
           <h4 className="studio-right-heading">Jewellery</h4>
           <div className="jewellery-summary">
-            {(['necklace','earring','maangtikka','bangles'] as const).map(cat => {
+            {(['necklace', 'earring', 'maangtikka', 'bangles'] as const).map(cat => {
               const id = store.jewellery[`${cat}Id` as keyof typeof store.jewellery] as string | null;
               const piece = id ? JEWELLERY.find(j => j.id === id) : null;
               return (
@@ -179,10 +222,7 @@ function StudioInner() {
                   <span className="jewellery-summary-cat">{cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
                   <span className="jewellery-summary-name">{piece ? piece.name : '—'}</span>
                   {piece && (
-                    <button
-                      className="jewellery-remove-btn"
-                      onClick={() => store.removeJewellery(cat)}
-                    >×</button>
+                    <button className="jewellery-remove-btn" onClick={() => store.removeJewellery(cat)}>×</button>
                   )}
                 </div>
               );
@@ -252,13 +292,7 @@ function ModelPanel({ store }: { store: StudioState }) {
 }
 
 // ── GARMENT PANEL ──────────────────────────────────────────────────────────
-function GarmentPanel({
-  store,
-  activeGarment,
-}: {
-  store: StudioState;
-  activeGarment: Garment | undefined;
-}) {
+function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarment: Garment | undefined }) {
   const filtered = GARMENTS.filter(g => g.category === store.activeGarmentCategory);
 
   return (
@@ -352,21 +386,48 @@ function JewelleryPanel({ store }: { store: StudioState }) {
   );
 }
 
-// ── BEAUTY PANEL ───────────────────────────────────────────────────────────
+// ── BEAUTY PANEL — morph sliders + hairstyle ───────────────────────────────
+const MORPH_GROUPS = [
+  {
+    label: 'Face Shape',
+    morphs: [
+      { key: 'face_round',   label: 'Round Face' },
+      { key: 'face_oval',    label: 'Oval Face' },
+      { key: 'face_heart',   label: 'Heart Face' },
+      { key: 'eyes_larger',  label: 'Eye Size' },
+      { key: 'eyes_almond',  label: 'Almond Eyes' },
+      { key: 'nose_broad',   label: 'Nose Width' },
+      { key: 'lips_fuller',  label: 'Lip Fullness' },
+      { key: 'cheeks_high',  label: 'Cheekbones' },
+    ],
+  },
+  {
+    label: 'Body',
+    morphs: [
+      { key: 'shoulders_broad', label: 'Shoulders' },
+      { key: 'waist_narrow',    label: 'Waist (narrower)' },
+      { key: 'hips_wider',      label: 'Hip Width' },
+      { key: 'bust_larger',     label: 'Bust' },
+      { key: 'legs_longer',     label: 'Leg Length' },
+    ],
+  },
+];
+
+const HAIR_STYLES = [
+  { id: 'long_straight', label: 'Long Straight' },
+  { id: 'long_wavy',     label: 'Long Wavy' },
+  { id: 'bun_low',       label: 'Low Bun' },
+  { id: 'bun_high',      label: 'High Bun' },
+  { id: 'braid_single',  label: 'Single Braid' },
+  { id: 'half_up',       label: 'Half-Up' },
+];
+
 function BeautyPanel({ store }: { store: StudioState }) {
-  const hairStyles = [
-    { id: 'long_straight', label: 'Long Straight' },
-    { id: 'long_wavy',     label: 'Long Wavy' },
-    { id: 'bun_low',       label: 'Low Bun' },
-    { id: 'bun_high',      label: 'High Bun' },
-    { id: 'braid_single',  label: 'Single Braid' },
-    { id: 'half_up',       label: 'Half-Up' },
-  ];
   return (
     <div className="panel-section">
       <h3 className="panel-section-title">Hairstyle</h3>
       <div className="hair-style-grid">
-        {hairStyles.map(hs => (
+        {HAIR_STYLES.map(hs => (
           <button
             key={hs.id}
             className={`chip${store.model.hairStyleId === hs.id ? ' active' : ''}`}
@@ -389,13 +450,40 @@ function BeautyPanel({ store }: { store: StudioState }) {
           />
         ))}
       </div>
+
+      {/* Morph target sliders — active once 3D base mesh is loaded */}
+      {MORPH_GROUPS.map(group => (
+        <div key={group.label}>
+          <h3 className="panel-section-title">{group.label}</h3>
+          <div className="morph-sliders">
+            {group.morphs.map(m => {
+              const val = store.model.morphTargets[m.key] ?? 0;
+              return (
+                <div key={m.key} className="morph-row">
+                  <label className="morph-label">{m.label}</label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={val}
+                    className="morph-slider"
+                    onChange={e => store.setMorphTarget(m.key, parseFloat(e.target.value))}
+                  />
+                  <span className="morph-val">{Math.round(val * 100)}%</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
 
 const TAB_LABELS: Record<string, string> = {
-  model: 'My Model',
-  garment: 'Garments',
+  model:     'My Model',
+  garment:   'Garments',
   jewellery: 'Jewellery',
-  beauty: 'Beauty',
+  beauty:    'Beauty',
 };
