@@ -23,9 +23,10 @@ const CAMERA_PRESETS: Record<CameraPreset, {
   fov: number;
 }> = {
   // Model is Mixamo-rigged, 1.66m tall, feet at y=0, head top at y≈1.66
-  fullBody:   { position: [0, 0.83, 2.8],  target: [0, 0.83, 0], fov: 42 },
-  upperBody:  { position: [0, 1.35, 1.4],  target: [0, 1.35, 0], fov: 36 },
-  faceDetail: { position: [0, 1.52, 0.75], target: [0, 1.52, 0], fov: 26 },
+  // T-pose arm span ~1.6m wide; wider fov and closer Z frames the full figure
+  fullBody:   { position: [0, 0.83, 2.2],  target: [0, 0.83, 0], fov: 55 },
+  upperBody:  { position: [0, 1.35, 1.2],  target: [0, 1.35, 0], fov: 42 },
+  faceDetail: { position: [0, 1.55, 0.6],  target: [0, 1.55, 0], fov: 30 },
 };
 
 // ── Asset paths ───────────────────────────────────────────────────────────
