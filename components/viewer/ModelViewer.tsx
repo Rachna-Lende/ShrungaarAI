@@ -29,10 +29,12 @@ const CAMERA_PRESETS: Record<CameraPreset, {
 };
 
 // ── Asset paths ───────────────────────────────────────────────────────────
-// These paths are populated as real GLB assets are produced via the pipeline.
-// See /asset-pipeline/PIPELINE.md for production workflow.
+// Local paths are served from /public/models/ once Vercel deploys the binary.
+// The CDN fallback (raw.githubusercontent.com) works immediately from GitHub.
+const GITHUB_RAW = 'https://raw.githubusercontent.com/Rachna-Lende/ShrungaarAI/master/public';
+
 const MODEL_PATHS = {
-  baseMesh:  '/models/shrungaar-base.glb',         // Female base mesh (Blender/MPFB)
+  baseMesh:  `${GITHUB_RAW}/models/shrungaar-base.glb`,
   // Garments — slot-based, one active at a time:
   garments: {
     banarasi_bridal:    '/models/garments/banarasi-bridal.glb',
