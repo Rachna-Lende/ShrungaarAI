@@ -88,7 +88,7 @@ function StudioInner() {
             }}
             cameraPreset={cameraPreset}
             onPresetChange={setCameraPreset}
-            baseModelReady={false}
+            baseModelReady={true}
           />
         </div>
 
