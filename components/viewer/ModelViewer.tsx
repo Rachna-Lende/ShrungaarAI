@@ -180,18 +180,20 @@ function BaseMesh({
   const cloned = scene.clone(true);
 
   useEffect(() => {
-    // Convert skin hex to a subtle tint — blended over the texture
-    const tint = new THREE.Color(skinHex);
-    // Pull toward neutral so the texture detail isn't lost
-    const neutral = new THREE.Color('#E8C9A0');
-    const blended = neutral.clone().lerp(tint, 0.45);
-
     cloned.traverse(child => {
       if (child instanceof THREE.SkinnedMesh || child instanceof THREE.Mesh) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
         mats.forEach(mat => {
           if (mat instanceof THREE.MeshStandardMaterial) {
-            mat.color = blended.clone();
+            if (!mat.map) {
+              // Tint only untextured materials with the skin color
+              const tint = new THREE.Color(skinHex);
+              const neutral = new THREE.Color('#E8C9A0');
+              mat.color = neutral.clone().lerp(tint, 0.45);
+            } else {
+              // Reset textured materials to white so the texture shows naturally
+              mat.color.set('#ffffff');
+            }
             mat.needsUpdate = true;
           }
         });
