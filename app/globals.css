@@ -343,7 +343,7 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 }
 
 .studio-left  { overflow-y: auto; border-right: 1px solid var(--border); }
-.studio-center { overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--ivory-dk) 0%, var(--ivory) 100%); position: relative; }
+.studio-center { overflow: hidden; display: flex; flex-direction: column; align-items: stretch; background: linear-gradient(160deg, var(--ivory-dk) 0%, var(--ivory) 100%); position: relative; }
 .studio-right { overflow-y: auto; border-left: 1px solid var(--border); }
 
 /* ── GARMENT GRID ────────────────────────────────────── */
@@ -562,12 +562,14 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 /* ── STUDIO CENTER ────────────────────────────────────── */
 .studio-model-wrapper {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   flex: 1;
+  min-height: 0;
   padding: 16px;
   overflow: hidden;
 }
+.studio-model-wrapper > * { flex: 1; min-height: 0; }
 .studio-center-actions {
   position: absolute;
   bottom: 20px;
@@ -1080,7 +1082,7 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 .morph-val { font-size: 0.7rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ── Viewer wrapper ─────────────────────────────────────────────────────── */
-.viewer-wrapper { position: relative; width: 100%; height: 100%; background: #0D0A0E; border-radius: var(--radius); overflow: hidden; }
+.viewer-wrapper { position: relative; width: 100%; height: 100%; min-height: 400px; background: #0D0A0E; border-radius: var(--radius); overflow: hidden; }
 .viewer-camera-controls {
   position: absolute; top: 12px; right: 12px; z-index: 10;
   display: flex; gap: 4px; background: rgba(0,0,0,0.5); padding: 4px; border-radius: 6px;
