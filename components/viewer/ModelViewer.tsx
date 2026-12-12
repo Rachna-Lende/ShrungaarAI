@@ -22,9 +22,10 @@ const CAMERA_PRESETS: Record<CameraPreset, {
   target: [number, number, number];
   fov: number;
 }> = {
-  fullBody:  { position: [0, 1.0, 3.2],  target: [0, 1.0, 0],  fov: 45 },
-  upperBody: { position: [0, 1.5, 1.8],  target: [0, 1.5, 0],  fov: 38 },
-  faceDetail:{ position: [0, 1.72, 0.9], target: [0, 1.72, 0], fov: 28 },
+  // Model is Mixamo-rigged, 1.66m tall, feet at y=0, head top at y≈1.66
+  fullBody:   { position: [0, 0.83, 2.8],  target: [0, 0.83, 0], fov: 42 },
+  upperBody:  { position: [0, 1.35, 1.4],  target: [0, 1.35, 0], fov: 36 },
+  faceDetail: { position: [0, 1.52, 0.75], target: [0, 1.52, 0], fov: 26 },
 };
 
 // ── Asset paths ───────────────────────────────────────────────────────────
@@ -158,7 +159,9 @@ function JewelleryMesh({
   return <primitive object={cloned} />;
 }
 
-// ── Base mesh with morph targets ──────────────────────────────────────────
+// ── Base mesh — realistic human model ─────────────────────────────────────
+// Loads the Mixamo-rigged female GLB.  Applies a skin-tone colour multiplier
+// over the diffuse texture so the same geometry works for all skin tones.
 function BaseMesh({
   path,
   skinHex,
@@ -169,31 +172,39 @@ function BaseMesh({
   morphValues: Record<string, number>;
 }) {
   const { scene } = useGLTF(path);
-  const meshRef = useRef<THREE.SkinnedMesh>(null);
+
+  // Clone so multiple instances / HMR don't share the same mutated material
+  const cloned = scene.clone(true);
 
   useEffect(() => {
-    scene.traverse(child => {
-      if (child instanceof THREE.SkinnedMesh) {
-        // Apply skin colour
-        const mat = child.material as THREE.MeshStandardMaterial;
-        if (child.userData.isSkin) {
-          mat.color = new THREE.Color(skinHex);
-          mat.needsUpdate = true;
-        }
-        // Apply morph targets
-        if (child.morphTargetDictionary && child.morphTargetInfluences) {
+    // Convert skin hex to a subtle tint — blended over the texture
+    const tint = new THREE.Color(skinHex);
+    // Pull toward neutral so the texture detail isn't lost
+    const neutral = new THREE.Color('#E8C9A0');
+    const blended = neutral.clone().lerp(tint, 0.45);
+
+    cloned.traverse(child => {
+      if (child instanceof THREE.SkinnedMesh || child instanceof THREE.Mesh) {
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach(mat => {
+          if (mat instanceof THREE.MeshStandardMaterial) {
+            mat.color = blended.clone();
+            mat.needsUpdate = true;
+          }
+        });
+        // Morph targets
+        if (child instanceof THREE.SkinnedMesh &&
+            child.morphTargetDictionary && child.morphTargetInfluences) {
           Object.entries(morphValues).forEach(([key, value]) => {
             const idx = child.morphTargetDictionary![key];
-            if (idx !== undefined) {
-              child.morphTargetInfluences![idx] = value;
-            }
+            if (idx !== undefined) child.morphTargetInfluences![idx] = value;
           });
         }
       }
     });
-  }, [scene, skinHex, morphValues]);
+  }, [cloned, skinHex, morphValues]);
 
-  return <primitive object={scene} />;
+  return <primitive object={cloned} />;
 }
 
 // ── Camera controller ─────────────────────────────────────────────────────
@@ -357,8 +368,12 @@ export default function ModelViewer({
 
       <Canvas
         shadows
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
-        style={{ width: '100%', height: '100%' }}
+        gl={{
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.1,
+        }}
+        style={{ width: '100%', height: '100%', background: '#1A0F1E' }}
       >
         <PerspectiveCamera
           makeDefault
@@ -370,16 +385,21 @@ export default function ModelViewer({
 
         <CameraRig preset={preset} controlsRef={controlsRef} />
 
-        {/* Lighting — editorial fashion studio setup */}
-        <ambientLight intensity={0.4} />
+        {/* Lighting — high fashion editorial: soft key, warm fill, gold rim */}
+        <ambientLight intensity={0.55} color="#FFF5EC" />
         <directionalLight
-          position={[2, 4, 3]}
-          intensity={1.2}
+          position={[1.5, 3.5, 2.5]}
+          intensity={1.4}
           castShadow
           shadow-mapSize={[2048, 2048]}
+          color="#FFFAF5"
         />
-        <directionalLight position={[-2, 3, -2]} intensity={0.4} color="#FFE8D0" />
-        <pointLight position={[0, 2, -1]} intensity={0.3} color="#E8D5A3" />
+        {/* Warm golden fill from left */}
+        <directionalLight position={[-2.5, 2.5, 1]} intensity={0.5} color="#FFD580" />
+        {/* Cool blue rim/hair light from behind */}
+        <directionalLight position={[0, 2.5, -3]} intensity={0.35} color="#C8D8FF" />
+        {/* Soft upfill — simulates studio floor bounce */}
+        <pointLight position={[0, 0.1, 1.2]} intensity={0.2} color="#FFE8C8" />
 
         <Environment preset="studio" />
 
@@ -444,25 +464,28 @@ export default function ModelViewer({
           )}
         </Suspense>
 
-        {/* Ground shadow */}
+        {/* Ground shadow — model feet sit at y=0 */}
         <ContactShadows
-          position={[0, 0, 0]}
-          opacity={0.3}
-          scale={4}
-          blur={2}
-          far={2}
+          position={[0, -0.01, 0]}
+          opacity={0.5}
+          scale={3}
+          blur={2.5}
+          far={1.5}
+          color="#2D1B2E"
         />
 
         <OrbitControls
           ref={controlsRef}
           target={CAMERA_PRESETS[preset].target}
-          minDistance={0.5}
-          maxDistance={6}
-          minPolarAngle={Math.PI * 0.1}
-          maxPolarAngle={Math.PI * 0.9}
+          minDistance={0.4}
+          maxDistance={5.0}
+          minPolarAngle={Math.PI * 0.05}
+          maxPolarAngle={Math.PI * 0.88}
           enablePan={false}
-          dampingFactor={0.08}
+          dampingFactor={0.07}
           enableDamping
+          rotateSpeed={0.6}
+          zoomSpeed={0.8}
         />
       </Canvas>
 
