@@ -1,4 +1,4 @@
-// ── SHRUNGAAR FASHION CATALOGUE ───────────────────────────────────────────
+﻿// â”€â”€ SHRUNGAAR FASHION CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export interface SkinTone {
   id: string;
@@ -20,6 +20,12 @@ export interface HairColor {
   hex: string;
 }
 
+export interface GarmentSize {
+  id: string;
+  label: string;
+  description: string;
+}
+
 export interface Garment {
   id: string;
   name: string;
@@ -33,6 +39,7 @@ export interface Garment {
   svgType: GarmentSvgType;
   description: string;
   editableRegions: EditableRegion[];
+  sizes?: GarmentSize[];
 }
 
 export interface Jewellery {
@@ -64,7 +71,7 @@ export interface EditableRegion {
   currentColor: string;
 }
 
-// ── SKIN TONES ─────────────────────────────────────────────────────────────
+// â”€â”€ SKIN TONES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const SKIN_TONES: SkinTone[] = [
   { id: 'porcelain',    name: 'Porcelain Warm',  hex: '#FCEEE3', undertone: 'warm' },
   { id: 'ivory',        name: 'Light Ivory',      hex: '#F5DFC8', undertone: 'warm' },
@@ -80,7 +87,7 @@ export const SKIN_TONES: SkinTone[] = [
   { id: 'espresso',     name: 'Rich Espresso',    hex: '#2E1508', undertone: 'cool' },
 ];
 
-// ── HAIR COLORS ────────────────────────────────────────────────────────────
+// â”€â”€ HAIR COLORS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const HAIR_COLORS: HairColor[] = [
   { id: 'natural_black',  name: 'Natural Black',       hex: '#1A1008' },
   { id: 'soft_black',     name: 'Soft Black',           hex: '#2C2015' },
@@ -95,7 +102,26 @@ export const HAIR_COLORS: HairColor[] = [
   { id: 'ash_brown',      name: 'Ash Brown',            hex: '#7A6355' },
 ];
 
-// ── GARMENT CATALOGUE ──────────────────────────────────────────────────────
+// â”€â”€ STANDARD SIZES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const STANDARD_SIZES: GarmentSize[] = [
+  { id: 'xs',  label: 'XS', description: 'Bust 32" Â· Waist 26" Â· Hip 36"' },
+  { id: 's',   label: 'S',  description: 'Bust 34" Â· Waist 28" Â· Hip 38"' },
+  { id: 'm',   label: 'M',  description: 'Bust 36" Â· Waist 30" Â· Hip 40"' },
+  { id: 'l',   label: 'L',  description: 'Bust 38" Â· Waist 32" Â· Hip 42"' },
+  { id: 'xl',  label: 'XL', description: 'Bust 40" Â· Waist 34" Â· Hip 44"' },
+  { id: 'xxl', label: 'XXL', description: 'Bust 42" Â· Waist 36" Â· Hip 46"' },
+  { id: 'custom', label: 'Custom', description: 'Tailored to your measurements' },
+];
+
+const SAREE_SIZES: GarmentSize[] = [
+  { id: '5m',   label: '5 Metres',   description: 'Standard length, petite to medium height' },
+  { id: '5.5m', label: '5.5 Metres', description: 'Standard with extra pallu for draping' },
+  { id: '6m',   label: '6 Metres',   description: 'Full length, suits most heights' },
+  { id: '6.5m', label: '6.5 Metres', description: 'Extra length for tall / heavy pleating' },
+  { id: '9m',   label: '9 Metres',   description: 'Nauvari / Maharashtrian style' },
+];
+
+// â”€â”€ GARMENT CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const GARMENTS: Garment[] = [
   // SAREES
   {
@@ -117,6 +143,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
       { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
     ],
+    sizes: SAREE_SIZES,
   },
   {
     id: 'kanjeevaram_silk',
@@ -137,6 +164,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
       { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
     ],
+    sizes: SAREE_SIZES,
   },
   {
     id: 'paithani_maharashtrian',
@@ -157,6 +185,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#C5962D' },
       { id: 'zari', label: 'Zari / Gold Work', currentColor: '#C5962D' },
     ],
+    sizes: SAREE_SIZES,
   },
   {
     id: 'bengali_banarasi',
@@ -177,6 +206,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#FFFFFF' },
       { id: 'zari', label: 'Gold Work', currentColor: '#C5962D' },
     ],
+    sizes: SAREE_SIZES,
   },
   {
     id: 'bandhani_gujarati',
@@ -197,6 +227,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#3B0764' },
       { id: 'zari', label: 'Gold Work', currentColor: '#C5962D' },
     ],
+    sizes: SAREE_SIZES,
   },
   {
     id: 'chikankari_lucknowi',
@@ -217,6 +248,7 @@ export const GARMENTS: Garment[] = [
       { id: 'blouse', label: 'Blouse', currentColor: '#6B1F3A' },
       { id: 'embroidery', label: 'Embroidery', currentColor: '#FFFFFF' },
     ],
+    sizes: SAREE_SIZES,
   },
 
   // LEHENGAS
@@ -239,6 +271,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border / Hem', currentColor: '#5A0E0E' },
       { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'pink_sangeet_lehenga',
@@ -258,6 +291,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border / Hem', currentColor: '#C06080' },
       { id: 'sequins', label: 'Sequins', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'emerald_reception_lehenga',
@@ -277,6 +311,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border / Hem', currentColor: '#0E3828' },
       { id: 'kundan', label: 'Kundan / Gold', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'navratri_chaniya_choli',
@@ -297,6 +332,7 @@ export const GARMENTS: Garment[] = [
       { id: 'mirror', label: 'Mirror Work', currentColor: '#FFFFFF' },
       { id: 'gota', label: 'Gota Patti', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'mermaid_bridal',
@@ -316,6 +352,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border', currentColor: '#1A0D1E' },
       { id: 'embroidery', label: 'Silver Work', currentColor: '#C0C0C0' },
     ],
+    sizes: STANDARD_SIZES,
   },
 
   // ANARKALIS
@@ -337,6 +374,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border', currentColor: '#3D0F20' },
       { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'angrakha_anarkali',
@@ -356,6 +394,7 @@ export const GARMENTS: Garment[] = [
       { id: 'border', label: 'Border', currentColor: '#0E3828' },
       { id: 'print', label: 'Block Print', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
 
   // SUITS
@@ -376,6 +415,7 @@ export const GARMENTS: Garment[] = [
       { id: 'dupatta', label: 'Dupatta', currentColor: '#C5962D' },
       { id: 'border', label: 'Border', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'palazzo_suit',
@@ -394,6 +434,7 @@ export const GARMENTS: Garment[] = [
       { id: 'dupatta', label: 'Dupatta', currentColor: '#FAF6EE' },
       { id: 'mirror', label: 'Mirror Work', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
 
   // SHARARA
@@ -415,6 +456,7 @@ export const GARMENTS: Garment[] = [
       { id: 'dupatta', label: 'Dupatta', currentColor: '#C5962D' },
       { id: 'gota', label: 'Gota Patti', currentColor: '#FFD700' },
     ],
+    sizes: STANDARD_SIZES,
   },
 
   // WESTERN / INDO-WESTERN
@@ -435,6 +477,7 @@ export const GARMENTS: Garment[] = [
       { id: 'embellishments', label: 'Crystals', currentColor: '#C5962D' },
       { id: 'waist', label: 'Waist Detail', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'mermaid_gown',
@@ -452,6 +495,7 @@ export const GARMENTS: Garment[] = [
       { id: 'lace', label: 'Lace Overlay', currentColor: '#1E6B50' },
       { id: 'embellishments', label: 'Embellishments', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
   {
     id: 'crop_lehenga_indowestern',
@@ -463,17 +507,18 @@ export const GARMENTS: Garment[] = [
     accentColor: '#C5962D',
     borderColor: '#3D0F20',
     svgType: 'crop_lehenga',
-    description: 'Contemporary crop blouse with flared lehenga skirt — fusion silhouette',
+    description: 'Contemporary crop blouse with flared lehenga skirt â€” fusion silhouette',
     editableRegions: [
       { id: 'skirt', label: 'Lehenga Skirt', currentColor: '#6B1F3A' },
       { id: 'blouse', label: 'Crop Blouse', currentColor: '#3D0F20' },
       { id: 'border', label: 'Border', currentColor: '#3D0F20' },
       { id: 'embroidery', label: 'Embroidery', currentColor: '#C5962D' },
     ],
+    sizes: STANDARD_SIZES,
   },
 ];
 
-// ── JEWELLERY CATALOGUE ────────────────────────────────────────────────────
+// â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const JEWELLERY: Jewellery[] = [
   // NECKLACES
   { id: 'kundan_choker',     name: 'Kundan Choker',         category: 'necklace', region: 'Rajasthani', metalColor: '#C5962D', stoneColor: '#E8D5A3', svgType: 'choker',    description: 'Elaborate kundan choker with polki stones and meenakari reverse' },
@@ -507,23 +552,23 @@ export const JEWELLERY: Jewellery[] = [
   { id: 'payal_simple',      name: 'Silver Payal',         category: 'payal', metalColor: '#C0C0C0', stoneColor: '#C0C0C0', svgType: 'payal_simple', description: 'Delicate silver anklets with small bells' },
 ];
 
-// ── OCCASIONS ──────────────────────────────────────────────────────────────
+// â”€â”€ OCCASIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const OCCASIONS = [
-  { id: 'wedding',    label: 'Wedding Ceremony',  icon: '◈', color: '#8B1A1A' },
-  { id: 'reception',  label: 'Reception',         icon: '◇', color: '#2D1B2E' },
-  { id: 'sangeet',    label: 'Sangeet',           icon: '◉', color: '#6B1F3A' },
-  { id: 'mehndi',     label: 'Mehndi',            icon: '◈', color: '#1A5C45' },
-  { id: 'haldi',      label: 'Haldi',             icon: '◇', color: '#B8860B' },
-  { id: 'engagement', label: 'Engagement',        icon: '◉', color: '#3B0764' },
-  { id: 'festival',   label: 'Festival',          icon: '◈', color: '#CC6600' },
-  { id: 'navratri',   label: 'Navratri',          icon: '◇', color: '#FF6B00' },
-  { id: 'party',      label: 'Party / Cocktail',  icon: '◉', color: '#1A0D1E' },
-  { id: 'office',     label: 'Office / Formal',   icon: '◈', color: '#2A1430' },
-  { id: 'casual',     label: 'Casual / Everyday', icon: '◇', color: '#5C3317' },
-  { id: 'formal',     label: 'Formal Event',      icon: '◉', color: '#0E3828' },
+  { id: 'wedding',    label: 'Wedding Ceremony',  icon: 'â—ˆ', color: '#8B1A1A' },
+  { id: 'reception',  label: 'Reception',         icon: 'â—‡', color: '#2D1B2E' },
+  { id: 'sangeet',    label: 'Sangeet',           icon: 'â—‰', color: '#6B1F3A' },
+  { id: 'mehndi',     label: 'Mehndi',            icon: 'â—ˆ', color: '#1A5C45' },
+  { id: 'haldi',      label: 'Haldi',             icon: 'â—‡', color: '#B8860B' },
+  { id: 'engagement', label: 'Engagement',        icon: 'â—‰', color: '#3B0764' },
+  { id: 'festival',   label: 'Festival',          icon: 'â—ˆ', color: '#CC6600' },
+  { id: 'navratri',   label: 'Navratri',          icon: 'â—‡', color: '#FF6B00' },
+  { id: 'party',      label: 'Party / Cocktail',  icon: 'â—‰', color: '#1A0D1E' },
+  { id: 'office',     label: 'Office / Formal',   icon: 'â—ˆ', color: '#2A1430' },
+  { id: 'casual',     label: 'Casual / Everyday', icon: 'â—‡', color: '#5C3317' },
+  { id: 'formal',     label: 'Formal Event',      icon: 'â—‰', color: '#0E3828' },
 ];
 
-// ── PATTERNS ───────────────────────────────────────────────────────────────
+// â”€â”€ PATTERNS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const PATTERNS = [
   { id: 'floral_mughal',   name: 'Mughal Floral',    category: 'Traditional' },
   { id: 'paisley_classic', name: 'Classic Paisley',  category: 'Traditional' },
@@ -537,22 +582,23 @@ export const PATTERNS = [
   { id: 'solid',           name: 'Solid',            category: 'Basic' },
 ];
 
-// ── CATEGORY DISPLAY CONFIG ────────────────────────────────────────────────
+// â”€â”€ CATEGORY DISPLAY CONFIG â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const GARMENT_CATEGORIES = [
-  { id: 'saree',        label: 'Sarees',         icon: '𝑺' },
-  { id: 'lehenga',      label: 'Lehengas',       icon: '𝑳' },
-  { id: 'anarkali',     label: 'Anarkalis',      icon: '𝑨' },
-  { id: 'suit',         label: 'Suits',          icon: '𝑲' },
-  { id: 'sharara',      label: 'Sharara',        icon: '𝑺𝑯' },
-  { id: 'gown',         label: 'Gowns',          icon: '𝑮' },
-  { id: 'indo-western', label: 'Indo-Western',   icon: '𝑰𝑾' },
+  { id: 'saree',        label: 'Sarees',         icon: 'ð‘º' },
+  { id: 'lehenga',      label: 'Lehengas',       icon: 'ð‘³' },
+  { id: 'anarkali',     label: 'Anarkalis',      icon: 'ð‘¨' },
+  { id: 'suit',         label: 'Suits',          icon: 'ð‘²' },
+  { id: 'sharara',      label: 'Sharara',        icon: 'ð‘ºð‘¯' },
+  { id: 'gown',         label: 'Gowns',          icon: 'ð‘®' },
+  { id: 'indo-western', label: 'Indo-Western',   icon: 'ð‘°ð‘¾' },
 ];
 
 export const JEWELLERY_CATEGORIES = [
-  { id: 'necklace',    label: 'Necklaces',       icon: '◎' },
-  { id: 'earring',     label: 'Earrings',        icon: '◑' },
-  { id: 'maangtikka',  label: 'Head Jewellery',  icon: '◈' },
-  { id: 'bangles',     label: 'Bangles',         icon: '◉' },
-  { id: 'waistbelt',   label: 'Waist Belt',      icon: '◇' },
-  { id: 'payal',       label: 'Payal',           icon: '◌' },
+  { id: 'necklace',    label: 'Necklaces',       icon: 'â—Ž' },
+  { id: 'earring',     label: 'Earrings',        icon: 'â—‘' },
+  { id: 'maangtikka',  label: 'Head Jewellery',  icon: 'â—ˆ' },
+  { id: 'bangles',     label: 'Bangles',         icon: 'â—‰' },
+  { id: 'waistbelt',   label: 'Waist Belt',      icon: 'â—‡' },
+  { id: 'payal',       label: 'Payal',           icon: 'â—Œ' },
 ];
+

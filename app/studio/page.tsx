@@ -5,7 +5,7 @@ import { useStudioStore, type StudioState } from '@/lib/studio-store';
 import {
   SKIN_TONES, HAIR_COLORS, GARMENTS, JEWELLERY, PATTERNS,
   GARMENT_CATEGORIES, JEWELLERY_CATEGORIES,
-  type Garment,
+  type Garment, type GarmentSize,
 } from '@/lib/catalogue';
 import FashionModelViewer from '@/components/model/FashionModelViewer';
 
@@ -320,6 +320,29 @@ function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarm
           <p className="panel-empty">No garments in this category yet — coming soon!</p>
         )}
       </div>
+
+      {activeGarment?.sizes && activeGarment.sizes.length > 0 && (
+        <div className="size-selector panel-subsection">
+          <h4 className="panel-label">Size</h4>
+          <div className="size-grid">
+            {activeGarment.sizes.map((sz: GarmentSize) => (
+              <button
+                key={sz.id}
+                className={`size-btn${store.garment?.sizeId === sz.id ? ' active' : ''}`}
+                title={sz.description}
+                onClick={() => store.setGarmentSize(sz.id)}
+              >
+                {sz.label}
+              </button>
+            ))}
+          </div>
+          {store.garment?.sizeId && (
+            <p className="size-desc">
+              {activeGarment.sizes.find((s: GarmentSize) => s.id === store.garment?.sizeId)?.description}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

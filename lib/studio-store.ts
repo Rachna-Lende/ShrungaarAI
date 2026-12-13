@@ -28,6 +28,7 @@ export interface GarmentConfig {
   garmentId: string;
   colors: Record<string, string>;
   patternId: string;
+  sizeId: string;
 }
 
 export interface JewelleryConfig {
@@ -62,6 +63,7 @@ export interface StudioState {
   setPose: (id: string) => void;
   selectGarment: (garment: Garment) => void;
   updateGarmentColor: (regionId: string, color: string) => void;
+  setGarmentSize: (sizeId: string) => void;
   setPattern: (patternId: string) => void;
   selectJewellery: (j: Jewellery) => void;
   updateJewelleryColor: (category: string, field: string, color: string) => void;
@@ -127,13 +129,17 @@ export const useStudioStore = create<StudioState>()(
       selectGarment: (garment) => {
         const colors: Record<string, string> = {};
         garment.editableRegions.forEach(r => { colors[r.id] = r.currentColor; });
-        set({ garment: { garmentId: garment.id, colors, patternId: 'solid' } });
+        const defaultSize = garment.sizes?.[2]?.id ?? garment.sizes?.[0]?.id ?? 'm';
+        set({ garment: { garmentId: garment.id, colors, patternId: 'solid', sizeId: defaultSize } });
       },
 
       updateGarmentColor: (regionId, color) =>
         set(s => s.garment
           ? { garment: { ...s.garment, colors: { ...s.garment.colors, [regionId]: color } } }
           : {}),
+
+      setGarmentSize: (sizeId) =>
+        set(s => s.garment ? { garment: { ...s.garment, sizeId } } : {}),
 
       setPattern: (patternId) =>
         set(s => s.garment ? { garment: { ...s.garment, patternId } } : {}),
