@@ -562,14 +562,14 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 /* ── STUDIO CENTER ────────────────────────────────────── */
 .studio-model-wrapper {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: center;
   flex: 1;
   min-height: 0;
   padding: 16px;
   overflow: hidden;
 }
-.studio-model-wrapper > * { flex: 1; min-height: 0; }
+.studio-model-wrapper > svg { flex: 0 0 auto; max-width: 100%; height: auto; }
 .studio-center-actions {
   position: absolute;
   bottom: 20px;

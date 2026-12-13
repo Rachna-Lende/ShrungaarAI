@@ -1,17 +1,13 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import dynamic from 'next/dynamic';
 import { useStudioStore, type StudioState } from '@/lib/studio-store';
 import {
   SKIN_TONES, HAIR_COLORS, GARMENTS, JEWELLERY, PATTERNS,
   GARMENT_CATEGORIES, JEWELLERY_CATEGORIES,
   type Garment,
 } from '@/lib/catalogue';
-import type { CameraPreset } from '@/components/viewer/ModelViewer';
-
-// Three.js canvas cannot SSR — load client-only
-const ModelViewer = dynamic(() => import('@/components/viewer/ModelViewer'), { ssr: false });
+import FashionModelViewer from '@/components/model/FashionModelViewer';
 
 export default function StudioPage() {
   return (
@@ -28,7 +24,6 @@ function StudioInner() {
   const [saveOccasion, setSaveOccasion] = useState('');
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('fullBody');
 
   useEffect(() => {
     const garmentId = params.get('garment');
@@ -80,15 +75,10 @@ function StudioInner() {
       {/* ── CENTER: 3D Viewer ─────────────────────────────────────────────── */}
       <section className="studio-center">
         <div className="studio-model-wrapper">
-          <ModelViewer
-            store={{
-              model: store.model,
-              garment: store.garment,
-              jewellery: store.jewellery,
-            }}
-            cameraPreset={cameraPreset}
-            onPresetChange={setCameraPreset}
-            baseModelReady={true}
+          <FashionModelViewer
+            model={store.model}
+            garment={store.garment}
+            jewellery={store.jewellery}
           />
         </div>
 
