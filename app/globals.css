@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -392,8 +393,6 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 .jewellery-thumb:hover { transform: scale(1.05); }
 .jewellery-thumb.selected { border-color: var(--gold); background: rgba(197,150,45,0.08); }
 
-/* ── GOOGLE FONTS IMPORT ─────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
 
 /* ── NAV ──────────────────────────────────────────────── */
 .shrungaar-nav {
