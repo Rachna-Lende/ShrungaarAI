@@ -12,9 +12,28 @@ interface Props {
 
 // Garment ID → photorealistic asset (used by both this viewer and garment cards)
 export const GARMENT_PHOTO: Record<string, string> = {
-  'bridal_red_lehenga':  '/fashion-assets/garments/lehenga-bridal.png',
-  'banarasi_bridal':     '/fashion-assets/garments/saree-banarasi.png',
-  'floorlength_anarkali':'/fashion-assets/garments/anarkali-floor.png',
+  // Lehengas
+  'bridal_red_lehenga':       '/fashion-assets/garments/lehenga-bridal.png',
+  'pink_sangeet_lehenga':     '/fashion-assets/garments/lehenga-pink-sangeet.png',
+  'emerald_reception_lehenga':'/fashion-assets/garments/lehenga-emerald-reception.png',
+  'navratri_chaniya_choli':   '/fashion-assets/garments/lehenga-navratri.png',
+  'mermaid_bridal':           '/fashion-assets/garments/lehenga-mermaid-plum.png',
+  'crop_lehenga_indowestern': '/fashion-assets/garments/lehenga-crop-indowestern.png',
+  // Sarees
+  'banarasi_bridal':          '/fashion-assets/garments/saree-banarasi.png',
+  'kanjeevaram_silk':         '/fashion-assets/garments/saree-kanjeevaram.png',
+  'paithani_maharashtrian':   '/fashion-assets/garments/saree-paithani-green.png',
+  // Anarkalis
+  'floorlength_anarkali':     '/fashion-assets/garments/anarkali-floor.png',
+  'angrakha_anarkali':        '/fashion-assets/garments/anarkali-angrakha-green.png',
+  // Suits
+  'straight_cut_suit':        '/fashion-assets/garments/suit-straight-purple.png',
+  'palazzo_suit':             '/fashion-assets/garments/suit-palazzo-mustard.png',
+  // Sharara
+  'sharara_set':              '/fashion-assets/garments/sharara-saffron.png',
+  // Gowns
+  'ball_gown':                '/fashion-assets/garments/gown-ball-plum.png',
+  'mermaid_gown':             '/fashion-assets/garments/gown-mermaid-emerald.png',
 };
 
 // Model skin tone → closest photo asset
