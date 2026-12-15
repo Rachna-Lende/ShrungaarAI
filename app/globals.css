@@ -565,6 +565,12 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   height: 36px;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
+  overflow: hidden;
+}
+.garment-item-swatch--photo {
+  width: 48px;
+  height: 60px;
+  border-radius: var(--radius-sm);
 }
 .garment-item-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 .garment-item-name { font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

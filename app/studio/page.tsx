@@ -8,6 +8,7 @@ import {
   type Garment, type GarmentSize,
 } from '@/lib/catalogue';
 import FashionModelViewer from '@/components/model/FashionModelViewer';
+import { GARMENT_PHOTO } from '@/components/model/PhotoModelViewer';
 
 export default function StudioPage() {
   return (
@@ -306,10 +307,16 @@ function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarm
             className={`garment-item${activeGarment?.id === g.id ? ' selected' : ''}`}
             onClick={() => store.selectGarment(g)}
           >
-            <div
-              className="garment-item-swatch"
-              style={{ background: `linear-gradient(135deg, ${g.baseColor} 50%, ${g.accentColor} 50%)` }}
-            />
+            {GARMENT_PHOTO[g.id] ? (
+              <div className="garment-item-swatch garment-item-swatch--photo">
+                <img src={GARMENT_PHOTO[g.id]} alt={g.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+              </div>
+            ) : (
+              <div
+                className="garment-item-swatch"
+                style={{ background: `linear-gradient(135deg, ${g.baseColor} 50%, ${g.accentColor} 50%)` }}
+              />
+            )}
             <div className="garment-item-info">
               <span className="garment-item-name">{g.name}</span>
               <span className="garment-item-sub">{g.description.slice(0, 50)}…</span>
