@@ -1,6 +1,35 @@
 'use client';
 import Link from 'next/link';
 import { OCCASIONS, GARMENTS } from '@/lib/catalogue';
+import FashionModelViewer from '@/components/model/FashionModelViewer';
+
+const DEFAULT_MODEL = {
+  skinToneId: 'medium_warm',
+  skinHex: '#C8956C',
+  hairColorId: 'dark_brown',
+  hairHex: '#2C1810',
+  hairStyleId: 'classic_bun',
+  poseId: 'standing',
+  morphTargets: { faceWidth: 0, bodyWidth: 0 },
+};
+
+const DEFAULT_GARMENT = {
+  garmentId: 'lehenga_bridal',
+  colors: { base: '#8B1A1A', blouse: '#6B1225', border: '#C5962D', dupatta: '#A82030', embroidery: '#D4AF37' },
+  patternId: 'zari',
+  sizeId: 'M',
+};
+
+const DEFAULT_JEWELLERY = {
+  necklaceId: 'rani_haar',
+  earringId: 'jhumka',
+  maangtikkaId: 'maangtikka_simple',
+  banglesId: null,
+  waistbeltId: null,
+  payalId: null,
+  necklaceColors: { metal: '#D4AF37', stone: '#CC0000' },
+  earringColors: { metal: '#D4AF37', stone: '#CC0000' },
+};
 
 export default function HomePage() {
   const featuredOccasions = OCCASIONS.slice(0, 6);
@@ -8,18 +37,19 @@ export default function HomePage() {
 
   return (
     <div className="home-page">
-      {/* Hero */}
+
+      {/* ── HERO ── */}
       <section className="hero-section">
         <div className="hero-content">
-          <p className="hero-eyebrow">India&apos;s First SVG Fashion Studio</p>
+          <p className="hero-eyebrow">India&apos;s Virtual Fashion Studio</p>
           <h1 className="hero-headline">
-            Dress the way<br />
-            <em>you&apos;ve always dreamed</em>
+            Your perfect look,<br />
+            <em>designed by you</em>
           </h1>
           <p className="hero-sub">
-            Design your perfect Indian look — sarees, lehengas, anarkalis, and beyond.
-            Every garment, every jewel, every colour — yours to choose.
-            No account. No AI waiting. Just pure creative freedom.
+            Drape a saree, style a lehenga, layer jewellery from every tradition —
+            and see it on your model in real time.
+            Every colour, every garment, every jewel. Yours to choose.
           </p>
           <div className="hero-actions">
             <Link href="/studio" className="btn-gold hero-cta">
@@ -29,20 +59,30 @@ export default function HomePage() {
               Browse Occasions
             </Link>
           </div>
+          <div className="hero-stats">
+            <div className="hero-stat"><strong>30+</strong><span>Garment styles</span></div>
+            <div className="hero-stat-divider" />
+            <div className="hero-stat"><strong>12</strong><span>Skin tones</span></div>
+            <div className="hero-stat-divider" />
+            <div className="hero-stat"><strong>60+</strong><span>Jewellery pieces</span></div>
+          </div>
         </div>
         <div className="hero-visual">
           <div className="hero-model-frame">
-            <HeroModelSvg />
+            <FashionModelViewer
+              model={DEFAULT_MODEL}
+              garment={DEFAULT_GARMENT}
+              jewellery={DEFAULT_JEWELLERY}
+              scale={0.9}
+            />
           </div>
-          <div className="hero-badges">
-            <span className="hero-badge">30+ Sarees</span>
-            <span className="hero-badge">30+ Lehengas</span>
-            <span className="hero-badge">60+ Jewellery Pieces</span>
+          <div className="hero-model-label">
+            <span>Bridal Lehenga · Zari Work · Rani Haar</span>
           </div>
         </div>
       </section>
 
-      {/* Feature strips */}
+      {/* ── FEATURES ── */}
       <section className="features-section">
         <div className="features-grid">
           {FEATURES.map(f => (
@@ -55,7 +95,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Occasions */}
+      {/* ── OCCASIONS ── */}
       <section className="occasions-preview-section">
         <div className="section-header">
           <h2 className="section-title">Dress for Every Occasion</h2>
@@ -79,7 +119,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured garments */}
+      {/* ── GARMENTS ── */}
       <section className="garments-preview-section">
         <div className="section-header">
           <h2 className="section-title">Start with a Garment</h2>
@@ -106,22 +146,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Studio CTA */}
+      {/* ── HOW IT WORKS ── */}
+      <section className="how-section">
+        <div className="section-header">
+          <h2 className="section-title">Your Style, Your Rules</h2>
+          <p className="section-sub">No account. No subscription. No waiting.</p>
+        </div>
+        <div className="how-steps">
+          {HOW_STEPS.map((s, i) => (
+            <div key={i} className="how-step">
+              <div className="how-step-num">{i + 1}</div>
+              <h3 className="how-step-title">{s.title}</h3>
+              <p className="how-step-desc">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── STUDIO CTA ── */}
       <section className="studio-cta-section">
         <div className="studio-cta-inner">
           <p className="studio-cta-eyebrow">Your Personal Fashion Studio</p>
           <h2 className="studio-cta-headline">Every great look starts here</h2>
           <p className="studio-cta-sub">
-            Customise skin tone, drape your favourite saree, layer jewellery from every tradition —
+            Choose your skin tone, drape your favourite saree, layer jewellery from every tradition —
             then save your look to your private Lookbook.
           </p>
           <Link href="/studio" className="btn-gold studio-cta-btn">
-            Open Studio
+            Start Styling
           </Link>
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ── FOOTER ── */}
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-brand">
@@ -134,7 +191,7 @@ export default function HomePage() {
             <Link href="/lookbook">Lookbook</Link>
           </div>
           <p className="footer-copy">
-            © 2025 ShrungaarAI. Celebrating the beauty of Indian fashion.
+            © 2026 ShrungaarAI · Celebrating the beauty of Indian fashion.
           </p>
         </div>
       </footer>
@@ -175,86 +232,21 @@ const FEATURES = [
   },
 ];
 
-function HeroModelSvg() {
-  return (
-    <svg viewBox="0 0 200 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', maxHeight: 420 }}>
-      {/* Simplified hero illustration — lehenga */}
-      <defs>
-        <linearGradient id="hSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#EDD0A8" />
-          <stop offset="100%" stopColor="#C49060" />
-        </linearGradient>
-        <linearGradient id="hHair" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2C1810" />
-          <stop offset="100%" stopColor="#1A0808" />
-        </linearGradient>
-        <linearGradient id="hLeh" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#9B2335" />
-          <stop offset="100%" stopColor="#6B1225" />
-        </linearGradient>
-        <linearGradient id="hGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#D4A43C" />
-          <stop offset="100%" stopColor="#A87820" />
-        </linearGradient>
-      </defs>
-      {/* Back hair */}
-      <path d="M73 32 C68 60 67 110 70 150 L78 150 C74 110 75 60 80 32Z" fill="url(#hHair)" />
-      <path d="M127 32 C132 60 133 110 130 150 L122 150 C126 110 125 60 120 32Z" fill="url(#hHair)" />
-      {/* Neck */}
-      <rect x="92" y="52" width="16" height="24" rx="4" fill="url(#hSkin)" />
-      {/* Blouse */}
-      <path d="M78 68 Q100 74 122 68 L120 94 Q100 100 80 94Z" fill="#6B1225" />
-      <path d="M80 94 Q100 100 120 94" stroke="#C5962D" strokeWidth="1.5" fill="none" />
-      {/* Lehenga skirt */}
-      <path d="M82 92 Q62 120 50 200 Q38 290 36 380 Q68 388 100 388 Q132 388 164 380 Q162 290 150 200 Q138 120 118 92 Q100 100 82 92Z" fill="url(#hLeh)" />
-      {/* Border */}
-      <path d="M36 380 Q100 393 164 380 L164 366 Q100 379 36 366Z" fill="#4A0D1C" />
-      <path d="M38 373 Q100 386 162 373" stroke="#C5962D" strokeWidth="1.5" fill="none" />
-      {/* Pleats */}
-      <line x1="92" y1="96" x2="78" y2="380" stroke="rgba(0,0,0,0.1)" strokeWidth="0.8" />
-      <line x1="100" y1="98" x2="88" y2="382" stroke="rgba(0,0,0,0.1)" strokeWidth="0.8" />
-      <line x1="108" y1="98" x2="112" y2="382" stroke="rgba(0,0,0,0.1)" strokeWidth="0.8" />
-      {/* Arms */}
-      <path d="M78 68 Q66 90 62 115 Q66 116 70 115 Q74 90 82 68Z" fill="url(#hSkin)" />
-      <path d="M122 68 Q134 90 138 115 Q134 116 130 115 Q126 90 118 68Z" fill="url(#hSkin)" />
-      {/* Hair */}
-      <path d="M73 32 C76 12 88 6 100 6 C112 6 124 12 127 32 C120 26 110 24 100 24 C90 24 80 26 73 32Z" fill="url(#hHair)" />
-      <path d="M100 6 L100 32" stroke="#1A0808" strokeWidth="1" fill="none" />
-      {/* Face */}
-      <ellipse cx="100" cy="32" rx="26" ry="28" fill="url(#hSkin)" />
-      {/* Eyes */}
-      <ellipse cx="90" cy="28" rx="5" ry="3.5" fill="#1A0808" />
-      <ellipse cx="110" cy="28" rx="5" ry="3.5" fill="#1A0808" />
-      <circle cx="89" cy="27" r="0.8" fill="rgba(255,255,255,0.7)" />
-      <circle cx="109" cy="27" r="0.8" fill="rgba(255,255,255,0.7)" />
-      {/* Brows */}
-      <path d="M84 23 Q90 20 96 22" stroke="#1A0808" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      <path d="M104 22 Q110 20 116 23" stroke="#1A0808" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      {/* Nose */}
-      <ellipse cx="96" cy="36" rx="1.5" ry="1" fill="rgba(0,0,0,0.2)" />
-      <ellipse cx="104" cy="36" rx="1.5" ry="1" fill="rgba(0,0,0,0.2)" />
-      {/* Lips */}
-      <path d="M93 42 Q100 39 107 42 Q104 45 100 46 Q96 45 93 42Z" fill="#8B2A3A" />
-      <path d="M93 42 Q100 39 107 42" fill="#C03050" opacity="0.6" />
-      {/* Bindi */}
-      <circle cx="100" cy="22" r="2" fill="#CC0000" />
-      {/* Necklace */}
-      <path d="M82 68 Q100 76 118 68 Q117 80 100 86 Q83 80 82 68Z" fill="none" stroke="url(#hGold)" strokeWidth="2" />
-      <ellipse cx="100" cy="84" rx="5" ry="3" fill="url(#hGold)" />
-      <ellipse cx="100" cy="84" rx="3" ry="2" fill="#CC0000" />
-      {/* Earrings */}
-      <circle cx="74" cy="34" r="2.5" fill="url(#hGold)" />
-      <line x1="74" y1="36.5" x2="74" y2="43" stroke="url(#hGold)" strokeWidth="1" />
-      <ellipse cx="74" cy="46" rx="3" ry="4" fill="url(#hGold)" />
-      <ellipse cx="74" cy="46" rx="2" ry="2.5" fill="#CC0000" />
-      <circle cx="126" cy="34" r="2.5" fill="url(#hGold)" />
-      <line x1="126" y1="36.5" x2="126" y2="43" stroke="url(#hGold)" strokeWidth="1" />
-      <ellipse cx="126" cy="46" rx="3" ry="4" fill="url(#hGold)" />
-      <ellipse cx="126" cy="46" rx="2" ry="2.5" fill="#CC0000" />
-      {/* Maang tikka */}
-      <line x1="100" y1="22" x2="100" y2="13" stroke="url(#hGold)" strokeWidth="1" />
-      <ellipse cx="100" cy="11" rx="3.5" ry="4" fill="url(#hGold)" />
-      <ellipse cx="100" cy="11" rx="2" ry="2.5" fill="#CC0000" />
-    </svg>
-  );
-}
+const HOW_STEPS = [
+  {
+    title: 'Choose your model',
+    desc: 'Pick a skin tone and hair style that reflects you.',
+  },
+  {
+    title: 'Select a garment',
+    desc: 'Browse sarees, lehengas, anarkalis, suits and more.',
+  },
+  {
+    title: 'Customise every colour',
+    desc: 'Edit blouse, skirt, border, embroidery — any region you like.',
+  },
+  {
+    title: 'Add jewellery',
+    desc: 'Layer necklace, earrings, maangtikka, bangles and payal.',
+  },
+];
