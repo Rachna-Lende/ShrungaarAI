@@ -60,6 +60,8 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'sindhi_embroidered_suit':  '/fashion-assets/garments/suit-sindhi-embroidered.png',
   // Coorg
   'kodava_coorg_saree':       '/fashion-assets/garments/saree-kodava-coorg.png',
+  // Himachal
+  'himachali_pattu':          '/fashion-assets/garments/suit-himachali-pattu.png',
 };
 
 // Jewellery piece ID → photorealistic asset

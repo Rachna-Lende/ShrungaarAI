@@ -787,6 +787,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'himachali_pattu',
+    name: 'Himachali Pattu Costume',
+    category: 'suit',
+    subcategory: 'Himachali Dress',
+    occasion: ['festival', 'casual'],
+    baseColor: '#1A4A1A',
+    accentColor: '#8B0000',
+    borderColor: '#C5962D',
+    svgType: 'straight_suit',
+    description: 'Traditional Himachali woolen Kullu pattu shawl with striped weave pattern and kurta',
+    editableRegions: [
+      { id: 'shawl', label: 'Pattu Shawl', currentColor: '#1A4A1A' },
+      { id: 'stripes', label: 'Stripe Color', currentColor: '#8B0000' },
+      { id: 'kurta', label: 'Kurta', currentColor: '#F5F0E8' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
