@@ -826,6 +826,8 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 }
 .jewellery-summary-row.active { background: rgba(197,150,45,0.08); }
 .jewellery-summary-cat { color: var(--fg-muted); width: 70px; flex-shrink: 0; }
+.jewellery-summary-swatch { width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px; overflow: hidden; }
+.jewellery-summary-swatch--photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .jewellery-summary-name { flex: 1; color: var(--fg); }
 .jewellery-remove-btn {
   background: none;

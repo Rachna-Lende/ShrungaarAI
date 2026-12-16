@@ -254,7 +254,13 @@ function StudioInner() {
               const piece = id ? JEWELLERY.find(j => j.id === id) : null;
               return (
                 <div key={cat} className={`jewellery-summary-row${piece ? ' active' : ''}`}>
-                  <span className="jewellery-summary-cat">{cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+                  {piece && JEWELLERY_PHOTO[piece.id] ? (
+                    <div className="jewellery-summary-swatch jewellery-summary-swatch--photo">
+                      <img src={JEWELLERY_PHOTO[piece.id]} alt={piece.name} />
+                    </div>
+                  ) : (
+                    <span className="jewellery-summary-cat">{cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+                  )}
                   <span className="jewellery-summary-name">{piece ? piece.name : '—'}</span>
                   {piece && (
                     <button className="jewellery-remove-btn" onClick={() => store.removeJewellery(cat)}>×</button>
