@@ -37,6 +37,13 @@ export const GARMENT_PHOTO: Record<string, string> = {
   // Gowns
   'ball_gown':                '/fashion-assets/garments/gown-ball-plum.png',
   'mermaid_gown':             '/fashion-assets/garments/gown-mermaid-emerald.png',
+  // New garments
+  'saree_mysore_silk':        '/fashion-assets/garments/saree-mysore-silk.png',
+  'half_saree_traditional':   '/fashion-assets/garments/saree-half-traditional.png',
+  'phulkari_punjabi_suit':    '/fashion-assets/garments/suit-phulkari-orange.png',
+  'velvet_bridal_lehenga':    '/fashion-assets/garments/lehenga-velvet-plum.png',
+  'georgette_printed_anarkali': '/fashion-assets/garments/anarkali-georgette-magenta.png',
+  'chanderi_silk_suit':       '/fashion-assets/garments/suit-chanderi-ivory.png',
 };
 
 // Jewellery piece ID → photorealistic asset
