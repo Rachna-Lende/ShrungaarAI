@@ -823,6 +823,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'gond_art_kurta_set',
+    name: 'Gond Art Printed Kurta Set',
+    category: 'suit',
+    subcategory: 'Printed Kurta',
+    occasion: ['casual', 'party', 'festival'],
+    baseColor: '#FFF8E7',
+    accentColor: '#CC3300',
+    borderColor: '#8B2500',
+    svgType: 'straight_suit',
+    description: 'Cotton kurta set with vibrant Gond tribal art print featuring animals and nature motifs',
+    editableRegions: [
+      { id: 'base', label: 'Kurta', currentColor: '#FFF8E7' },
+      { id: 'print', label: 'Gond Print', currentColor: '#CC3300' },
+      { id: 'pants', label: 'Pants', currentColor: '#FFF8E7' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

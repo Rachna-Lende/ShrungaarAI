@@ -64,6 +64,8 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'himachali_pattu':          '/fashion-assets/garments/suit-himachali-pattu.png',
   // Northeast
   'naga_tribal_shawl':        '/fashion-assets/garments/dress-naga-tribal.png',
+  // Folk art
+  'gond_art_kurta_set':       '/fashion-assets/garments/suit-gond-art-print.png',
 };
 
 // Jewellery piece ID → photorealistic asset
