@@ -39,20 +39,45 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'mermaid_gown':             '/fashion-assets/garments/gown-mermaid-emerald.png',
 };
 
+// Jewellery piece ID → photorealistic asset
+export const JEWELLERY_PHOTO: Record<string, string> = {
+  // Necklaces
+  'rani_haar':          '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  'kundan_choker':      '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  'temple_necklace':    '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  'layered_pearl':      '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  'princess_necklace':  '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  'minimal_gold':       '/fashion-assets/jewellery/jewellery-rani-haar.png',
+  // Earrings
+  'jhumka_classic':     '/fashion-assets/jewellery/jewellery-jhumka.png',
+  'chandbali':          '/fashion-assets/jewellery/jewellery-jhumka.png',
+  'temple_earring':     '/fashion-assets/jewellery/jewellery-jhumka.png',
+  'kundan_drop':        '/fashion-assets/jewellery/jewellery-jhumka.png',
+  'pearl_stud':         '/fashion-assets/jewellery/jewellery-jhumka.png',
+  'modern_hoop':        '/fashion-assets/jewellery/jewellery-jhumka.png',
+  // Maangtikka
+  'maangtikka_simple':  '/fashion-assets/jewellery/jewellery-maangtikka.png',
+  'matha_patti':        '/fashion-assets/jewellery/jewellery-maangtikka.png',
+  // Bangles
+  'gold_bangles':       '/fashion-assets/jewellery/jewellery-bangles-gold.png',
+  'kundan_bangles':     '/fashion-assets/jewellery/jewellery-bangles-gold.png',
+  'chooda_bridal':      '/fashion-assets/jewellery/jewellery-bangles-gold.png',
+};
+
 // Model skin tone → closest photo asset
 const MODEL_PHOTO: Record<string, string> = {
-  'fair':         '/fashion-assets/models/model-medium-bun.png',
-  'fair_pink':    '/fashion-assets/models/model-medium-bun.png',
-  'light':        '/fashion-assets/models/model-medium-bun.png',
-  'light_warm':   '/fashion-assets/models/model-medium-bun.png',
+  'fair':         '/fashion-assets/models/model-fair-bun.png',
+  'fair_pink':    '/fashion-assets/models/model-fair-bun.png',
+  'light':        '/fashion-assets/models/model-fair-bun.png',
+  'light_warm':   '/fashion-assets/models/model-wheatish-bun.png',
   'medium':       '/fashion-assets/models/model-medium-bun.png',
-  'medium_warm':  '/fashion-assets/models/model-medium-bun.png',
-  'medium_deep':  '/fashion-assets/models/model-medium-bun.png',
-  'wheatish':     '/fashion-assets/models/model-medium-bun.png',
-  'dusky':        '/fashion-assets/models/model-medium-bun.png',
-  'deep':         '/fashion-assets/models/model-medium-bun.png',
-  'deep_warm':    '/fashion-assets/models/model-medium-bun.png',
-  'dark':         '/fashion-assets/models/model-medium-bun.png',
+  'medium_warm':  '/fashion-assets/models/model-wheatish-bun.png',
+  'medium_deep':  '/fashion-assets/models/model-wheatish-bun.png',
+  'wheatish':     '/fashion-assets/models/model-wheatish-bun.png',
+  'dusky':        '/fashion-assets/models/model-dark-bun.png',
+  'deep':         '/fashion-assets/models/model-dark-bun.png',
+  'deep_warm':    '/fashion-assets/models/model-dark-bun.png',
+  'dark':         '/fashion-assets/models/model-dark-bun.png',
 };
 
 export default function PhotoModelViewer({ model, garment, jewellery, scale = 1 }: Props) {

@@ -8,7 +8,7 @@ import {
   type Garment, type GarmentSize,
 } from '@/lib/catalogue';
 import FashionModelViewer from '@/components/model/FashionModelViewer';
-import { GARMENT_PHOTO } from '@/components/model/PhotoModelViewer';
+import { GARMENT_PHOTO, JEWELLERY_PHOTO } from '@/components/model/PhotoModelViewer';
 
 export default function StudioPage() {
   return (
@@ -442,10 +442,16 @@ function JewelleryPanel({ store }: { store: StudioState }) {
               className={`garment-item${isActive ? ' selected' : ''}`}
               onClick={() => store.selectJewellery(j)}
             >
-              <div
-                className="garment-item-swatch"
-                style={{ background: `radial-gradient(circle, ${j.stoneColor} 40%, ${j.metalColor} 100%)` }}
-              />
+              {JEWELLERY_PHOTO[j.id] ? (
+                <div className="garment-item-swatch garment-item-swatch--photo">
+                  <img src={JEWELLERY_PHOTO[j.id]} alt={j.name} />
+                </div>
+              ) : (
+                <div
+                  className="garment-item-swatch"
+                  style={{ background: `radial-gradient(circle, ${j.stoneColor} 40%, ${j.metalColor} 100%)` }}
+                />
+              )}
               <div className="garment-item-info">
                 <span className="garment-item-name">{j.name}</span>
                 <span className="garment-item-sub">{j.description}</span>
