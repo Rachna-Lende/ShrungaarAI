@@ -34,7 +34,8 @@ const DEFAULT_JEWELLERY = {
 
 export default function HomePage() {
   const featuredOccasions = OCCASIONS.slice(0, 6);
-  const featuredGarments = GARMENTS.slice(0, 4);
+  const featuredGarments = GARMENTS.slice(0, 8);
+  const galleryGarments = GARMENTS.filter(g => GARMENT_PHOTO[g.id]).slice(0, 12);
 
   return (
     <div className="home-page">
@@ -61,11 +62,11 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="hero-stats">
-            <div className="hero-stat"><strong>30+</strong><span>Garment styles</span></div>
+            <div className="hero-stat"><strong>19+</strong><span>Garment styles</span></div>
             <div className="hero-stat-divider" />
             <div className="hero-stat"><strong>12</strong><span>Skin tones</span></div>
             <div className="hero-stat-divider" />
-            <div className="hero-stat"><strong>60+</strong><span>Jewellery pieces</span></div>
+            <div className="hero-stat"><strong>30+</strong><span>Jewellery pieces</span></div>
           </div>
         </div>
         <div className="hero-visual">
@@ -149,6 +150,33 @@ export default function HomePage() {
         </div>
         <div className="section-cta">
           <Link href="/studio" className="btn-gold">Explore All Looks</Link>
+        </div>
+      </section>
+
+      {/* ── PHOTO GALLERY ── */}
+      <section className="gallery-section">
+        <div className="section-header">
+          <h2 className="section-title">The Collection</h2>
+          <p className="section-sub">Photorealistic Indian fashion — every garment studio-ready</p>
+        </div>
+        <div className="gallery-grid">
+          {galleryGarments.map(g => (
+            <Link
+              key={g.id}
+              href={`/studio?garment=${g.id}`}
+              className="gallery-item"
+              title={g.name}
+            >
+              <img src={GARMENT_PHOTO[g.id]} alt={g.name} />
+              <div className="gallery-item-overlay">
+                <span className="gallery-item-name">{g.name}</span>
+                <span className="gallery-item-cat">{g.subcategory}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="section-cta">
+          <Link href="/studio" className="btn-gold">Try Any Look in Studio</Link>
         </div>
       </section>
 
