@@ -679,6 +679,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'kerala_kasavu_saree',
+    name: 'Kerala Kasavu Saree',
+    category: 'saree',
+    subcategory: 'Kasavu Saree',
+    occasion: ['festival', 'wedding', 'formal'],
+    baseColor: '#FFFDE7',
+    accentColor: '#B8860B',
+    borderColor: '#8B6914',
+    svgType: 'saree_nivi',
+    description: 'Traditional Kerala white cotton mundum neriyathum with broad gold kasavu border',
+    editableRegions: [
+      { id: 'base', label: 'Kasavu Saree', currentColor: '#FFFDE7' },
+      { id: 'border', label: 'Gold Kasavu', currentColor: '#B8860B' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#FFFDE7' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
