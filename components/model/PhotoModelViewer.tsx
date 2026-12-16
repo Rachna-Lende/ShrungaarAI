@@ -54,6 +54,8 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'gujarati_bandhani_lehenga': '/fashion-assets/garments/lehenga-gujarati-bandhani.png',
   // Odisha
   'sambalpuri_silk_saree':    '/fashion-assets/garments/saree-sambalpuri-ikat.png',
+  // Manipur
+  'manipuri_phanek':          '/fashion-assets/garments/saree-manipuri-phanek.png',
 };
 
 // Jewellery piece ID → photorealistic asset

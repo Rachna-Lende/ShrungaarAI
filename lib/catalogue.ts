@@ -733,6 +733,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'manipuri_phanek',
+    name: 'Manipuri Phanek Innaphi',
+    category: 'saree',
+    subcategory: 'Phanek',
+    occasion: ['festival', 'casual', 'formal'],
+    baseColor: '#1A1A1A',
+    accentColor: '#F5F5F0',
+    borderColor: '#C5962D',
+    svgType: 'saree_maharashtrian',
+    description: 'Traditional Manipuri phanek wrap skirt with cream innaphi shawl and gold border',
+    editableRegions: [
+      { id: 'base', label: 'Phanek Skirt', currentColor: '#1A1A1A' },
+      { id: 'shawl', label: 'Innaphi Shawl', currentColor: '#F5F5F0' },
+      { id: 'border', label: 'Gold Border', currentColor: '#C5962D' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
