@@ -769,6 +769,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'kodava_coorg_saree',
+    name: 'Coorg Kodava Saree',
+    category: 'saree',
+    subcategory: 'Kodava Saree',
+    occasion: ['wedding', 'festival', 'formal'],
+    baseColor: '#1A4A1A',
+    accentColor: '#C5962D',
+    borderColor: '#0A2A0A',
+    svgType: 'saree_maharashtrian',
+    description: 'Traditional Kodava wedding saree in dark green with gold border, backward drape style',
+    editableRegions: [
+      { id: 'base', label: 'Saree', currentColor: '#1A4A1A' },
+      { id: 'border', label: 'Gold Border', currentColor: '#C5962D' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#1A4A1A' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
