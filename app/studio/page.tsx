@@ -129,10 +129,16 @@ function StudioInner() {
           <h4 className="studio-right-heading">Current Look</h4>
           {activeGarment ? (
             <div className="current-garment-card">
-              <div
-                className="current-garment-swatch"
-                style={{ background: store.garment?.colors.base ?? store.garment?.colors.skirt ?? activeGarment.baseColor }}
-              />
+              {GARMENT_PHOTO[activeGarment.id] ? (
+                <div className="current-garment-swatch current-garment-swatch--photo">
+                  <img src={GARMENT_PHOTO[activeGarment.id]} alt={activeGarment.name} />
+                </div>
+              ) : (
+                <div
+                  className="current-garment-swatch"
+                  style={{ background: store.garment?.colors.base ?? store.garment?.colors.skirt ?? activeGarment.baseColor }}
+                />
+              )}
               <div>
                 <p className="current-garment-name">{activeGarment.name}</p>
                 <p className="current-garment-sub">{activeGarment.subcategory}</p>

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { OCCASIONS, GARMENTS } from '@/lib/catalogue';
 import FashionModelViewer from '@/components/model/FashionModelViewer';
+import { GARMENT_PHOTO } from '@/components/model/PhotoModelViewer';
 
 const DEFAULT_MODEL = {
   skinToneId: 'medium_warm',
@@ -69,11 +70,10 @@ export default function HomePage() {
         </div>
         <div className="hero-visual">
           <div className="hero-model-frame">
-            <FashionModelViewer
-              model={DEFAULT_MODEL}
-              garment={DEFAULT_GARMENT}
-              jewellery={DEFAULT_JEWELLERY}
-              scale={0.9}
+            <img
+              src="/fashion-assets/garments/lehenga-bridal.png"
+              alt="Bridal red lehenga on model"
+              className="hero-garment-photo"
             />
           </div>
           <div className="hero-model-label">
@@ -133,7 +133,13 @@ export default function HomePage() {
               className="garment-card-home"
               style={{ '--garment-color': g.baseColor } as React.CSSProperties}
             >
-              <div className="garment-swatch-home" style={{ background: g.baseColor }} />
+              {GARMENT_PHOTO[g.id] ? (
+                <div className="garment-photo-home">
+                  <img src={GARMENT_PHOTO[g.id]} alt={g.name} />
+                </div>
+              ) : (
+                <div className="garment-swatch-home" style={{ background: g.baseColor }} />
+              )}
               <div className="garment-info-home">
                 <span className="garment-name-home">{g.name}</span>
                 <span className="garment-category-home">{g.subcategory}</span>
