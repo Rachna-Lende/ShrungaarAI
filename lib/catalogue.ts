@@ -805,6 +805,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'naga_tribal_shawl',
+    name: 'Naga Tribal Shawl Dress',
+    category: 'indo-western',
+    subcategory: 'Tribal Dress',
+    occasion: ['festival', 'casual'],
+    baseColor: '#8B0000',
+    accentColor: '#000000',
+    borderColor: '#5C0000',
+    svgType: 'dress_maxi',
+    description: 'Traditional hand-woven Naga tribal shawl in red with black and white geometric patterns',
+    editableRegions: [
+      { id: 'base', label: 'Shawl', currentColor: '#8B0000' },
+      { id: 'pattern', label: 'Tribal Pattern', currentColor: '#000000' },
+      { id: 'trim', label: 'White Trim', currentColor: '#FFFFFF' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
