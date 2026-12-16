@@ -715,6 +715,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'sambalpuri_silk_saree',
+    name: 'Sambalpuri Silk Saree',
+    category: 'saree',
+    subcategory: 'Sambalpuri Silk',
+    occasion: ['festival', 'formal', 'wedding'],
+    baseColor: '#8B0000',
+    accentColor: '#000000',
+    borderColor: '#5C0000',
+    svgType: 'saree_nivi',
+    description: 'Traditional Odia Sambalpuri silk saree with intricate ikat woven patterns in red and black',
+    editableRegions: [
+      { id: 'base', label: 'Saree', currentColor: '#8B0000' },
+      { id: 'ikat', label: 'Ikat Pattern', currentColor: '#000000' },
+      { id: 'blouse', label: 'Blouse', currentColor: '#8B0000' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
