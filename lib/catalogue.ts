@@ -751,6 +751,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'sindhi_embroidered_suit',
+    name: 'Sindhi Embroidered Suit',
+    category: 'suit',
+    subcategory: 'Sindhi Suit',
+    occasion: ['festival', 'casual', 'party'],
+    baseColor: '#FF1493',
+    accentColor: '#FFD700',
+    borderColor: '#8B0057',
+    svgType: 'straight_suit',
+    description: 'Vibrant fuchsia Sindhi kurta with colorful mirror work and chain stitch embroidery',
+    editableRegions: [
+      { id: 'base', label: 'Kurta', currentColor: '#FF1493' },
+      { id: 'embroidery', label: 'Mirror Embroidery', currentColor: '#FFD700' },
+      { id: 'pants', label: 'Churidar', currentColor: '#FFFFFF' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

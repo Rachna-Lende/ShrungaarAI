@@ -56,6 +56,8 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'sambalpuri_silk_saree':    '/fashion-assets/garments/saree-sambalpuri-ikat.png',
   // Manipur
   'manipuri_phanek':          '/fashion-assets/garments/saree-manipuri-phanek.png',
+  // Sindh
+  'sindhi_embroidered_suit':  '/fashion-assets/garments/suit-sindhi-embroidered.png',
 };
 
 // Jewellery piece ID → photorealistic asset
