@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { OCCASIONS, GARMENTS } from '@/lib/catalogue';
+import { GARMENT_PHOTO } from '@/components/model/PhotoModelViewer';
 
 const OCCASION_DETAIL: Record<string, { desc: string; icon: string; palette: string[] }> = {
   wedding:    { desc: 'The grandest day — heavy silks, full bridal jewellery, deepest reds and crimsons.', icon: '◈', palette: ['#8B1A1A','#C5962D','#4A0D1C'] },
@@ -56,10 +57,16 @@ export default function OccasionsPage() {
                         href={`/studio?garment=${g.id}&occasion=${occ.id}`}
                         className="occasion-suggested-item"
                       >
-                        <span
-                          className="occasion-suggested-swatch"
-                          style={{ background: g.baseColor }}
-                        />
+                        {GARMENT_PHOTO[g.id] ? (
+                          <span className="occasion-suggested-swatch occasion-suggested-swatch--photo">
+                            <img src={GARMENT_PHOTO[g.id]} alt={g.name} />
+                          </span>
+                        ) : (
+                          <span
+                            className="occasion-suggested-swatch"
+                            style={{ background: g.baseColor }}
+                          />
+                        )}
                         <span className="occasion-suggested-name">{g.name}</span>
                       </Link>
                     ))}

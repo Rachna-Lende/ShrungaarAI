@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ShrungaarAI — Indian Fashion Creation Studio',
-  description: 'Design your perfect Indian look — sarees, lehengas, jewellery, and more. Completely free, no account needed. Powered by SVG-based virtual dressing.',
-  keywords: ['Indian fashion', 'lehenga designer', 'saree styling', 'virtual try-on India', 'bridal lehenga', 'Indian jewellery', 'outfit planner India'],
+  title: 'ShrungaarAI — Photorealistic Indian Fashion Studio',
+  description: 'India\'s virtual bridal & fashion styling studio. Try on sarees, lehengas, anarkalis and jewellery with photorealistic garment previews — free, no account needed.',
+  keywords: ['Indian fashion', 'virtual try-on India', 'lehenga designer', 'saree styling', 'bridal lehenga', 'Indian jewellery', 'outfit planner India', 'photorealistic fashion', 'virtual bridal studio'],
   openGraph: {
-    title: 'ShrungaarAI — Indian Fashion Creation Studio',
-    description: 'Create beautiful Indian looks with our virtual fashion studio.',
+    title: 'ShrungaarAI — Photorealistic Indian Fashion Studio',
+    description: 'Try on sarees, lehengas, anarkalis and jewellery with photorealistic previews. Free, instant, no account needed.',
     url: 'https://shrungaar-ai.vercel.app',
     type: 'website',
   },

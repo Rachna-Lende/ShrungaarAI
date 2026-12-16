@@ -590,6 +590,68 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   overflow: hidden;
 }
 .studio-model-wrapper > svg { flex: 0 0 auto; max-width: 100%; height: auto; }
+
+/* ── STUDIO VIEW TOGGLE ────────────────────────────────── */
+.studio-view-toggle {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+}
+.view-toggle-btn {
+  font-size: 11px;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.view-toggle-btn.active {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+/* ── STUDIO PHOTO PREVIEW ─────────────────────────────── */
+.studio-photo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+.studio-photo-preview-img {
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100% - 60px);
+  width: auto;
+  object-fit: contain;
+  object-position: top;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.studio-photo-preview-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding-bottom: 60px;
+}
+.studio-photo-preview-label strong { font-size: 14px; color: var(--fg); }
+.studio-photo-preview-label span { font-size: 11px; color: var(--fg-muted); }
+
 .studio-center-actions {
   position: absolute;
   bottom: 20px;
@@ -1153,7 +1215,8 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   color: var(--fg);
 }
 .occasion-suggested-item:hover { background: rgba(197,150,45,0.1); }
-.occasion-suggested-swatch { width: 20px; height: 24px; border-radius: 2px; flex-shrink: 0; }
+.occasion-suggested-swatch { width: 20px; height: 24px; border-radius: 2px; flex-shrink: 0; display: inline-block; overflow: hidden; }
+.occasion-suggested-swatch--photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .occasion-suggested-name { font-weight: 500; }
 .occasion-cta {
   margin: 16px;
