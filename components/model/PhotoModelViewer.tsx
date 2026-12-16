@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import React, { useState, useEffect } from 'react';
 import type { GarmentConfig, JewelleryConfig, ModelConfig } from '@/lib/studio-store';
 import FashionModelViewer from './FashionModelViewer';
@@ -44,6 +44,10 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'velvet_bridal_lehenga':    '/fashion-assets/garments/lehenga-velvet-plum.png',
   'georgette_printed_anarkali': '/fashion-assets/garments/anarkali-georgette-magenta.png',
   'chanderi_silk_suit':       '/fashion-assets/garments/suit-chanderi-ivory.png',
+  // Additional regional garments
+  'rajasthani_ghagra_choli':  '/fashion-assets/garments/lehenga-rajasthani-ghagra.png',
+  'kashmiri_woolen_suit':     '/fashion-assets/garments/suit-kashmiri-red.png',
+  'mekhela_chador':           '/fashion-assets/garments/saree-mekhela-chador.png',
 };
 
 // Jewellery piece ID → photorealistic asset
