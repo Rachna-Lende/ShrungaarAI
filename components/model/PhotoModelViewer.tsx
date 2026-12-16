@@ -23,6 +23,9 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'banarasi_bridal':          '/fashion-assets/garments/saree-banarasi.png',
   'kanjeevaram_silk':         '/fashion-assets/garments/saree-kanjeevaram.png',
   'paithani_maharashtrian':   '/fashion-assets/garments/saree-paithani-green.png',
+  'bengali_banarasi':         '/fashion-assets/garments/saree-bengali-banarasi.png',
+  'bandhani_gujarati':        '/fashion-assets/garments/saree-bandhani-orange.png',
+  'chikankari_lucknowi':      '/fashion-assets/garments/saree-chikankari-ivory.png',
   // Anarkalis
   'floorlength_anarkali':     '/fashion-assets/garments/anarkali-floor.png',
   'angrakha_anarkali':        '/fashion-assets/garments/anarkali-angrakha-green.png',
