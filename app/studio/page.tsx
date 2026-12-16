@@ -329,6 +329,7 @@ function ModelPanel({ store }: { store: StudioState }) {
 // ── GARMENT PANEL ──────────────────────────────────────────────────────────
 function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarment: Garment | undefined }) {
   const filtered = GARMENTS.filter(g => g.category === store.activeGarmentCategory);
+  const [hoveredPhoto, setHoveredPhoto] = useState<{ src: string; name: string } | null>(null);
 
   return (
     <div className="panel-section">
@@ -344,12 +345,22 @@ function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarm
         ))}
       </div>
 
+      {/* Hover photo popup */}
+      {hoveredPhoto && (
+        <div className="garment-hover-popup">
+          <img src={hoveredPhoto.src} alt={hoveredPhoto.name} />
+          <span>{hoveredPhoto.name}</span>
+        </div>
+      )}
+
       <div className="garment-list">
         {filtered.map(g => (
           <button
             key={g.id}
             className={`garment-item${activeGarment?.id === g.id ? ' selected' : ''}`}
             onClick={() => store.selectGarment(g)}
+            onMouseEnter={() => GARMENT_PHOTO[g.id] ? setHoveredPhoto({ src: GARMENT_PHOTO[g.id], name: g.name }) : undefined}
+            onMouseLeave={() => setHoveredPhoto(null)}
           >
             {GARMENT_PHOTO[g.id] ? (
               <div className="garment-item-swatch garment-item-swatch--photo">

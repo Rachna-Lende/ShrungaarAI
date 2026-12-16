@@ -343,7 +343,7 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   }
 }
 
-.studio-left  { overflow-y: auto; border-right: 1px solid var(--border); }
+.studio-left  { overflow-y: auto; border-right: 1px solid var(--border); position: relative; }
 .studio-center { overflow: hidden; display: flex; flex-direction: column; align-items: stretch; background: linear-gradient(160deg, var(--ivory-dk) 0%, var(--ivory) 100%); position: relative; }
 .studio-right { overflow-y: auto; border-left: 1px solid var(--border); }
 
@@ -575,6 +575,40 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 .garment-item-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 .garment-item-name { font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .garment-item-sub { font-size: 11px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── GARMENT HOVER POPUP ──────────────────────────────── */
+.garment-hover-popup {
+  position: absolute;
+  left: 100%;
+  top: 80px;
+  margin-left: 8px;
+  width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  z-index: 100;
+  pointer-events: none;
+  animation: fadeIn 0.15s ease;
+}
+.garment-hover-popup img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.garment-hover-popup span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  padding: 8px 10px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: translateX(0); } }
 
 /* ── HAIR STYLE GRID ──────────────────────────────────── */
 .hair-style-grid { display: flex; flex-wrap: wrap; gap: 6px; }
