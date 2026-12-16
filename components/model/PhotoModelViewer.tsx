@@ -62,6 +62,18 @@ export const JEWELLERY_PHOTO: Record<string, string> = {
   'gold_bangles':       '/fashion-assets/jewellery/jewellery-bangles-gold.png',
   'kundan_bangles':     '/fashion-assets/jewellery/jewellery-bangles-gold.png',
   'chooda_bridal':      '/fashion-assets/jewellery/jewellery-bangles-gold.png',
+  // Waist belt
+  'kamarbandh':         '/fashion-assets/jewellery/jewellery-kamarbandh.png',
+  // Payal
+  'payal_simple':       '/fashion-assets/jewellery/jewellery-payal.png',
+  // Rings
+  'kundan_ring':        '/fashion-assets/jewellery/jewellery-ring.png',
+  'emerald_ring':       '/fashion-assets/jewellery/jewellery-ring.png',
+  // Nose
+  'nath_bridal':        '/fashion-assets/jewellery/jewellery-nath.png',
+  'nose_pin':           '/fashion-assets/jewellery/jewellery-nath.png',
+  // Haath phool
+  'haath_phool_gold':   '/fashion-assets/jewellery/jewellery-haath-phool.png',
 };
 
 // Model skin tone → closest photo asset

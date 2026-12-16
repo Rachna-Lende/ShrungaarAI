@@ -249,7 +249,10 @@ function StudioInner() {
         <div className="studio-right-section">
           <h4 className="studio-right-heading">Jewellery</h4>
           <div className="jewellery-summary">
-            {(['necklace', 'earring', 'maangtikka', 'bangles'] as const).map(cat => {
+            {(['necklace', 'earring', 'maangtikka', 'bangles', 'waistbelt', 'payal', 'ring', 'nose'] as const).filter(cat => {
+              const id = store.jewellery[`${cat}Id` as keyof typeof store.jewellery] as string | null;
+              return !!id || ['necklace','earring','maangtikka','bangles'].includes(cat);
+            }).map(cat => {
               const id = store.jewellery[`${cat}Id` as keyof typeof store.jewellery] as string | null;
               const piece = id ? JEWELLERY.find(j => j.id === id) : null;
               return (

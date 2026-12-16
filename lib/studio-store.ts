@@ -38,6 +38,8 @@ export interface JewelleryConfig {
   banglesId: string | null;
   waistbeltId: string | null;
   payalId: string | null;
+  ringId: string | null;
+  noseId: string | null;
   necklaceColors: Record<string, string>;
   earringColors: Record<string, string>;
 }
@@ -96,6 +98,8 @@ const DEFAULT_JEWELLERY: JewelleryConfig = {
   banglesId: null,
   waistbeltId: null,
   payalId: null,
+  ringId: null,
+  noseId: null,
   necklaceColors: { metal: '#C5962D', stone: '#E8D5A3' },
   earringColors: { metal: '#C5962D', stone: '#E8D5A3' },
 };
@@ -151,6 +155,7 @@ export const useStudioStore = create<StudioState>()(
           necklace: 'necklaceId', earring: 'earringId',
           maangtikka: 'maangtikkaId', bangles: 'banglesId',
           waistbelt: 'waistbeltId', payal: 'payalId',
+          ring: 'ringId', nose: 'noseId',
         };
         const key = keyMap[category];
         if (key) {
@@ -178,6 +183,7 @@ export const useStudioStore = create<StudioState>()(
           necklace: 'necklaceId', earring: 'earringId',
           maangtikka: 'maangtikkaId', bangles: 'banglesId',
           waistbelt: 'waistbeltId', payal: 'payalId',
+          ring: 'ringId', nose: 'noseId',
         };
         const key = keyMap[category];
         if (key) (jw as Record<string, unknown>)[key] = null;

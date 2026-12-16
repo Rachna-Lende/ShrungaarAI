@@ -550,6 +550,17 @@ export const JEWELLERY: Jewellery[] = [
 
   // PAYAL
   { id: 'payal_simple',      name: 'Silver Payal',         category: 'payal', metalColor: '#C0C0C0', stoneColor: '#C0C0C0', svgType: 'payal_simple', description: 'Delicate silver anklets with small bells' },
+
+  // RINGS
+  { id: 'kundan_ring',       name: 'Kundan Cocktail Ring', category: 'ring', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'stud', description: 'Ornate gold ring with large red kundan stone' },
+  { id: 'emerald_ring',      name: 'Emerald Ring',         category: 'ring', metalColor: '#C5962D', stoneColor: '#1A5C45', svgType: 'stud', description: 'Elaborate gold ring with oval emerald stone and pearl accents' },
+
+  // NOSE
+  { id: 'nath_bridal',       name: 'Bridal Nath',          category: 'nose', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'stud', description: 'Large gold nath with kundan stones and pearl drops' },
+  { id: 'nose_pin',          name: 'Nose Pin',             category: 'nose', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'stud', description: 'Small gold nose pin with single ruby' },
+
+  // HAATH PHOOL
+  { id: 'haath_phool_gold',  name: 'Haath Phool',          category: 'bangles', metalColor: '#C5962D', stoneColor: '#CC0000', svgType: 'haath_phool', description: 'Gold hand harness with ring, chains and floral wrist bracelet' },
 ];
 
 // â”€â”€ OCCASIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -594,11 +605,13 @@ export const GARMENT_CATEGORIES = [
 ];
 
 export const JEWELLERY_CATEGORIES = [
-  { id: 'necklace',    label: 'Necklaces',       icon: 'â—Ž' },
-  { id: 'earring',     label: 'Earrings',        icon: 'â—‘' },
-  { id: 'maangtikka',  label: 'Head Jewellery',  icon: 'â—ˆ' },
-  { id: 'bangles',     label: 'Bangles',         icon: 'â—‰' },
-  { id: 'waistbelt',   label: 'Waist Belt',      icon: 'â—‡' },
-  { id: 'payal',       label: 'Payal',           icon: 'â—Œ' },
+  { id: "necklace",    label: "Necklaces",       icon: "N" },
+  { id: "earring",     label: "Earrings",        icon: "E" },
+  { id: "maangtikka",  label: "Head Jewellery",  icon: "M" },
+  { id: "bangles",     label: "Bangles",         icon: "B" },
+  { id: "waistbelt",   label: "Waist Belt",      icon: "W" },
+  { id: "payal",       label: "Payal",           icon: "P" },
+  { id: "ring",        label: "Rings",           icon: "R" },
+  { id: "nose",        label: "Nose",            icon: "n" },
 ];
 
