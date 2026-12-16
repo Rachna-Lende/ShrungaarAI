@@ -50,6 +50,8 @@ export const GARMENT_PHOTO: Record<string, string> = {
   'mekhela_chador':           '/fashion-assets/garments/saree-mekhela-chador.png',
   // Kerala
   'kerala_kasavu_saree':      '/fashion-assets/garments/saree-kerala-kasavu.png',
+  // Gujarat
+  'gujarati_bandhani_lehenga': '/fashion-assets/garments/lehenga-gujarati-bandhani.png',
 };
 
 // Jewellery piece ID → photorealistic asset

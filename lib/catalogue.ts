@@ -697,6 +697,24 @@ export const GARMENTS: Garment[] = [
     ],
     sizes: STANDARD_SIZES,
   },
+  {
+    id: 'gujarati_bandhani_lehenga',
+    name: 'Gujarati Bandhani Lehenga',
+    category: 'lehenga',
+    subcategory: 'Bandhani Lehenga',
+    occasion: ['festival', 'mehndi', 'engagement'],
+    baseColor: '#008080',
+    accentColor: '#FFD700',
+    borderColor: '#004040',
+    svgType: 'lehenga_circular',
+    description: 'Vibrant teal Gujarati lehenga with bandhani tie-dye pattern and mirror work',
+    editableRegions: [
+      { id: 'lehenga', label: 'Lehenga', currentColor: '#008080' },
+      { id: 'blouse', label: 'Choli Blouse', currentColor: '#FF1493' },
+      { id: 'dupatta', label: 'Dupatta', currentColor: '#FF69B4' },
+    ],
+    sizes: STANDARD_SIZES,
+  },
 ];
 
 // â”€â”€ JEWELLERY CATALOGUE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
