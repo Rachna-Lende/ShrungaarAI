@@ -42,19 +42,34 @@ interface Props {
 }
 
 // Skin tone ID -> base model photo path
+// model-fair-bun.png, model-wheatish-bun.png, model-dark-bun.png are real generated photos
 const MODEL_BASE: Record<string, string> = {
-  fair:        '/fashion-assets/models/model-base-fair.png',
-  fair_pink:   '/fashion-assets/models/model-base-fair.png',
-  light:       '/fashion-assets/models/model-base-fair.png',
-  light_warm:  '/fashion-assets/models/model-base-wheatish.png',
-  medium:      '/fashion-assets/models/model-base-medium.png',
-  medium_warm: '/fashion-assets/models/model-base-wheatish.png',
-  medium_deep: '/fashion-assets/models/model-base-wheatish.png',
-  wheatish:    '/fashion-assets/models/model-base-wheatish.png',
-  dusky:       '/fashion-assets/models/model-base-dark.png',
-  deep:        '/fashion-assets/models/model-base-dark.png',
-  deep_warm:   '/fashion-assets/models/model-base-dark.png',
-  dark:        '/fashion-assets/models/model-base-dark.png',
+  // Fair skin tones
+  fair:          '/fashion-assets/models/model-fair-bun.png',
+  fair_pink:     '/fashion-assets/models/model-fair-bun.png',
+  light:         '/fashion-assets/models/model-fair-bun.png',
+  porcelain:     '/fashion-assets/models/model-fair-bun.png',
+  ivory:         '/fashion-assets/models/model-fair-bun.png',
+  fair_golden:   '/fashion-assets/models/model-fair-bun.png',
+  // Wheatish/medium skin tones
+  light_warm:    '/fashion-assets/models/model-wheatish-bun.png',
+  wheatish:      '/fashion-assets/models/model-wheatish-bun.png',
+  warm_wheat:    '/fashion-assets/models/model-wheatish-bun.png',
+  olive:         '/fashion-assets/models/model-wheatish-bun.png',
+  honey:         '/fashion-assets/models/model-wheatish-bun.png',
+  caramel:       '/fashion-assets/models/model-wheatish-bun.png',
+  medium:        '/fashion-assets/models/model-medium-bun.png',
+  medium_warm:   '/fashion-assets/models/model-wheatish-bun.png',
+  medium_deep:   '/fashion-assets/models/model-wheatish-bun.png',
+  // Dark/dusky skin tones
+  golden_brown:  '/fashion-assets/models/model-dark-bun.png',
+  medium_brown:  '/fashion-assets/models/model-dark-bun.png',
+  deep_brown:    '/fashion-assets/models/model-dark-bun.png',
+  espresso:      '/fashion-assets/models/model-dark-bun.png',
+  dusky:         '/fashion-assets/models/model-dark-bun.png',
+  deep:          '/fashion-assets/models/model-dark-bun.png',
+  deep_warm:     '/fashion-assets/models/model-dark-bun.png',
+  dark:          '/fashion-assets/models/model-dark-bun.png',
 };
 
 // Garment ID -> model wearing garment (pre-generated combined shots)
