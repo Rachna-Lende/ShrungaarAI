@@ -741,6 +741,14 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 
 /* Size variants applied via inline style on the wearing/garment layer */
 /* Each size class scales the garment relative to default M (100%) */
+
+/* ── MOBILE: photo studio optimizations ──── */
+@media (max-width: 768px) {
+  .photo-studio-viewer { gap: 4px; }
+  .studio-model-wrapper { min-height: 60vw; max-height: 70vw; }
+  .photo-layer { object-fit: contain; }
+  .photo-studio-info { padding-bottom: 8px; }
+}
 .photo-studio-info {
   display: flex;
   flex-direction: column;
