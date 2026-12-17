@@ -202,6 +202,42 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+/* ── BODY TYPE SELECTOR ──────────────────────────────── */
+.body-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.body-type-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.body-type-chip:hover { border-color: var(--gold); color: var(--fg); }
+.body-type-chip.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--plum));
+  color: var(--ivory);
+  border-color: var(--burgundy);
+  box-shadow: var(--shadow-sm);
+}
+.height-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
 /* ── CARDS ───────────────────────────────────────────── */
 .card {
   background: var(--surface);

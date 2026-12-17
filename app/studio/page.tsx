@@ -257,10 +257,54 @@ function StudioInner() {
   );
 }
 
+const BODY_TYPES = [
+  { id: 'petite',  label: 'Petite',  desc: 'Slim, shorter frame' },
+  { id: 'regular', label: 'Regular', desc: 'Average build' },
+  { id: 'curvy',   label: 'Curvy',   desc: 'Hourglass figure' },
+  { id: 'fuller',  label: 'Fuller',  desc: 'Plus size' },
+];
+
+const HEIGHT_OPTIONS = [
+  { id: 's',  label: '5\'2"–5\'4"' },
+  { id: 'm',  label: '5\'4"–5\'6"' },
+  { id: 'l',  label: '5\'6"–5\'8"' },
+  { id: 'xl', label: '5\'8"–5\'10"' },
+];
+
 // ── MODEL PANEL ────────────────────────────────────────────────────────────
 function ModelPanel({ store }: { store: StudioState }) {
+  const bodyType = store.model.bodyTypeId ?? 'regular';
+  const height = store.model.heightId ?? 'm';
+
   return (
     <div className="panel-section">
+      <h3 className="panel-section-title">Body Type</h3>
+      <div className="body-type-grid">
+        {BODY_TYPES.map(bt => (
+          <button
+            key={bt.id}
+            className={`body-type-chip${bodyType === bt.id ? ' active' : ''}`}
+            title={bt.desc}
+            onClick={() => store.setBodyType(bt.id)}
+          >
+            {bt.label}
+          </button>
+        ))}
+      </div>
+
+      <h3 className="panel-section-title">Height</h3>
+      <div className="height-chips">
+        {HEIGHT_OPTIONS.map(h => (
+          <button
+            key={h.id}
+            className={`chip${height === h.id ? ' active' : ''}`}
+            onClick={() => store.setHeight(h.id)}
+          >
+            {h.label}
+          </button>
+        ))}
+      </div>
+
       <h3 className="panel-section-title">Skin Tone</h3>
       <div className="swatch-grid">
         {SKIN_TONES.map(st => (

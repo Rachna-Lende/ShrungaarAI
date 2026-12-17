@@ -22,6 +22,8 @@ export interface ModelConfig {
   hairStyleId: string;
   poseId: string;
   morphTargets: Record<string, number>;
+  bodyTypeId?: string;  // 'petite' | 'regular' | 'curvy' | 'fuller'
+  heightId?: string;    // 'xs' | 's' | 'm' | 'l' | 'xl'
 }
 
 export interface GarmentConfig {
@@ -63,6 +65,8 @@ export interface StudioState {
   setHairColor: (id: string, hex: string) => void;
   setHairStyle: (id: string) => void;
   setPose: (id: string) => void;
+  setBodyType: (id: string) => void;
+  setHeight: (id: string) => void;
   selectGarment: (garment: Garment) => void;
   updateGarmentColor: (regionId: string, color: string) => void;
   setGarmentSize: (sizeId: string) => void;
@@ -126,6 +130,12 @@ export const useStudioStore = create<StudioState>()(
 
       setPose: (id) =>
         set(s => ({ model: { ...s.model, poseId: id } })),
+
+      setBodyType: (id) =>
+        set(s => ({ model: { ...s.model, bodyTypeId: id } })),
+
+      setHeight: (id) =>
+        set(s => ({ model: { ...s.model, heightId: id } })),
 
       setMorphTarget: (key, value) =>
         set(s => ({ model: { ...s.model, morphTargets: { ...s.model.morphTargets, [key]: value } } })),
