@@ -3,6 +3,37 @@ import React from 'react';
 import type { GarmentConfig, JewelleryConfig, ModelConfig } from '@/lib/studio-store';
 import { GARMENT_PHOTO, JEWELLERY_PHOTO } from './PhotoModelViewer';
 import FashionModelViewer from './FashionModelViewer';
+import { GARMENTS } from '@/lib/catalogue';
+
+// Convert hex color to HSL hue (0-360)
+function hexToHue(hex: string): number {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  if (max === min) return 0;
+  const d = max - min;
+  let h = 0;
+  if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+  else if (max === g) h = ((b - r) / d + 2) / 6;
+  else h = ((r - g) / d + 4) / 6;
+  return Math.round(h * 360);
+}
+
+// Build CSS filter to shift garment image to user-selected color
+function buildColorFilter(originalHex: string, selectedHex: string): string {
+  if (!selectedHex || selectedHex === originalHex) return '';
+  const origHue = hexToHue(originalHex);
+  const newHue = hexToHue(selectedHex);
+  const delta = ((newHue - origHue) + 360) % 360;
+  // Also adjust saturation based on target color brightness
+  const r = parseInt(selectedHex.slice(1, 3), 16);
+  const g = parseInt(selectedHex.slice(3, 5), 16);
+  const bv = parseInt(selectedHex.slice(5, 7), 16);
+  const brightness = (r * 299 + g * 587 + bv * 114) / 1000;
+  const satPct = brightness < 30 ? 50 : brightness > 220 ? 60 : 100;
+  return `hue-rotate(${delta}deg) saturate(${satPct}%)`;
+}
 
 interface Props {
   model: ModelConfig;
@@ -27,10 +58,24 @@ const MODEL_BASE: Record<string, string> = {
 };
 
 // Garment ID -> model wearing garment (pre-generated combined shots)
+// Add new entries here as wearing shots are generated and downloaded
 export const MODEL_WEARING: Record<string, string> = {
-  'pink_sangeet_lehenga': '/fashion-assets/wearing/wearing-pink-sangeet.png',
-  'bridal_red_lehenga':   '/fashion-assets/wearing/wearing-bridal-red.png',
-  'banarasi_bridal':      '/fashion-assets/wearing/wearing-banarasi-saree.png',
+  // ✅ Real wearing shots (actual ChatGPT-generated images)
+  'pink_sangeet_lehenga':        '/fashion-assets/wearing/wearing-pink-sangeet.png',
+  // ⏳ Placeholders — to be replaced with real ChatGPT images
+  'bridal_red_lehenga':          '/fashion-assets/wearing/wearing-bridal-red.png',
+  'banarasi_bridal':             '/fashion-assets/wearing/wearing-banarasi-saree.png',
+  'kanjeevaram_silk':            '/fashion-assets/wearing/wearing-kanjeevaram-silk.png',
+  'emerald_reception_lehenga':   '/fashion-assets/wearing/wearing-emerald-reception.png',
+  'floorlength_anarkali':        '/fashion-assets/wearing/wearing-floorlength-anarkali.png',
+  'sharara_set':                 '/fashion-assets/wearing/wearing-sharara-set.png',
+  'velvet_bridal_lehenga':       '/fashion-assets/wearing/wearing-velvet-bridal.png',
+  'georgette_printed_anarkali':  '/fashion-assets/wearing/wearing-georgette-anarkali.png',
+  'navratri_chaniya_choli':      '/fashion-assets/wearing/wearing-navratri-chaniya.png',
+  'paithani_maharashtrian':      '/fashion-assets/wearing/wearing-paithani.png',
+  'mermaid_bridal':              '/fashion-assets/wearing/wearing-mermaid-bridal.png',
+  'ball_gown':                   '/fashion-assets/wearing/wearing-ball-gown.png',
+  'rajasthani_ghagra_choli':     '/fashion-assets/wearing/wearing-rajasthani-ghagra.png',
 };
 
 const SIZE_SCALE: Record<string, number> = {
@@ -43,6 +88,12 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
   const sizeId = garment?.sizeId ?? 'M';
   const sizeScale = SIZE_SCALE[sizeId] ?? 1.0;
   const sizeLabel = sizeId !== 'M' ? sizeId : null;
+
+  // Build color filter for fabric color change
+  const catalogueGarment = garmentId ? GARMENTS.find(g => g.id === garmentId) : null;
+  const originalBaseColor = catalogueGarment?.baseColor ?? '#888888';
+  const selectedBaseColor = garment?.colors?.base ?? garment?.colors?.skirt ?? null;
+  const colorFilter = selectedBaseColor ? buildColorFilter(originalBaseColor, selectedBaseColor) : '';
 
   // Priority 1: pre-generated model wearing this garment
   const wearingPhoto = garmentId ? MODEL_WEARING[garmentId] : null;
@@ -73,6 +124,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
             src={wearingPhoto}
             alt="Model wearing selected outfit"
             className="photo-layer photo-layer--wearing"
+            style={colorFilter ? { filter: colorFilter } : undefined}
           />
           {/* Jewellery overlays on top of wearing photo */}
           {necklacePhoto && (
@@ -109,6 +161,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
             src={garmentPhoto}
             alt="Garment"
             className="photo-layer photo-layer--garment"
+            style={colorFilter ? { filter: colorFilter } : undefined}
           />
           {/* Layer 3: Jewellery */}
           {necklacePhoto && (
