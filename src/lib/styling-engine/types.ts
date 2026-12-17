@@ -36,7 +36,7 @@ export function resolveAssets(modelId: ModelId, style: ModelStyle): AssetPaths {
     modelImage: `/assets/models/${modelDir}/${garmentFile[style.garmentId]}`,
     jewelleryImage:
       style.jewelleryId !== 'none'
-        ? `/assets/jewellery/${modelDir}/${jewelleryFile[style.jewelleryId]!}`
+        ? `/assets/jewellery/masters/${jewelleryFile[style.jewelleryId]!}`
         : null,
   };
 }
