@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useStudioStore, type SavedLook } from '@/lib/studio-store';
-import ShrungaarModel from '@/components/model/ShrungaarModel';
+import PhotoStudioViewer from '@/components/model/PhotoStudioViewer';
 
 export default function LookbookPage() {
   const { savedLooks, deleteLook, loadLook } = useStudioStore();
@@ -60,11 +60,10 @@ function LookCard({
   return (
     <div className="look-card">
       <div className="look-card-preview">
-        <ShrungaarModel
+        <PhotoStudioViewer
           model={look.model}
           garment={look.garment}
           jewellery={look.jewellery}
-          scale={0.55}
         />
       </div>
       <div className="look-card-info">
