@@ -559,32 +559,10 @@ function BeautyPanel({ store }: { store: StudioState }) {
         ))}
       </div>
 
-      {/* Morph target sliders — active once 3D base mesh is loaded */}
-      {MORPH_GROUPS.map(group => (
-        <div key={group.label}>
-          <h3 className="panel-section-title">{group.label}</h3>
-          <div className="morph-sliders">
-            {group.morphs.map(m => {
-              const val = store.model.morphTargets[m.key] ?? 0;
-              return (
-                <div key={m.key} className="morph-row">
-                  <label className="morph-label">{m.label}</label>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.01}
-                    value={val}
-                    className="morph-slider"
-                    onChange={e => store.setMorphTarget(m.key, parseFloat(e.target.value))}
-                  />
-                  <span className="morph-val">{Math.round(val * 100)}%</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+      <div className="beauty-note">
+        <p>Use the <strong>My Model</strong> tab to set your body type, height, and skin tone.</p>
+        <p>More beauty customisation coming soon — including makeup, accessories and facial features.</p>
+      </div>
     </div>
   );
 }
