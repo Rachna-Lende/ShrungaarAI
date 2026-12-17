@@ -42,33 +42,33 @@ interface Props {
 }
 
 // Skin tone ID -> base model photo path
-// model-fair-bun.png, model-wheatish-bun.png, model-dark-bun.png are real generated photos
+// 4 real generated model photos covering the full Indian skin tone spectrum
 const MODEL_BASE: Record<string, string> = {
-  // Fair skin tones
-  fair:          '/fashion-assets/models/model-fair-bun.png',
-  fair_pink:     '/fashion-assets/models/model-fair-bun.png',
-  light:         '/fashion-assets/models/model-fair-bun.png',
+  // Fair skin tones (porcelain, ivory, fair golden)
   porcelain:     '/fashion-assets/models/model-fair-bun.png',
   ivory:         '/fashion-assets/models/model-fair-bun.png',
   fair_golden:   '/fashion-assets/models/model-fair-bun.png',
-  // Wheatish/medium skin tones
-  light_warm:    '/fashion-assets/models/model-wheatish-bun.png',
+  fair:          '/fashion-assets/models/model-fair-bun.png',
+  fair_pink:     '/fashion-assets/models/model-fair-bun.png',
+  light:         '/fashion-assets/models/model-fair-bun.png',
+  // Wheatish/medium-light skin tones
   wheatish:      '/fashion-assets/models/model-wheatish-bun.png',
   warm_wheat:    '/fashion-assets/models/model-wheatish-bun.png',
   olive:         '/fashion-assets/models/model-wheatish-bun.png',
   honey:         '/fashion-assets/models/model-wheatish-bun.png',
-  caramel:       '/fashion-assets/models/model-wheatish-bun.png',
-  medium:        '/fashion-assets/models/model-medium-bun.png',
+  light_warm:    '/fashion-assets/models/model-wheatish-bun.png',
   medium_warm:   '/fashion-assets/models/model-wheatish-bun.png',
-  medium_deep:   '/fashion-assets/models/model-wheatish-bun.png',
-  // Dark/dusky skin tones
+  // Medium/caramel skin tones
+  caramel:       '/fashion-assets/models/model-medium-bun.png',
+  medium:        '/fashion-assets/models/model-medium-bun.png',
+  medium_deep:   '/fashion-assets/models/model-medium-bun.png',
+  // Dark/dusky/deep brown skin tones
   golden_brown:  '/fashion-assets/models/model-dark-bun.png',
   medium_brown:  '/fashion-assets/models/model-dark-bun.png',
   deep_brown:    '/fashion-assets/models/model-dark-bun.png',
   espresso:      '/fashion-assets/models/model-dark-bun.png',
   dusky:         '/fashion-assets/models/model-dark-bun.png',
   deep:          '/fashion-assets/models/model-dark-bun.png',
-  deep_warm:     '/fashion-assets/models/model-dark-bun.png',
   dark:          '/fashion-assets/models/model-dark-bun.png',
 };
 
@@ -237,16 +237,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
   );
 }
 
-// Check if base model photo exists for this skin tone
-// (returns true once we've generated and committed those files)
+// All 12 catalogue skin tones map to one of 4 real generated model photos
 function modelBaseExists(skinTone: string): boolean {
-  const existing = new Set([
-    'medium', 'medium_warm', 'medium_deep', 'wheatish',
-    'fair', 'fair_pink', 'light',
-    'dusky', 'deep', 'deep_warm', 'dark',
-    'light_warm',
-  ]);
-  // Only return true when we actually have the base model files
-  // All 4 base model variants are now generated
-  return existing.has(skinTone);
+  return skinTone in MODEL_BASE;
 }
