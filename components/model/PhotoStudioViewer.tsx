@@ -33,9 +33,16 @@ export const MODEL_WEARING: Record<string, string> = {
   'banarasi_bridal':      '/fashion-assets/wearing/wearing-banarasi-saree.png',
 };
 
+const SIZE_SCALE: Record<string, number> = {
+  XS: 0.88, S: 0.93, M: 1.0, L: 1.06, XL: 1.12, XXL: 1.19, XXXL: 1.26,
+};
+
 export default function PhotoStudioViewer({ model, garment, jewellery }: Props) {
   const garmentId = garment?.garmentId ?? null;
   const skinTone = model.skinToneId ?? 'medium';
+  const sizeId = garment?.sizeId ?? 'M';
+  const sizeScale = SIZE_SCALE[sizeId] ?? 1.0;
+  const sizeLabel = sizeId !== 'M' ? sizeId : null;
 
   // Priority 1: pre-generated model wearing this garment
   const wearingPhoto = garmentId ? MODEL_WEARING[garmentId] : null;
@@ -80,6 +87,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
         </div>
         <div className="photo-studio-info">
           <span className="photo-studio-badge">Photorealistic Preview</span>
+          {sizeLabel && <span className="photo-studio-size-badge">Size {sizeLabel}</span>}
         </div>
       </div>
     );
