@@ -657,34 +657,70 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   color: var(--ivory);
 }
 
-/* ── STUDIO PHOTO PREVIEW ─────────────────────────────── */
-.studio-photo-preview {
+/* ── PHOTO STUDIO VIEWER ──────────────────────────────── */
+.photo-studio-viewer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
   height: 100%;
+  gap: 8px;
 }
-.studio-photo-preview-img {
+.photo-studio-layers {
+  position: relative;
   flex: 1;
   min-height: 0;
-  max-height: calc(100% - 60px);
-  width: auto;
-  object-fit: contain;
-  object-position: top;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
-.studio-photo-preview-label {
+.photo-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+/* Stacking order */
+.photo-layer--model        { z-index: 1; }
+.photo-layer--wearing      { z-index: 2; position: relative; }
+.photo-layer--garment      { z-index: 2; }
+.photo-layer--garment-only { z-index: 2; position: relative; height: 100%; width: auto; }
+.photo-layer--necklace     { z-index: 3; }
+.photo-layer--tikka        { z-index: 4; }
+.photo-layer--earrings     { z-index: 3; }
+.photo-layer--bangles      { z-index: 3; }
+.photo-layer--payal        { z-index: 3; }
+.photo-layer--nath         { z-index: 4; }
+
+.photo-studio-layers--garment-only {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.photo-studio-info {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  text-align: center;
   padding-bottom: 60px;
 }
-.studio-photo-preview-label strong { font-size: 14px; color: var(--fg); }
-.studio-photo-preview-label span { font-size: 11px; color: var(--fg-muted); }
+.photo-studio-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  background: rgba(139,0,0,0.08);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.photo-studio-badge--garment { color: var(--gold); background: rgba(197,150,45,0.1); }
+.photo-studio-hint { font-size: 10px; color: var(--fg-muted); }
 
 .studio-center-actions {
   position: absolute;

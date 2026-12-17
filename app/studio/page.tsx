@@ -7,7 +7,7 @@ import {
   GARMENT_CATEGORIES, JEWELLERY_CATEGORIES,
   type Garment, type GarmentSize,
 } from '@/lib/catalogue';
-import FashionModelViewer from '@/components/model/FashionModelViewer';
+import PhotoStudioViewer from '@/components/model/PhotoStudioViewer';
 import { GARMENT_PHOTO, JEWELLERY_PHOTO } from '@/components/model/PhotoModelViewer';
 
 export default function StudioPage() {
@@ -25,8 +25,6 @@ function StudioInner() {
   const [saveOccasion, setSaveOccasion] = useState('');
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
-  const [photoMode, setPhotoMode] = useState(false);
-
   useEffect(() => {
     const garmentId = params.get('garment');
     if (garmentId) {
@@ -39,9 +37,6 @@ function StudioInner() {
   const activeGarment: Garment | undefined = store.garment
     ? GARMENTS.find(g => g.id === store.garment!.garmentId)
     : undefined;
-
-  // Reset to SVG mode when garment changes
-  useEffect(() => { setPhotoMode(false); }, [store.garment?.garmentId]);
 
   function handleSave() {
     if (!saveName.trim()) return;
@@ -79,46 +74,12 @@ function StudioInner() {
 
       {/* ── CENTER: Viewer ───────────────────────────────────────────────── */}
       <section className="studio-center">
-        {/* Photo/SVG mode toggle — only shown when garment has a photo */}
-        {activeGarment && GARMENT_PHOTO[activeGarment.id] && (
-          <div className="studio-view-toggle">
-            <button
-              className={`view-toggle-btn${!photoMode ? ' active' : ''}`}
-              onClick={() => setPhotoMode(false)}
-              title="Interactive styling mode"
-            >
-              ✦ Style
-            </button>
-            <button
-              className={`view-toggle-btn${photoMode ? ' active' : ''}`}
-              onClick={() => setPhotoMode(true)}
-              title="Photorealistic preview"
-            >
-              ◈ Photo
-            </button>
-          </div>
-        )}
-
         <div className="studio-model-wrapper">
-          {photoMode && activeGarment && GARMENT_PHOTO[activeGarment.id] ? (
-            <div className="studio-photo-preview">
-              <img
-                src={GARMENT_PHOTO[activeGarment.id]}
-                alt={activeGarment.name}
-                className="studio-photo-preview-img"
-              />
-              <div className="studio-photo-preview-label">
-                <strong>{activeGarment.name}</strong>
-                <span>Photorealistic preview — switch to Style mode to customise colours</span>
-              </div>
-            </div>
-          ) : (
-            <FashionModelViewer
-              model={store.model}
-              garment={store.garment}
-              jewellery={store.jewellery}
-            />
-          )}
+          <PhotoStudioViewer
+            model={store.model}
+            garment={store.garment}
+            jewellery={store.jewellery}
+          />
         </div>
 
         <div className="studio-center-actions">
