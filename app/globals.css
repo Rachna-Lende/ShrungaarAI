@@ -723,9 +723,9 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 }
 /* Stacking order */
 .photo-layer--model        { z-index: 1; }
-.photo-layer--wearing      { z-index: 2; position: relative; }
+.photo-layer--wearing      { z-index: 2; }
 .photo-layer--garment      { z-index: 2; }
-.photo-layer--garment-only { z-index: 2; position: relative; height: 100%; width: auto; }
+.photo-layer--garment-only { z-index: 2; }
 .photo-layer--necklace     { z-index: 3; }
 .photo-layer--tikka        { z-index: 4; }
 .photo-layer--earrings     { z-index: 3; }
@@ -738,6 +738,9 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
   align-items: flex-start;
   justify-content: center;
 }
+
+/* Size variants applied via inline style on the wearing/garment layer */
+/* Each size class scales the garment relative to default M (100%) */
 .photo-studio-info {
   display: flex;
   flex-direction: column;

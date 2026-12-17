@@ -139,7 +139,11 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
             src={wearingPhoto}
             alt="Model wearing selected outfit"
             className="photo-layer photo-layer--wearing"
-            style={colorFilter ? { filter: colorFilter } : undefined}
+            style={{
+              transform: sizeScale !== 1.0 ? `translateX(-50%) scale(${sizeScale})` : 'translateX(-50%)',
+              transformOrigin: 'top center',
+              ...(colorFilter ? { filter: colorFilter } : {}),
+            }}
           />
           {/* Jewellery overlays on top of wearing photo */}
           {necklacePhoto && (
