@@ -83,6 +83,15 @@ function StudioInner() {
           />
         </div>
 
+        {activeGarment && (
+          <div className="studio-center-garment-label">
+            <span className="studio-center-garment-name">{activeGarment.name}</span>
+            {store.garment?.sizeId && store.garment.sizeId !== 'M' && (
+              <span className="studio-center-size-tag">Size {store.garment.sizeId}</span>
+            )}
+          </div>
+        )}
+
         <div className="studio-center-actions">
           <button className="btn-gold" onClick={() => setShowSaveDialog(true)}>
             Save Look
