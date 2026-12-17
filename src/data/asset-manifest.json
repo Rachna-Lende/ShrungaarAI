@@ -1,0 +1,124 @@
+{
+  "version": "2.0.0",
+  "phase": 1,
+  "models": {
+    "model_a": {
+      "id": "model_a",
+      "label": "Model A",
+      "complexion": "fair",
+      "build": "curvy",
+      "heightCm": 163,
+      "description": "Naturally fair Indian complexion, curvy proportions",
+      "outfits": {
+        "white_salwar": {
+          "path": "/assets/models/model-a/white-salwar.webp",
+          "status": "pending",
+          "dimensions": null
+        },
+        "emerald_lehenga": {
+          "path": "/assets/models/model-a/emerald-lehenga.webp",
+          "status": "pending",
+          "dimensions": null
+        },
+        "red_banarasi_saree": {
+          "path": "/assets/models/model-a/red-saree.webp",
+          "status": "pending",
+          "dimensions": null
+        }
+      },
+      "jewellery": {
+        "kundan_choker": {
+          "path": "/assets/jewellery/model-a/kundan-choker.png",
+          "status": "pending",
+          "anchors": null
+        },
+        "emerald_rani_haar": {
+          "path": "/assets/jewellery/model-a/emerald-rani-haar.png",
+          "status": "pending",
+          "anchors": null
+        }
+      }
+    },
+    "model_b": {
+      "id": "model_b",
+      "label": "Model B",
+      "complexion": "deep_brown",
+      "build": "slender",
+      "heightCm": 168,
+      "description": "Naturally deep brown Indian complexion, slender proportions",
+      "outfits": {
+        "white_salwar": {
+          "path": "/assets/models/model-b/white-salwar.webp",
+          "status": "pending",
+          "dimensions": null
+        },
+        "emerald_lehenga": {
+          "path": "/assets/models/model-b/emerald-lehenga.webp",
+          "status": "pending",
+          "dimensions": null
+        },
+        "red_banarasi_saree": {
+          "path": "/assets/models/model-b/red-saree.webp",
+          "status": "pending",
+          "dimensions": null
+        }
+      },
+      "jewellery": {
+        "kundan_choker": {
+          "path": "/assets/jewellery/model-b/kundan-choker.png",
+          "status": "pending",
+          "anchors": null
+        },
+        "emerald_rani_haar": {
+          "path": "/assets/jewellery/model-b/emerald-rani-haar.png",
+          "status": "pending",
+          "anchors": null
+        }
+      }
+    }
+  },
+  "garments": {
+    "white_salwar": {
+      "id": "white_salwar",
+      "label": "White Salwar Kameez",
+      "category": "salwar",
+      "thumbnailPath": "/assets/catalogue/white-salwar-thumb.webp",
+      "description": "Classic plain white cotton salwar kameez, the foundation look"
+    },
+    "emerald_lehenga": {
+      "id": "emerald_lehenga",
+      "label": "Emerald Green Lehenga",
+      "category": "lehenga",
+      "thumbnailPath": "/assets/catalogue/emerald-lehenga-thumb.webp",
+      "description": "Deep emerald green silk with antique gold zari embroidery"
+    },
+    "red_banarasi_saree": {
+      "id": "red_banarasi_saree",
+      "label": "Red Banarasi Saree",
+      "category": "saree",
+      "thumbnailPath": "/assets/catalogue/red-saree-thumb.webp",
+      "description": "Deep crimson Banarasi silk with traditional gold zari"
+    }
+  },
+  "jewellery": {
+    "none": {
+      "id": "none",
+      "label": "No Jewellery",
+      "category": "necklace"
+    },
+    "kundan_choker": {
+      "id": "kundan_choker",
+      "label": "Gold Kundan Choker",
+      "category": "necklace",
+      "masterPath": "/assets/jewellery/masters/kundan-choker.png",
+      "description": "Traditional gold Kundan choker with ivory polki stones and pearl drops"
+    },
+    "emerald_rani_haar": {
+      "id": "emerald_rani_haar",
+      "label": "Emerald Rani Haar",
+      "category": "necklace",
+      "masterPath": "/assets/jewellery/masters/emerald-rani-haar.png",
+      "description": "Long gold Rani Haar with emerald stones and ornamental pendant"
+    }
+  }
+}
