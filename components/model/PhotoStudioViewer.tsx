@@ -203,7 +203,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
           )}
         </div>
         <div className="photo-studio-info">
-          <span className="photo-studio-badge">AI Styled Preview</span>
+          <span className="photo-studio-badge">Styled Preview</span>
         </div>
       </div>
     );
@@ -224,8 +224,7 @@ export default function PhotoStudioViewer({ model, garment, jewellery }: Props) 
           )}
         </div>
         <div className="photo-studio-info">
-          <span className="photo-studio-badge photo-studio-badge--garment">Garment Preview</span>
-          <span className="photo-studio-hint">Realistic model coming soon</span>
+          <span className="photo-studio-badge photo-studio-badge--garment">Studio Preview</span>
         </div>
       </div>
     );
