@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { OCCASIONS, GARMENTS } from '@/lib/catalogue';
-import FashionModelViewer from '@/components/model/FashionModelViewer';
 import { GARMENT_PHOTO } from '@/components/model/PhotoModelViewer';
+import { MODEL_WEARING } from '@/components/model/PhotoStudioViewer';
 
 const DEFAULT_MODEL = {
   skinToneId: 'medium_warm',
@@ -35,7 +35,15 @@ const DEFAULT_JEWELLERY = {
 export default function HomePage() {
   const featuredOccasions = OCCASIONS.slice(0, 6);
   const featuredGarments = GARMENTS.slice(0, 8);
-  const galleryGarments = GARMENTS.filter(g => GARMENT_PHOTO[g.id]).slice(0, 12);
+  // Gallery: show wearing shots first (model photos), then garment close-ups
+  const wearingEntries = GARMENTS
+    .filter(g => MODEL_WEARING[g.id])
+    .map(g => ({ id: g.id, name: g.name, subcategory: g.subcategory, src: MODEL_WEARING[g.id] }));
+  const garmentEntries = GARMENTS
+    .filter(g => GARMENT_PHOTO[g.id] && !MODEL_WEARING[g.id])
+    .slice(0, Math.max(0, 12 - wearingEntries.length))
+    .map(g => ({ id: g.id, name: g.name, subcategory: g.subcategory, src: GARMENT_PHOTO[g.id] }));
+  const galleryItems = [...wearingEntries, ...garmentEntries].slice(0, 12);
 
   return (
     <div className="home-page">
@@ -62,7 +70,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="hero-stats">
-            <div className="hero-stat"><strong>19+</strong><span>Garment styles</span></div>
+            <div className="hero-stat"><strong>35+</strong><span>Garment styles</span></div>
             <div className="hero-stat-divider" />
             <div className="hero-stat"><strong>12</strong><span>Skin tones</span></div>
             <div className="hero-stat-divider" />
@@ -72,13 +80,13 @@ export default function HomePage() {
         <div className="hero-visual">
           <div className="hero-model-frame">
             <img
-              src="/fashion-assets/garments/lehenga-bridal.png"
-              alt="Bridal red lehenga on model"
+              src="/fashion-assets/wearing/wearing-pink-sangeet.png"
+              alt="Indian woman wearing blush pink sangeet lehenga"
               className="hero-garment-photo"
             />
           </div>
           <div className="hero-model-label">
-            <span>Bridal Lehenga · Zari Work · Rani Haar</span>
+            <span>Blush Sangeet Lehenga · Gold Zari · Rani Haar</span>
           </div>
         </div>
       </section>
@@ -160,17 +168,17 @@ export default function HomePage() {
           <p className="section-sub">Photorealistic Indian fashion — every garment studio-ready</p>
         </div>
         <div className="gallery-grid">
-          {galleryGarments.map(g => (
+          {galleryItems.map(item => (
             <Link
-              key={g.id}
-              href={`/studio?garment=${g.id}`}
+              key={item.id}
+              href={`/studio?garment=${item.id}`}
               className="gallery-item"
-              title={g.name}
+              title={item.name}
             >
-              <img src={GARMENT_PHOTO[g.id]} alt={g.name} />
+              <img src={item.src} alt={item.name} />
               <div className="gallery-item-overlay">
-                <span className="gallery-item-name">{g.name}</span>
-                <span className="gallery-item-cat">{g.subcategory}</span>
+                <span className="gallery-item-name">{item.name}</span>
+                <span className="gallery-item-cat">{item.subcategory}</span>
               </div>
             </Link>
           ))}
