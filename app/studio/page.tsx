@@ -8,6 +8,7 @@ import {
   type Garment, type GarmentSize,
 } from '@/lib/catalogue';
 import PhotoStudioViewer from '@/components/model/PhotoStudioViewer';
+import { MODEL_WEARING } from '@/components/model/PhotoStudioViewer';
 import { GARMENT_PHOTO, JEWELLERY_PHOTO } from '@/components/model/PhotoModelViewer';
 
 export default function StudioPage() {
@@ -373,7 +374,10 @@ function GarmentPanel({ store, activeGarment }: { store: StudioState; activeGarm
             key={g.id}
             className={`garment-item${activeGarment?.id === g.id ? ' selected' : ''}`}
             onClick={() => store.selectGarment(g)}
-            onMouseEnter={() => GARMENT_PHOTO[g.id] ? setHoveredPhoto({ src: GARMENT_PHOTO[g.id], name: g.name }) : undefined}
+            onMouseEnter={() => {
+              const hoverSrc = MODEL_WEARING[g.id] || GARMENT_PHOTO[g.id];
+              if (hoverSrc) setHoveredPhoto({ src: hoverSrc, name: g.name });
+            }}
             onMouseLeave={() => setHoveredPhoto(null)}
           >
             {GARMENT_PHOTO[g.id] ? (
