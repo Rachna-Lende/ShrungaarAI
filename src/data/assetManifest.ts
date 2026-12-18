@@ -41,13 +41,13 @@ export const LOOK_ASSETS: readonly LookAsset[] = [
   look('model-b', 'green-lehenga', 'none', true),
   look('model-b', 'green-lehenga', 'kundan-choker'),
   look('model-b', 'green-lehenga', 'emerald-rani-haar'),
-  look('model-b', 'red-saree', 'none'),
+  look('model-b', 'red-saree', 'none', true),
   look('model-b', 'red-saree', 'kundan-choker'),
   look('model-b', 'red-saree', 'emerald-rani-haar'),
 ];
 
 // ── JEWELLERY PRODUCT PHOTOGRAPHS (catalogue cards) ──
 export const JEWELLERY_PRODUCTS: readonly JewelleryProduct[] = [
-  { jewelleryId: 'kundan-choker', path: '/assets/jewellery/kundan-choker.png', verified: false },
-  { jewelleryId: 'emerald-rani-haar', path: '/assets/jewellery/emerald-rani-haar.png', verified: false },
+  { jewelleryId: 'kundan-choker', path: '/assets/jewellery/kundan-choker.png', verified: true },
+  { jewelleryId: 'emerald-rani-haar', path: '/assets/jewellery/emerald-rani-haar.png', verified: true },
 ];
