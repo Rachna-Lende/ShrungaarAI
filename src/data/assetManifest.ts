@@ -35,7 +35,7 @@ export const LOOK_ASSETS: readonly LookAsset[] = [
   look('model-a', 'red-saree', 'none'),
   look('model-a', 'red-saree', 'kundan-choker'),
   look('model-a', 'red-saree', 'emerald-rani-haar'),
-  look('model-b', 'white', 'none'),
+  look('model-b', 'white', 'none', true),
   look('model-b', 'white', 'kundan-choker'),
   look('model-b', 'white', 'emerald-rani-haar'),
   look('model-b', 'green-lehenga', 'none'),
