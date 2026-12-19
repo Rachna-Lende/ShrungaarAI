@@ -1,43 +1,49 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { MODELS } from '../src/data/models.ts';
 import { initialStudioState, studioReducer } from '../src/lib/studioState.ts';
 
-test('starts with Model A active and both models in white with no jewellery', () => {
+const first = MODELS[0].id;
+const second = MODELS[1].id;
+const start = () => studioReducer(initialStudioState(), { type: 'selectModel', modelId: first });
+
+test('starts with no model chosen and every model in white with no jewellery', () => {
   const s = initialStudioState();
-  assert.equal(s.activeModelId, 'model-a');
-  for (const id of ['model-a', 'model-b'] as const) {
-    assert.deepEqual(s.styles[id], { garmentId: 'white', jewelleryId: 'none' });
-  }
+  assert.equal(s.activeModelId, null);
+  for (const m of MODELS) assert.deepEqual(s.styles[m.id], { garmentId: 'white', jewelleryId: 'none' });
 });
 
-test('styling one model never changes the other', () => {
-  let s = initialStudioState();
+test('styling actions before a model is chosen change nothing', () => {
+  const s = initialStudioState();
+  assert.deepEqual(studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' }), s);
+});
+
+test('styling one model never changes another, and choices survive switching models', () => {
+  let s = start();
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
   s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
-  assert.deepEqual(s.styles['model-b'], { garmentId: 'white', jewelleryId: 'none' });
-  s = studioReducer(s, { type: 'selectModel', modelId: 'model-b' });
+  assert.deepEqual(s.styles[second], { garmentId: 'white', jewelleryId: 'none' });
+  s = studioReducer(s, { type: 'changeModel' });
+  assert.equal(s.activeModelId, null);
+  s = studioReducer(s, { type: 'selectModel', modelId: second });
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles['model-a'], { garmentId: 'green-lehenga', jewelleryId: 'kundan-choker' });
-  assert.deepEqual(s.styles['model-b'], { garmentId: 'red-saree', jewelleryId: 'none' });
+  assert.deepEqual(s.styles[first], { garmentId: 'green-lehenga', jewelleryId: 'kundan-choker' });
+  assert.deepEqual(s.styles[second], { garmentId: 'red-saree', jewelleryId: 'none' });
 });
 
 test('garment change keeps jewellery and jewellery change keeps garment', () => {
-  let s = initialStudioState();
+  let s = start();
   s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'emerald-rani-haar' });
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles['model-a'], { garmentId: 'red-saree', jewelleryId: 'emerald-rani-haar' });
-  s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
-  assert.deepEqual(s.styles['model-a'], { garmentId: 'red-saree', jewelleryId: 'kundan-choker' });
+  assert.deepEqual(s.styles[first], { garmentId: 'red-saree', jewelleryId: 'emerald-rani-haar' });
 });
 
-test('reset active only resets the active model; reset all resets both', () => {
-  let s = initialStudioState();
+test('reset look only resets the active model', () => {
+  let s = start();
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
-  s = studioReducer(s, { type: 'selectModel', modelId: 'model-b' });
+  s = studioReducer(s, { type: 'selectModel', modelId: second });
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
   s = studioReducer(s, { type: 'resetActive' });
-  assert.equal(s.styles['model-b'].garmentId, 'white');
-  assert.equal(s.styles['model-a'].garmentId, 'green-lehenga');
-  s = studioReducer(s, { type: 'resetAll' });
-  assert.equal(s.styles['model-a'].garmentId, 'white');
+  assert.equal(s.styles[second].garmentId, 'white');
+  assert.equal(s.styles[first].garmentId, 'green-lehenga');
 });

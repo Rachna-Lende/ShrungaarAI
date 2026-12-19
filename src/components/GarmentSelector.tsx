@@ -13,8 +13,8 @@ interface GarmentSelectorProps {
 export default function GarmentSelector({ modelId, selectedId, onSelect }: GarmentSelectorProps) {
   return (
     <section aria-label="Garments">
-      <h2>Garment</h2>
-      <div className="card-row">
+      <h2>Outfit</h2>
+      <div className="chip-grid">
         {GARMENTS.map((g) => {
           const thumb = resolveLook(modelId, g.id, 'none');
           return (
@@ -23,7 +23,7 @@ export default function GarmentSelector({ modelId, selectedId, onSelect }: Garme
               type="button"
               data-garment={g.id}
               aria-pressed={g.id === selectedId}
-              className={`option-card${g.id === selectedId ? ' is-selected' : ''}`}
+              className={`chip${g.id === selectedId ? ' is-selected' : ''}`}
               onClick={() => onSelect(g.id)}
             >
               <span className="thumb thumb-garment">

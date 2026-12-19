@@ -6,40 +6,36 @@ import { MODELS } from '../data/models';
 import { initialStudioState, studioReducer } from '../lib/studioState';
 import GarmentSelector from './GarmentSelector';
 import JewellerySelector from './JewellerySelector';
+import ModelPicker from './ModelPicker';
 import ModelPreview from './ModelPreview';
-import ModelSelector from './ModelSelector';
 
 export default function StylingStudio() {
   const [state, dispatch] = useReducer(studioReducer, undefined, initialStudioState);
-  const active = state.styles[state.activeModelId];
+  const activeId = state.activeModelId;
 
   useEffect(() => {
-    for (const asset of LOOK_ASSETS.filter((a) => a.verified)) new Image().src = asset.path;
-  }, []);
+    if (!activeId) return;
+    for (const asset of LOOK_ASSETS.filter((a) => a.verified && a.modelId === activeId)) new Image().src = asset.path;
+  }, [activeId]);
+
+  if (!activeId) return <ModelPicker onSelect={(modelId) => dispatch({ type: 'selectModel', modelId })} />;
+
+  const model = MODELS.find((m) => m.id === activeId)!;
+  const active = state.styles[activeId];
 
   return (
     <main className="studio">
-      <header className="studio-head">
-        <h1>Shrungaar AI</h1>
-      </header>
-
-      <ModelSelector activeModelId={state.activeModelId} onSelect={(modelId) => dispatch({ type: 'selectModel', modelId })} />
-
-      <div className="models" data-active={state.activeModelId}>
-        {MODELS.map((model) => (
-          <ModelPreview
-            key={model.id}
-            model={model}
-            style={state.styles[model.id]}
-            isActive={model.id === state.activeModelId}
-            onSelect={() => dispatch({ type: 'selectModel', modelId: model.id })}
-          />
-        ))}
-      </div>
-
-      <div className="controls">
+      <ModelPreview model={model} style={active} />
+      <aside className="panel">
+        <div className="panel-head">
+          <div>
+            <h1>{model.name}</h1>
+            <small>{model.descriptor}</small>
+          </div>
+          <button type="button" className="link-btn" onClick={() => dispatch({ type: 'changeModel' })}>Change model</button>
+        </div>
         <GarmentSelector
-          modelId={state.activeModelId}
+          modelId={activeId}
           selectedId={active.garmentId}
           onSelect={(garmentId) => dispatch({ type: 'selectGarment', garmentId })}
         />
@@ -47,11 +43,8 @@ export default function StylingStudio() {
           selectedId={active.jewelleryId}
           onSelect={(jewelleryId) => dispatch({ type: 'selectJewellery', jewelleryId })}
         />
-        <div className="reset-row">
-          <button type="button" onClick={() => dispatch({ type: 'resetActive' })}>Reset selected model</button>
-          <button type="button" onClick={() => dispatch({ type: 'resetAll' })}>Reset both models</button>
-        </div>
-      </div>
+        <button type="button" className="link-btn reset" onClick={() => dispatch({ type: 'resetActive' })}>Reset look</button>
+      </aside>
     </main>
   );
 }

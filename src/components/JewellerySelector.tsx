@@ -12,7 +12,7 @@ export default function JewellerySelector({ selectedId, onSelect }: JewellerySel
   return (
     <section aria-label="Jewellery">
       <h2>Necklace</h2>
-      <div className="card-row">
+      <div className="chip-grid">
         {JEWELLERY.map((j) => {
           const product = JEWELLERY_PRODUCTS.find((p) => p.jewelleryId === j.id);
           return (
@@ -21,7 +21,7 @@ export default function JewellerySelector({ selectedId, onSelect }: JewellerySel
               type="button"
               data-jewellery={j.id}
               aria-pressed={j.id === selectedId}
-              className={`option-card${j.id === selectedId ? ' is-selected' : ''}`}
+              className={`chip${j.id === selectedId ? ' is-selected' : ''}`}
               onClick={() => onSelect(j.id)}
             >
               <span className="thumb thumb-jewel">

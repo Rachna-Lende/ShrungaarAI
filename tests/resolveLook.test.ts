@@ -7,9 +7,9 @@ import { JEWELLERY } from '../src/data/jewellery.ts';
 import { MODELS } from '../src/data/models.ts';
 import { resolveLook } from '../src/lib/resolveLook.ts';
 
-test('manifest has exactly 18 unique looks', () => {
-  assert.equal(LOOK_ASSETS.length, 18);
-  assert.equal(new Set(LOOK_ASSETS.map((a) => a.path)).size, 18);
+test('manifest has one unique look per model x garment x jewellery', () => {
+  assert.equal(LOOK_ASSETS.length, MODELS.length * GARMENTS.length * JEWELLERY.length);
+  assert.equal(new Set(LOOK_ASSETS.map((a) => a.path)).size, LOOK_ASSETS.length);
 });
 
 test('every model + garment + jewellery resolves to its own file name', () => {

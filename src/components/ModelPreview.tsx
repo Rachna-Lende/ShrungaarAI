@@ -5,13 +5,6 @@ import type { ModelInfo } from '../data/models';
 import { resolveLook } from '../lib/resolveLook';
 import type { ModelStyle } from '../lib/studioState';
 
-interface ModelPreviewProps {
-  model: ModelInfo;
-  style: ModelStyle;
-  isActive: boolean;
-  onSelect: () => void;
-}
-
 function MissingLook({ path }: { path: string }) {
   return (
     <span className="asset-missing" role="alert">
@@ -28,28 +21,15 @@ function LookImage({ path, alt }: { path: string; alt: string }) {
   return <img src={path} alt={alt} data-look={path} onError={() => setFailedPath(path)} />;
 }
 
-export default function ModelPreview({ model, style, isActive, onSelect }: ModelPreviewProps) {
+export default function ModelPreview({ model, style }: { model: ModelInfo; style: ModelStyle }) {
   const look = resolveLook(model.id, style.garmentId, style.jewelleryId);
   return (
-    <button
-      type="button"
-      className={`model-card${isActive ? ' is-active' : ''}`}
-      data-model={model.id}
-      aria-pressed={isActive}
-      onClick={onSelect}
-    >
-      <span className="model-frame">
-        {look.verified ? (
-          <LookImage path={look.path} alt={`${model.name} — ${model.descriptor}`} />
-        ) : (
-          <MissingLook path={look.path} />
-        )}
-      </span>
-      <span className="model-caption">
-        <strong>{model.name}</strong>
-        <small>{model.descriptor}</small>
-        {isActive && <em>Styling now</em>}
-      </span>
-    </button>
+    <section className="preview" data-model={model.id} aria-label={`${model.name} preview`}>
+      {look.verified ? (
+        <LookImage path={look.path} alt={`${model.name} — ${model.descriptor}`} />
+      ) : (
+        <MissingLook path={look.path} />
+      )}
+    </section>
   );
 }
