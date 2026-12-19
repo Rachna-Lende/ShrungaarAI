@@ -1,5 +1,6 @@
 import { DEFAULT_GARMENT_ID, type GarmentId } from '../data/garments.ts';
 import { DEFAULT_JEWELLERY_ID, type JewelleryId } from '../data/jewellery.ts';
+import { hasLook } from '../data/assetManifest.ts';
 import { MODELS, type ModelId } from '../data/models.ts';
 
 export interface ModelStyle {
@@ -34,7 +35,12 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
     case 'changeModel':
       return { ...state, activeModelId: null };
     case 'selectGarment':
-      return id ? { ...state, styles: { ...state.styles, [id]: { ...state.styles[id], garmentId: action.garmentId } } } : state;
+      if (!id) return state;
+      {
+        const cur = state.styles[id];
+        const jewelleryId = hasLook(id, action.garmentId, cur.jewelleryId) ? cur.jewelleryId : DEFAULT_JEWELLERY_ID;
+        return { ...state, styles: { ...state.styles, [id]: { garmentId: action.garmentId, jewelleryId } } };
+      }
     case 'selectJewellery':
       return id ? { ...state, styles: { ...state.styles, [id]: { ...state.styles[id], jewelleryId: action.jewelleryId } } } : state;
     case 'resetActive':

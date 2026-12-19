@@ -40,6 +40,8 @@ export default function StylingStudio() {
           onSelect={(garmentId) => dispatch({ type: 'selectGarment', garmentId })}
         />
         <JewellerySelector
+          modelId={activeId}
+          garmentId={active.garmentId}
           selectedId={active.jewelleryId}
           onSelect={(jewelleryId) => dispatch({ type: 'selectJewellery', jewelleryId })}
         />

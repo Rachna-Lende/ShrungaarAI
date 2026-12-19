@@ -1,19 +1,23 @@
 'use client';
 
-import { JEWELLERY_PRODUCTS } from '../data/assetManifest';
-import { JEWELLERY, type JewelleryId } from '../data/jewellery';
+import { JEWELLERY_PRODUCTS, jewelleryFor } from '../data/assetManifest';
+import type { JewelleryId } from '../data/jewellery';
+import type { GarmentId } from '../data/garments';
+import type { ModelId } from '../data/models';
 
 interface JewellerySelectorProps {
+  modelId: ModelId;
+  garmentId: GarmentId;
   selectedId: JewelleryId;
   onSelect: (jewelleryId: JewelleryId) => void;
 }
 
-export default function JewellerySelector({ selectedId, onSelect }: JewellerySelectorProps) {
+export default function JewellerySelector({ modelId, garmentId, selectedId, onSelect }: JewellerySelectorProps) {
   return (
     <section aria-label="Jewellery">
       <h2>Necklace</h2>
       <div className="chip-grid">
-        {JEWELLERY.map((j) => {
+        {jewelleryFor(modelId, garmentId).map((j) => {
           const product = JEWELLERY_PRODUCTS.find((p) => p.jewelleryId === j.id);
           return (
             <button

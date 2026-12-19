@@ -47,3 +47,11 @@ test('reset look only resets the active model', () => {
   assert.equal(s.styles[second].garmentId, 'white');
   assert.equal(s.styles[first].garmentId, 'green-lehenga');
 });
+
+test('switching to a garment that lacks the chosen necklace falls back to no necklace', () => {
+  let s = studioReducer(initialStudioState(), { type: 'selectModel', modelId: 'model-c' });
+  s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
+  s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
+  s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
+  assert.deepEqual(s.styles['model-c'], { garmentId: 'red-saree', jewelleryId: 'none' });
+});

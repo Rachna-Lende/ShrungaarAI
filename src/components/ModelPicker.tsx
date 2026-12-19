@@ -1,6 +1,7 @@
 'use client';
 
-import { MODELS, type ModelId } from '../data/models';
+import { modelsWithBase } from '../data/assetManifest';
+import type { ModelId } from '../data/models';
 import { resolveLook } from '../lib/resolveLook';
 
 export default function ModelPicker({ onSelect }: { onSelect: (modelId: ModelId) => void }) {
@@ -11,7 +12,7 @@ export default function ModelPicker({ onSelect }: { onSelect: (modelId: ModelId)
         <p>Choose your model to begin styling</p>
       </header>
       <div className="picker-grid">
-        {MODELS.map((m) => {
+        {modelsWithBase().map((m) => {
           const look = resolveLook(m.id, 'white', 'none');
           return (
             <button key={m.id} type="button" className="picker-card" data-model={m.id} onClick={() => onSelect(m.id)}>

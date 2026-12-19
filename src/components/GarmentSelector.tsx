@@ -1,6 +1,7 @@
 'use client';
 
-import { GARMENTS, type GarmentId } from '../data/garments';
+import { garmentsFor } from '../data/assetManifest';
+import type { GarmentId } from '../data/garments';
 import type { ModelId } from '../data/models';
 import { resolveLook } from '../lib/resolveLook';
 
@@ -15,7 +16,7 @@ export default function GarmentSelector({ modelId, selectedId, onSelect }: Garme
     <section aria-label="Garments">
       <h2>Outfit</h2>
       <div className="chip-grid">
-        {GARMENTS.map((g) => {
+        {garmentsFor(modelId).map((g) => {
           const thumb = resolveLook(modelId, g.id, 'none');
           return (
             <button
