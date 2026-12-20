@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MODELS } from '../src/data/models.ts';
+import { hasLook } from '../src/data/assetManifest.ts';
 import { initialStudioState, studioReducer } from '../src/lib/studioState.ts';
 
 const first = MODELS[0].id;
@@ -48,10 +49,15 @@ test('reset look only resets the active model', () => {
   assert.equal(s.styles[first].garmentId, 'green-lehenga');
 });
 
-test('switching to a garment that lacks the chosen necklace falls back to no necklace', () => {
-  let s = studioReducer(initialStudioState(), { type: 'selectModel', modelId: 'model-c' });
+test('switching to a garment that lacks the chosen necklace falls back to no necklace', (ctx) => {
+  // Find any model where green-lehenga has a necklace look that red-saree lacks (data-driven: coverage grows over time).
+  const gap = MODELS.map((m) => m.id).find(
+    (id) => hasLook(id, 'green-lehenga', 'kundan-choker') && hasLook(id, 'red-saree', 'none') && !hasLook(id, 'red-saree', 'kundan-choker'),
+  );
+  if (!gap) return ctx.skip('no model currently has that coverage gap');
+  let s = studioReducer(initialStudioState(), { type: 'selectModel', modelId: gap });
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
   s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
   s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles['model-c'], { garmentId: 'red-saree', jewelleryId: 'none' });
+  assert.deepEqual(s.styles[gap], { garmentId: 'red-saree', jewelleryId: 'none' });
 });
