@@ -15,7 +15,7 @@ export const MODELS: readonly ModelInfo[] = [
   { id: 'model-f', name: 'Model F', descriptor: 'Medium brown · Plus-size · 5′4″' },
   { id: 'model-g', name: 'Model G', descriptor: 'Deep dark brown · Tall · 5′8″' },
   { id: 'model-h', name: 'Model H', descriptor: 'Medium brown · Curvy · 5′2″' },
-  { id: 'model-i', name: 'Model I', descriptor: 'Deep dark brown · Petite · 5′1″' },
+  { id: 'model-i', name: 'Model I', descriptor: 'Dusky brown · Petite · 5′1″' },
 ];
 
 export const DEFAULT_MODEL_ID: ModelId = 'model-a';
