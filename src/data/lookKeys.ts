@@ -43,6 +43,7 @@ export const LOOK_KEYS: readonly string[] = [
   "model-d|white|emerald-rani-haar",
   "model-d|white|kundan-choker",
   "model-d|white|none",
+  "model-e|bengali-saree|none",
   "model-e|green-lehenga|emerald-rani-haar",
   "model-e|green-lehenga|kundan-choker",
   "model-e|green-lehenga|none",
