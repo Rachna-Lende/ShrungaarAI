@@ -1,4 +1,4 @@
-export type JewelleryId = 'none' | 'kundan-choker' | 'emerald-rani-haar' | 'temple-haram' | 'palakka-mala';
+export type JewelleryId = 'none' | 'kundan-choker' | 'emerald-rani-haar' | 'temple-haram' | 'palakka-mala' | 'thushi';
 
 export interface JewelleryInfo {
   id: JewelleryId;
@@ -12,6 +12,7 @@ export const JEWELLERY: readonly JewelleryInfo[] = [
   { id: 'emerald-rani-haar', name: 'Emerald Rani Haar', note: 'Gold & emerald' },
   { id: 'temple-haram', name: 'Temple Haram', note: 'South Indian gold' },
   { id: 'palakka-mala', name: 'Palakka Mala', note: 'Kerala gold & ruby' },
+  { id: 'thushi', name: 'Thushi', note: 'Maharashtra gold beads' },
 ];
 
 export const DEFAULT_JEWELLERY_ID: JewelleryId = 'none';
