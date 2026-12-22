@@ -5,7 +5,7 @@ const root = new URL('../public/assets/looks/', import.meta.url);
 const keys = [];
 for (const dir of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
   for (const f of readdirSync(new URL(`${dir.name}/`, root))) {
-    const m = f.match(new RegExp(`^${dir.name}-(.+)-(none|kundan-choker|emerald-rani-haar|temple-haram|palakka-mala|thushi|rajasthani-aad|bengali-chik)\\.webp$`));
+    const m = f.match(new RegExp(`^${dir.name}-(.+)-(none|kundan-choker|emerald-rani-haar|temple-haram|palakka-mala|thushi|rajasthani-aad|bengali-chik|assamese-jonbiri)\\.webp$`));
     if (m) keys.push(`${dir.name}|${m[1]}|${m[2]}`);
   }
 }
