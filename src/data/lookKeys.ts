@@ -64,6 +64,7 @@ export const LOOK_KEYS: readonly string[] = [
   "model-e|green-lehenga|none",
   "model-e|kanjivaram-saree|none",
   "model-e|kanjivaram-saree|temple-haram",
+  "model-e|kerala-kasavu|none",
   "model-e|nauvari-saree|none",
   "model-e|nauvari-saree|thushi",
   "model-e|red-saree|emerald-rani-haar",
