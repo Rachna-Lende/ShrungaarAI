@@ -13,4 +13,4 @@ Clean-slate rebuild. The previous application is archived on the `archive/*-pre-
   ```
 
 - Run it on your own computer. After approving, run `node scripts/build-manifest.mjs` and commit `public/assets/generated/`.
-- New layer art: put items on a 3x2 magenta sheet and run `node scripts/cut-sprites.mjs <sheet.png> id1,...,id6`.
+- New layer art: put items on a 3x2 magenta sheet and run `node scripts/cut-sprites.mjs <sheet.png> id1,...,id6`, then `node scripts/shape-layers.mjs` once if you recut bangles, bracelet or gajra.

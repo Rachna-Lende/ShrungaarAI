@@ -15,6 +15,8 @@ export interface Layer {
   width: number;
   originY: number;
   mirror: boolean;
+  /** Degrees, to follow the forearm. */
+  rotate: number;
 }
 
 export interface ComposedLook {
@@ -29,7 +31,7 @@ export interface ComposedLook {
 export const combinationId = (m: ModelId, g: GarmentId, worn: readonly JewelleryId[]) =>
   `${m}__${g}__${worn.length ? [...worn].sort().join('+') : 'none'}`;
 
-const ORDER = ['kamarband', 'long-necklace', 'short-necklace'];
+const ORDER = ['gajra', 'kamarband', 'long-necklace', 'short-necklace'];
 
 /**
  * Shows exactly the chosen pieces and nothing else: an approved AI image of that set if one exists,
@@ -42,7 +44,7 @@ export function composeLook(m: ModelId, g: GarmentId, worn: readonly JewelleryId
   if (COMBOS[id]) return { id, source: 'generated', image: COMBOS[id], layers: [] };
 
   const layers: Layer[] = [];
-  const rank = (w: JewelleryId) => ORDER.indexOf(jewelleryById(w)!.category);
+  const rank = (w: JewelleryId) => (ORDER.indexOf(jewelleryById(w)!.category) + 1 || ORDER.length + 1);
   let onLeftWrist = 0;
   let onRightWrist = 0;
   let longNecklaces = 0;
@@ -55,10 +57,16 @@ export function composeLook(m: ModelId, g: GarmentId, worn: readonly JewelleryId
       const [x, y] = anchor.points[p.at];
       // Pieces sharing a wrist sit one above another up the forearm.
       const stack = p.at === 'wristLeft' ? onLeftWrist++ : p.at === 'wristRight' ? onRightWrist++ : -1;
+      const wrist = stack < 0 ? undefined : anchor.wrists![p.at as 'wristLeft' | 'wristRight'];
+      // The gajra is pinned at the back: it falls from behind her right ear towards the shoulder.
+      const behind = item.category === 'gajra';
       layers.push({
         key: `${w}-${i}`, jewelleryId: w, art: item.art,
-        left: x * 100, top: y * 100, width: p.width * grow * anchor.face * 100,
-        originY: stack < 0 ? p.originY : 0.5 + stack * 0.9, mirror: p.mirror,
+        left: (x + (behind ? 0.04 * anchor.face : 0)) * 100,
+        top: (y + (behind ? 0.5 * anchor.face : 0)) * 100,
+        width: p.width * grow * (wrist ? wrist.width : anchor.face) * 100,
+        rotate: wrist?.tilt ?? 0,
+        originY: stack < 0 ? p.originY : 0.5 + stack * 0.95, mirror: p.mirror,
       });
     });
   }
