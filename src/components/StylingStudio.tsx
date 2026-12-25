@@ -5,6 +5,7 @@ import { MODELS } from '../data/models';
 import { composeLook } from '../lib/composeLook';
 import { cleanWorn, decodeLook, encodeLook, isGarment, isModel, parseSaved, type SavedLook } from '../lib/looks';
 import { initialStudioState, studioReducer } from '../lib/studioState';
+import BridalStudio from './BridalStudio';
 import JewellerySelector from './JewellerySelector';
 import ModelPicker from './ModelPicker';
 import ModelPreview from './ModelPreview';
@@ -13,8 +14,8 @@ import ThemeToggle from './ThemeToggle';
 import Wardrobe from './Wardrobe';
 
 const STORE = 'shrungaar:v1';
-type Tab = 'outfits' | 'jewellery' | 'saved';
-const TABS: readonly [Tab, string][] = [['outfits', 'Outfits'], ['jewellery', 'Jewellery'], ['saved', 'Saved']];
+type Tab = 'outfits' | 'bridal' | 'jewellery' | 'saved';
+const TABS: readonly [Tab, string][] = [['outfits', 'Outfits'], ['bridal', 'Bridal'], ['jewellery', 'Jewellery'], ['saved', 'Saved']];
 
 export default function StylingStudio() {
   const [state, dispatch] = useReducer(studioReducer, undefined, initialStudioState);
@@ -83,7 +84,15 @@ export default function StylingStudio() {
             </div>
             <button type="button" className="link-btn" onClick={() => dispatch({ type: 'changeModel' })}>Change model</button>
           </div>
+          <div className="switch">
+            <button type="button" aria-pressed={tab !== 'bridal'} onClick={() => setTab('outfits')}>Wardrobe</button>
+            <button type="button" aria-pressed={tab === 'bridal'} onClick={() => setTab('bridal')}>Bridal studio</button>
+          </div>
+          {tab === 'bridal' ? (
+            <BridalStudio modelId={activeId} onWear={(l) => dispatch({ type: 'applyLook', modelId: activeId, garmentId: l.garmentId, worn: l.worn })} />
+          ) : (
           <Wardrobe key={activeId} modelId={activeId} selectedId={garmentId} onSelect={(id) => dispatch({ type: 'selectGarment', garmentId: id })} />
+          )}
         </aside>
         <ModelPreview
           key={activeId}

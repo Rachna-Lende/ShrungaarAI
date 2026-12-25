@@ -87,6 +87,15 @@ h1, h2, .brand { font-family: var(--serif), Georgia, serif; font-weight: 600; ma
 .bar button[aria-pressed='true'], .bar .primary { background: var(--burgundy); border-color: var(--burgundy); color: var(--on-accent); }
 .segment { display: flex; gap: 2px; margin-right: 6px; }
 
+.switch { display: flex; gap: 4px; }
+.switch button { flex: 1; padding: 7px; background: none; border: 0; border-bottom: 2px solid var(--line); cursor: pointer; }
+.switch button[aria-pressed='true'] { border-color: var(--burgundy); color: var(--burgundy); font-weight: 600; }
+.bridal { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bridal .card { width: 100%; flex-direction: row; gap: 10px; text-align: left; padding: 6px; }
+.bridal .card-photo { width: 72px; flex-shrink: 0; align-self: flex-start; }
+.bridal-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bridal-text strong { font-size: 14px; }
+.bridal .missing { font-style: italic; }
 .saved { list-style: none; margin: 0 0 10px; padding: 0; }
 .saved li { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .saved-name { min-width: 0; background: transparent; border: 0; border-bottom: 1px dashed var(--line); }
@@ -111,8 +120,10 @@ h1, h2, .brand { font-family: var(--serif), Georgia, serif; font-weight: 600; ma
   .tabs button { flex: 1; padding: 7px; background: none; border: 0; border-bottom: 2px solid var(--line); }
   .tabs button[aria-pressed='true'] { border-color: var(--burgundy); color: var(--burgundy); font-weight: 600; }
   .panel { grid-row: 3; }
-  .studio[data-tab='outfits'] .pane-side, .studio:not([data-tab='outfits']) .pane-outfits,
+  .studio[data-tab='outfits'] .pane-side, .studio[data-tab='bridal'] .pane-side,
+  .studio[data-tab='jewellery'] .pane-outfits, .studio[data-tab='saved'] .pane-outfits,
   .studio[data-tab='jewellery'] .pane-saved, .studio[data-tab='saved'] .pane-jewellery { display: none; }
+  .switch { display: none; }
   .bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
   .bar > * { flex-shrink: 0; white-space: nowrap; }
   .garment-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
