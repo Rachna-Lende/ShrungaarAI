@@ -1,21 +1,90 @@
-export type JewelleryId = 'none' | 'kundan-choker' | 'emerald-rani-haar' | 'temple-haram' | 'palakka-mala' | 'thushi' | 'rajasthani-aad' | 'bengali-chik' | 'assamese-jonbiri';
+/** A point on the model that jewellery attaches to (see anchors.ts). */
+export type AnchorPoint =
+  | 'earLeft' | 'earRight' | 'forehead' | 'hairline' | 'nose' | 'neck' | 'hairSide'
+  | 'armRight' | 'wristLeft' | 'wristRight' | 'fingerLeft' | 'waist' | 'ankleLeft' | 'ankleRight';
 
-export interface JewelleryInfo {
-  id: JewelleryId;
+export type CategoryId =
+  | 'short-necklace' | 'long-necklace' | 'earrings' | 'nose' | 'maang-tikka' | 'matha-patti'
+  | 'bangles-left' | 'bangles-right' | 'bracelet' | 'ring' | 'kamarband' | 'anklet'
+  | 'hair-ornament' | 'gajra' | 'bajuband';
+
+export interface Category {
+  id: CategoryId;
   name: string;
-  note: string;
+  /** How many pieces of this category can be worn together (layering). */
+  max: number;
 }
 
-export const JEWELLERY: readonly JewelleryInfo[] = [
-  { id: 'none', name: 'No Jewellery', note: 'Reset' },
-  { id: 'kundan-choker', name: 'Gold Kundan Choker', note: 'Polki & pearls' },
-  { id: 'emerald-rani-haar', name: 'Emerald Rani Haar', note: 'Gold & emerald' },
-  { id: 'temple-haram', name: 'Temple Haram', note: 'South Indian gold' },
-  { id: 'palakka-mala', name: 'Palakka Mala', note: 'Kerala gold & ruby' },
-  { id: 'thushi', name: 'Thushi', note: 'Maharashtra gold beads' },
-  { id: 'rajasthani-aad', name: 'Rajasthani Aad', note: 'Gold & kundan' },
-  { id: 'bengali-chik', name: 'Bengali Chik', note: 'Gold choker' },
-  { id: 'assamese-jonbiri', name: 'Assamese Jonbiri', note: 'Gold crescents' },
+export const CATEGORIES: readonly Category[] = [
+  { id: 'short-necklace', name: 'Short necklace / Choker', max: 1 },
+  { id: 'long-necklace', name: 'Long necklace / Rani Haar', max: 2 },
+  { id: 'earrings', name: 'Earrings', max: 1 },
+  { id: 'nose', name: 'Nose ring / Nath', max: 1 },
+  { id: 'maang-tikka', name: 'Maang Tikka', max: 1 },
+  { id: 'matha-patti', name: 'Matha Patti', max: 1 },
+  { id: 'bangles-left', name: 'Left-hand bangles', max: 2 },
+  { id: 'bangles-right', name: 'Right-hand bangles', max: 2 },
+  { id: 'bracelet', name: 'Bracelets', max: 1 },
+  { id: 'ring', name: 'Finger rings', max: 1 },
+  { id: 'kamarband', name: 'Kamarband', max: 1 },
+  { id: 'anklet', name: 'Anklets', max: 1 },
+  { id: 'hair-ornament', name: 'Hair ornaments', max: 1 },
+  { id: 'gajra', name: 'Gajra', max: 1 },
+  { id: 'bajuband', name: 'Bajuband', max: 1 },
 ];
 
-export const DEFAULT_JEWELLERY_ID: JewelleryId = 'none';
+export interface Placement {
+  at: AnchorPoint;
+  /** Width of the art, as a multiple of the model's face width. */
+  width: number;
+  /** Which point of the art sits on the anchor (0 = top, 0.5 = middle). */
+  originY: number;
+  mirror: boolean;
+}
+
+export interface JewelleryInfo {
+  id: string;
+  category: CategoryId;
+  name: string;
+  note: string;
+  /** Transparent artwork in /assets/layers, used for the layered preview. */
+  art: string;
+  placements: readonly Placement[];
+}
+
+const item = (
+  id: string, category: CategoryId, name: string, note: string, placements: Placement[], art = id,
+): JewelleryInfo => ({ id, category, name, note, placements, art: `/assets/layers/${art}.png` });
+
+const at = (point: AnchorPoint, width: number, originY = 0, mirror = false): Placement => ({ at: point, width, originY, mirror });
+
+export const JEWELLERY: readonly JewelleryInfo[] = [
+  item('kundan-choker', 'short-necklace', 'Gold Kundan Choker', 'Polki & pearls', [at('neck', 0.82, 0.35)]),
+  item('bengali-chik', 'short-necklace', 'Bengali Chik', 'Gold choker', [at('neck', 0.78, 0.4)]),
+  item('thushi', 'short-necklace', 'Thushi', 'Maharashtra gold beads', [at('neck', 0.76, 0.4)]),
+  item('emerald-rani-haar', 'long-necklace', 'Emerald Rani Haar', 'Gold & emerald', [at('neck', 1.05, 0.08)]),
+  item('temple-haram', 'long-necklace', 'Temple Haram', 'South Indian gold', [at('neck', 1.0, 0.05)]),
+  item('palakka-mala', 'long-necklace', 'Palakka Mala', 'Kerala gold & ruby', [at('neck', 0.98, 0.05)]),
+  item('rajasthani-aad', 'long-necklace', 'Rajasthani Aad', 'Gold & kundan', [at('neck', 0.95, 0.2)]),
+  item('assamese-jonbiri', 'long-necklace', 'Assamese Jonbiri', 'Gold crescents', [at('neck', 0.98, 0.12)]),
+  item('jhumka', 'earrings', 'Gold Jhumkas', 'Bell drops', [at('earLeft', 0.2, 0.05), at('earRight', 0.2, 0.05)]),
+  item('nath', 'nose', 'Nath', 'Pearl & ruby hoop', [at('nose', 0.26, 0.2)]),
+  item('maang-tikka', 'maang-tikka', 'Kundan Maang Tikka', 'Centre parting', [at('hairline', 0.2, 0.55)]),
+  item('matha-patti', 'matha-patti', 'Matha Patti', 'Forehead chains', [at('forehead', 0.98, 0.45)]),
+  item('gold-bangles-left', 'bangles-left', 'Gold Bangles', 'Left wrist', [at('wristLeft', 0.46, 0.7)], 'gold-bangles'),
+  item('glass-bangles-left', 'bangles-left', 'Red Glass Bangles', 'Left wrist', [at('wristLeft', 0.44, 0.1)], 'glass-bangles'),
+  item('gold-bangles-right', 'bangles-right', 'Gold Bangles', 'Right wrist', [at('wristRight', 0.46, 0.7, true)], 'gold-bangles'),
+  item('glass-bangles-right', 'bangles-right', 'Red Glass Bangles', 'Right wrist', [at('wristRight', 0.44, 0.1, true)], 'glass-bangles'),
+  item('kundan-bracelet', 'bracelet', 'Kundan Bracelet', 'Left wrist', [at('wristLeft', 0.4, 0.5)]),
+  item('gold-ring', 'ring', 'Kundan Ring', 'Left hand', [at('fingerLeft', 0.13, 0.5)]),
+  item('gold-kamarband', 'kamarband', 'Gold Kamarband', 'Waist chain', [at('waist', 1.9, 0.2)]),
+  item('payal', 'anklet', 'Payal', 'Silver anklets', [at('ankleLeft', 0.38, 0.4), at('ankleRight', 0.38, 0.4, true)]),
+  item('hair-pin', 'hair-ornament', 'Gold Hair Flower', 'Side ornament', [at('hairSide', 0.34, 0.5)]),
+  item('jasmine-gajra', 'gajra', 'Jasmine Gajra', 'Fresh mogra', [at('hairline', 0.9, 0.95)]),
+  item('gold-bajuband', 'bajuband', 'Gold Bajuband', 'Upper arm', [at('armRight', 0.42, 0.5)]),
+];
+
+export type JewelleryId = string;
+
+export const jewelleryById = (id: string) => JEWELLERY.find((j) => j.id === id);
+export const categoryById = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)!;

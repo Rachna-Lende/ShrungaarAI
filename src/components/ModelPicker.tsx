@@ -2,7 +2,7 @@
 
 import { modelsWithBase } from '../data/assetManifest';
 import type { ModelId } from '../data/models';
-import { resolveLook } from '../lib/resolveLook';
+import { lookPath } from '../data/assetManifest';
 
 export default function ModelPicker({ onSelect }: { onSelect: (modelId: ModelId) => void }) {
   return (
@@ -13,12 +13,12 @@ export default function ModelPicker({ onSelect }: { onSelect: (modelId: ModelId)
       </header>
       <div className="picker-grid">
         {modelsWithBase().map((m) => {
-          const look = resolveLook(m.id, 'white', 'none');
+          const src = lookPath(m.id, 'white', 'none');
           return (
             <button key={m.id} type="button" className="picker-card" data-model={m.id} onClick={() => onSelect(m.id)}>
               <span className="picker-frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={look.path} alt={`${m.name} — ${m.descriptor}`} />
+                <img src={src} alt={`${m.name} — ${m.descriptor}`} />
               </span>
               <strong>{m.name}</strong>
               <small>{m.descriptor}</small>

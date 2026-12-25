@@ -1,3 +1,16 @@
 # Shrungaar AI
 
 Clean-slate rebuild. The previous application is archived on the `archive/*-pre-rebuild-20261218` branches.
+
+## Jewellery layering and AI generation
+
+- Customers can wear many pieces at once. An exact photograph is used when one exists, then an approved AI image, and otherwise transparent artwork (`public/assets/layers/`) is layered on the photo and labelled as a preview.
+- `/admin` generates missing combinations with the OpenAI image API, for review before use. It is off until you set both values in `.env.local` (never commit them):
+
+  ```
+  ADMIN_TOKEN=a long password you choose
+  OPENAI_API_KEY=your key (images are billed to your OpenAI account)
+  ```
+
+- Run it on your own computer. After approving, run `node scripts/build-manifest.mjs` and commit `public/assets/generated/`.
+- New layer art: put items on a 3x2 magenta sheet and run `node scripts/cut-sprites.mjs <sheet.png> id1,...,id6`.

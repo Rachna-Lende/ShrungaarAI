@@ -1,31 +1,54 @@
 import { DEFAULT_GARMENT_ID, type GarmentId } from '../data/garments.ts';
-import { DEFAULT_JEWELLERY_ID, type JewelleryId } from '../data/jewellery.ts';
-import { hasLook } from '../data/assetManifest.ts';
+import { categoryById, jewelleryById, type JewelleryId } from '../data/jewellery.ts';
 import { MODELS, type ModelId } from '../data/models.ts';
 
-export interface ModelStyle {
-  garmentId: GarmentId;
-  jewelleryId: JewelleryId;
+/** What can be undone: each model's outfit, and the jewellery box that travels between models. */
+export interface Outfit {
+  garments: Record<ModelId, GarmentId>;
+  worn: readonly JewelleryId[];
 }
 
-export interface StudioState {
+export interface StudioState extends Outfit {
   /** null until the user has chosen a model on the picker screen */
   activeModelId: ModelId | null;
-  styles: Record<ModelId, ModelStyle>;
+  past: readonly Outfit[];
+  future: readonly Outfit[];
 }
 
 export type StudioAction =
   | { type: 'selectModel'; modelId: ModelId }
   | { type: 'changeModel' }
   | { type: 'selectGarment'; garmentId: GarmentId }
-  | { type: 'selectJewellery'; jewelleryId: JewelleryId }
-  | { type: 'resetActive' }
-  | { type: 'resetAll' };
+  | { type: 'toggleJewellery'; jewelleryId: JewelleryId }
+  | { type: 'removeAllJewellery' }
+  | { type: 'undo' }
+  | { type: 'redo' }
+  | { type: 'resetActive' };
 
-const defaultStyle = (): ModelStyle => ({ garmentId: DEFAULT_GARMENT_ID, jewelleryId: DEFAULT_JEWELLERY_ID });
-const allDefaults = () => Object.fromEntries(MODELS.map((m) => [m.id, defaultStyle()])) as Record<ModelId, ModelStyle>;
+const HISTORY_LIMIT = 50;
 
-export const initialStudioState = (): StudioState => ({ activeModelId: null, styles: allDefaults() });
+const defaultGarments = () =>
+  Object.fromEntries(MODELS.map((m) => [m.id, DEFAULT_GARMENT_ID])) as Record<ModelId, GarmentId>;
+
+export const initialStudioState = (): StudioState => ({
+  activeModelId: null, garments: defaultGarments(), worn: [], past: [], future: [],
+});
+
+/** Adds or removes one piece. Other categories are never touched. */
+export function toggle(worn: readonly JewelleryId[], id: JewelleryId): readonly JewelleryId[] {
+  if (worn.includes(id)) return worn.filter((w) => w !== id);
+  const item = jewelleryById(id);
+  if (!item) return worn;
+  const same = worn.filter((w) => jewelleryById(w)!.category === item.category);
+  // A full category swaps out its oldest piece.
+  const drop = new Set(same.slice(0, Math.max(0, same.length - categoryById(item.category).max + 1)));
+  return [...worn.filter((w) => !drop.has(w)), id];
+}
+
+function commit(state: StudioState, next: Outfit): StudioState {
+  const before: Outfit = { garments: state.garments, worn: state.worn };
+  return { ...state, ...next, past: [...state.past, before].slice(-HISTORY_LIMIT), future: [] };
+}
 
 export function studioReducer(state: StudioState, action: StudioAction): StudioState {
   const id = state.activeModelId;
@@ -35,17 +58,27 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
     case 'changeModel':
       return { ...state, activeModelId: null };
     case 'selectGarment':
+      if (!id || state.garments[id] === action.garmentId) return state;
+      return commit(state, { garments: { ...state.garments, [id]: action.garmentId }, worn: state.worn });
+    case 'toggleJewellery': {
       if (!id) return state;
-      {
-        const cur = state.styles[id];
-        const jewelleryId = hasLook(id, action.garmentId, cur.jewelleryId) ? cur.jewelleryId : DEFAULT_JEWELLERY_ID;
-        return { ...state, styles: { ...state.styles, [id]: { garmentId: action.garmentId, jewelleryId } } };
-      }
-    case 'selectJewellery':
-      return id ? { ...state, styles: { ...state.styles, [id]: { ...state.styles[id], jewelleryId: action.jewelleryId } } } : state;
+      const worn = toggle(state.worn, action.jewelleryId);
+      return worn === state.worn ? state : commit(state, { garments: state.garments, worn });
+    }
+    case 'removeAllJewellery':
+      return state.worn.length ? commit(state, { garments: state.garments, worn: [] }) : state;
     case 'resetActive':
-      return id ? { ...state, styles: { ...state.styles, [id]: defaultStyle() } } : state;
-    case 'resetAll':
-      return { ...state, styles: allDefaults() };
+      if (!id || (state.garments[id] === DEFAULT_GARMENT_ID && !state.worn.length)) return state;
+      return commit(state, { garments: { ...state.garments, [id]: DEFAULT_GARMENT_ID }, worn: [] });
+    case 'undo': {
+      const prev = state.past.at(-1);
+      if (!prev) return state;
+      return { ...state, ...prev, past: state.past.slice(0, -1), future: [{ garments: state.garments, worn: state.worn }, ...state.future] };
+    }
+    case 'redo': {
+      const [next, ...future] = state.future;
+      if (!next) return state;
+      return { ...state, ...next, past: [...state.past, { garments: state.garments, worn: state.worn }], future };
+    }
   }
 }

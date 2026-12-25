@@ -3,6 +3,7 @@
 import { useEffect, useReducer } from 'react';
 import { LOOK_ASSETS } from '../data/assetManifest';
 import { MODELS } from '../data/models';
+import { composeLook } from '../lib/composeLook';
 import { initialStudioState, studioReducer } from '../lib/studioState';
 import GarmentSelector from './GarmentSelector';
 import JewellerySelector from './JewellerySelector';
@@ -15,17 +16,17 @@ export default function StylingStudio() {
 
   useEffect(() => {
     if (!activeId) return;
-    for (const asset of LOOK_ASSETS.filter((a) => a.verified && a.modelId === activeId)) new Image().src = asset.path;
+    for (const asset of LOOK_ASSETS.filter((a) => a.modelId === activeId)) new Image().src = asset.path;
   }, [activeId]);
 
   if (!activeId) return <ModelPicker onSelect={(modelId) => dispatch({ type: 'selectModel', modelId })} />;
 
   const model = MODELS.find((m) => m.id === activeId)!;
-  const active = state.styles[activeId];
+  const garmentId = state.garments[activeId];
 
   return (
     <main className="studio">
-      <ModelPreview model={model} style={active} />
+      <ModelPreview model={model} look={composeLook(activeId, garmentId, state.worn)} />
       <aside className="panel">
         <div className="panel-head">
           <div>
@@ -36,14 +37,17 @@ export default function StylingStudio() {
         </div>
         <GarmentSelector
           modelId={activeId}
-          selectedId={active.garmentId}
-          onSelect={(garmentId) => dispatch({ type: 'selectGarment', garmentId })}
+          selectedId={garmentId}
+          onSelect={(id) => dispatch({ type: 'selectGarment', garmentId: id })}
         />
         <JewellerySelector
-          modelId={activeId}
-          garmentId={active.garmentId}
-          selectedId={active.jewelleryId}
-          onSelect={(jewelleryId) => dispatch({ type: 'selectJewellery', jewelleryId })}
+          worn={state.worn}
+          canUndo={state.past.length > 0}
+          canRedo={state.future.length > 0}
+          onToggle={(jewelleryId) => dispatch({ type: 'toggleJewellery', jewelleryId })}
+          onRemoveAll={() => dispatch({ type: 'removeAllJewellery' })}
+          onUndo={() => dispatch({ type: 'undo' })}
+          onRedo={() => dispatch({ type: 'redo' })}
         />
         <button type="button" className="link-btn reset" onClick={() => dispatch({ type: 'resetActive' })}>Reset look</button>
       </aside>

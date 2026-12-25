@@ -3,7 +3,7 @@
 import { garmentsFor } from '../data/assetManifest';
 import type { GarmentId } from '../data/garments';
 import type { ModelId } from '../data/models';
-import { resolveLook } from '../lib/resolveLook';
+import { lookPath } from '../data/assetManifest';
 
 interface GarmentSelectorProps {
   modelId: ModelId;
@@ -17,7 +17,7 @@ export default function GarmentSelector({ modelId, selectedId, onSelect }: Garme
       <h2>Outfit</h2>
       <div className="chip-grid">
         {garmentsFor(modelId).map((g) => {
-          const thumb = resolveLook(modelId, g.id, 'none');
+          const thumb = lookPath(modelId, g.id, 'none');
           return (
             <button
               key={g.id}
@@ -28,12 +28,8 @@ export default function GarmentSelector({ modelId, selectedId, onSelect }: Garme
               onClick={() => onSelect(g.id)}
             >
               <span className="thumb thumb-garment">
-                {thumb.verified ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={thumb.path} alt="" />
-                ) : (
-                  <span className="thumb-pending" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumb} alt="" />
               </span>
               <strong>{g.name}</strong>
               <small>{g.note}</small>

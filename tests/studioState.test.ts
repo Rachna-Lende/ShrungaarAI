@@ -1,63 +1,58 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MODELS } from '../src/data/models.ts';
-import { hasLook } from '../src/data/assetManifest.ts';
-import { initialStudioState, studioReducer } from '../src/lib/studioState.ts';
+import { initialStudioState, studioReducer, type StudioAction, type StudioState } from '../src/lib/studioState.ts';
 
-const first = MODELS[0].id;
-const second = MODELS[1].id;
-const start = () => studioReducer(initialStudioState(), { type: 'selectModel', modelId: first });
+const [first, second] = MODELS.map((m) => m.id);
+const run = (...actions: StudioAction[]): StudioState =>
+  actions.reduce(studioReducer, studioReducer(initialStudioState(), { type: 'selectModel', modelId: first }));
+const wear = (jewelleryId: string): StudioAction => ({ type: 'toggleJewellery', jewelleryId });
 
-test('starts with no model chosen and every model in white with no jewellery', () => {
-  const s = initialStudioState();
-  assert.equal(s.activeModelId, null);
-  for (const m of MODELS) assert.deepEqual(s.styles[m.id], { garmentId: 'white', jewelleryId: 'none' });
+test('pieces from different categories are worn together', () => {
+  const set = ['kundan-choker', 'emerald-rani-haar', 'jhumka', 'gold-bangles-left', 'gold-bangles-right', 'nath', 'maang-tikka'];
+  assert.deepEqual(run(...set.map(wear)).worn, set);
 });
 
-test('styling actions before a model is chosen change nothing', () => {
-  const s = initialStudioState();
-  assert.deepEqual(studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' }), s);
+test('tapping a worn piece removes only that piece', () => {
+  assert.deepEqual(run(wear('jhumka'), wear('nath'), wear('jhumka')).worn, ['nath']);
 });
 
-test('styling one model never changes another, and choices survive switching models', () => {
-  let s = start();
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
-  s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
-  assert.deepEqual(s.styles[second], { garmentId: 'white', jewelleryId: 'none' });
-  s = studioReducer(s, { type: 'changeModel' });
-  assert.equal(s.activeModelId, null);
-  s = studioReducer(s, { type: 'selectModel', modelId: second });
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles[first], { garmentId: 'green-lehenga', jewelleryId: 'kundan-choker' });
-  assert.deepEqual(s.styles[second], { garmentId: 'red-saree', jewelleryId: 'none' });
-});
-
-test('garment change keeps jewellery and jewellery change keeps garment', () => {
-  let s = start();
-  s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'emerald-rani-haar' });
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles[first], { garmentId: 'red-saree', jewelleryId: 'emerald-rani-haar' });
-});
-
-test('reset look only resets the active model', () => {
-  let s = start();
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
-  s = studioReducer(s, { type: 'selectModel', modelId: second });
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  s = studioReducer(s, { type: 'resetActive' });
-  assert.equal(s.styles[second].garmentId, 'white');
-  assert.equal(s.styles[first].garmentId, 'green-lehenga');
-});
-
-test('switching to a garment that lacks the chosen necklace falls back to no necklace', (ctx) => {
-  // Find any model where green-lehenga has a necklace look that red-saree lacks (data-driven: coverage grows over time).
-  const gap = MODELS.map((m) => m.id).find(
-    (id) => hasLook(id, 'green-lehenga', 'kundan-choker') && hasLook(id, 'red-saree', 'none') && !hasLook(id, 'red-saree', 'kundan-choker'),
+test('a full category swaps its oldest piece; layering categories take two', () => {
+  assert.deepEqual(run(wear('kundan-choker'), wear('thushi')).worn, ['thushi']);
+  assert.deepEqual(run(wear('gold-bangles-left'), wear('glass-bangles-left')).worn, ['gold-bangles-left', 'glass-bangles-left']);
+  assert.deepEqual(
+    run(wear('emerald-rani-haar'), wear('temple-haram'), wear('palakka-mala')).worn,
+    ['temple-haram', 'palakka-mala'],
   );
-  if (!gap) return ctx.skip('no model currently has that coverage gap');
-  let s = studioReducer(initialStudioState(), { type: 'selectModel', modelId: gap });
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'green-lehenga' });
-  s = studioReducer(s, { type: 'selectJewellery', jewelleryId: 'kundan-choker' });
-  s = studioReducer(s, { type: 'selectGarment', garmentId: 'red-saree' });
-  assert.deepEqual(s.styles[gap], { garmentId: 'red-saree', jewelleryId: 'none' });
+});
+
+test('jewellery stays on when the outfit or the model changes', () => {
+  const s = run(
+    wear('jhumka'),
+    { type: 'selectGarment', garmentId: 'red-saree' },
+    { type: 'changeModel' },
+    { type: 'selectModel', modelId: second },
+  );
+  assert.deepEqual(s.worn, ['jhumka']);
+  assert.equal(s.garments[first], 'red-saree');
+  assert.equal(s.garments[second], 'white');
+});
+
+test('remove all can be undone and redone', () => {
+  const removed = run(wear('jhumka'), wear('nath'), { type: 'removeAllJewellery' });
+  assert.deepEqual(removed.worn, []);
+  const undone = studioReducer(removed, { type: 'undo' });
+  assert.deepEqual(undone.worn, ['jhumka', 'nath']);
+  assert.deepEqual(studioReducer(undone, { type: 'redo' }).worn, []);
+});
+
+test('a new choice clears the redo history', () => {
+  const s = run(wear('jhumka'), { type: 'undo' }, wear('nath'));
+  assert.equal(s.future.length, 0);
+  assert.deepEqual(s.worn, ['nath']);
+});
+
+test('nothing changes before a model is chosen', () => {
+  const s = initialStudioState();
+  assert.deepEqual(studioReducer(s, wear('jhumka')), s);
 });
