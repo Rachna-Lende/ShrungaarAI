@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { GARMENTS } from '../src/data/garments.ts';
 import { JEWELLERY } from '../src/data/jewellery.ts';
 import { MODELS } from '../src/data/models.ts';
 import { combinationId, composeLook } from '../src/lib/composeLook.ts';
@@ -9,25 +10,24 @@ test('the combination id ignores the order pieces were chosen in', () => {
   assert.notEqual(combinationId('model-a', 'white', ['nath']), combinationId('model-b', 'white', ['nath']));
 });
 
-test('no jewellery, or one photographed necklace, uses the photograph alone', () => {
-  for (const worn of [[], ['kundan-choker']]) {
-    const look = composeLook('model-a', 'white', worn);
-    assert.equal(look.source, 'photo');
-    assert.equal(look.layers.length, 0);
+test('only the chosen pieces are shown, on every model and outfit', () => {
+  const sets = [['kundan-choker'], ['emerald-rani-haar', 'temple-haram', 'payal'], JEWELLERY.map((j) => j.id)];
+  for (const m of MODELS) {
+    for (const g of GARMENTS) {
+      assert.ok(composeLook(m.id, g.id, []).image.endsWith('-none.webp'));
+      for (const worn of sets) {
+        const look = composeLook(m.id, g.id, worn);
+        assert.ok(look.image.endsWith('-none.webp'), 'no necklace may be baked into the photograph');
+        assert.deepEqual([...new Set(look.layers.map((l) => l.jewelleryId))].sort(), [...worn].sort());
+      }
+    }
   }
 });
 
-test('every selected piece is either in the photograph or layered on it', () => {
-  const look = composeLook('model-a', 'white', ['kundan-choker', 'emerald-rani-haar', 'jhumka', 'nath']);
-  assert.equal(look.source, 'preview');
-  assert.ok(look.image.endsWith('model-a-white-emerald-rani-haar.webp'));
-  assert.deepEqual([...new Set(look.layers.map((l) => l.jewelleryId))].sort(), ['jhumka', 'kundan-choker', 'nath']);
-});
-
-test('anklets under a floor-length skirt are reported as hidden, not drawn', () => {
-  const look = composeLook('model-a', 'green-lehenga', ['payal']);
-  assert.deepEqual(look.hidden, ['payal']);
-  assert.equal(look.layers.length, 0);
+test('pieces sharing a wrist or neck do not sit on top of each other', () => {
+  const look = composeLook('model-a', 'white', ['gold-bangles-left', 'glass-bangles-left', 'kundan-bracelet', 'temple-haram', 'palakka-mala']);
+  const spots = look.layers.map((l) => `${l.left}|${l.top}|${l.originY}|${l.width}`);
+  assert.equal(new Set(spots).size, spots.length);
 });
 
 test('every piece lands inside the photograph on every model', () => {

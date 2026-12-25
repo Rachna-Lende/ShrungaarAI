@@ -28,12 +28,12 @@ export function buildPrompt(garmentId: GarmentId, worn: readonly JewelleryId[]):
   ].join(' ');
 }
 
-/** One job per model and outfit for the chosen set; exact photographs are not jobs. */
+/** One job per model and outfit for the chosen set; outfits without a photograph are left out. */
 export function planJobs(models: ModelId[], garments: GarmentId[], worn: JewelleryId[]): Job[] {
   if (!worn.length) return [];
   return models.flatMap((modelId) =>
     garments
-      .filter((g) => hasLook(modelId, g, 'none') && !(worn.length === 1 && hasLook(modelId, g, worn[0])))
+      .filter((g) => hasLook(modelId, g, 'none'))
       .map((garmentId) => ({ id: combinationId(modelId, garmentId, worn), modelId, garmentId, worn })),
   );
 }

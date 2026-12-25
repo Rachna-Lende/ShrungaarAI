@@ -4,7 +4,7 @@ Clean-slate rebuild. The previous application is archived on the `archive/*-pre-
 
 ## Jewellery layering and AI generation
 
-- Customers can wear many pieces at once. An exact photograph is used when one exists, then an approved AI image, and otherwise transparent artwork (`public/assets/layers/`) is layered on the photo and labelled as a preview.
+- Customers can wear many pieces at once. Only the chosen pieces are shown: an approved AI image of that exact set if one exists, and otherwise transparent artwork (`public/assets/layers/`) is layered on the photo and labelled as a preview.
 - `/admin` generates missing combinations with the OpenAI image API, for review before use. It is off until you set both values in `.env.local` (never commit them):
 
   ```

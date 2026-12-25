@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { jewelleryById } from '../data/jewellery';
 import type { ModelInfo } from '../data/models';
 import type { ComposedLook } from '../lib/composeLook';
 
@@ -43,9 +42,6 @@ export default function ModelPreview({ model, look }: { model: ModelInfo; look: 
       </div>
       {look.source === 'preview' && (
         <p className="notice">Preview: jewellery layered on the photo</p>
-      )}
-      {look.hidden.length > 0 && (
-        <p className="notice notice-hidden">Covered by this outfit: {look.hidden.map((id) => jewelleryById(id)!.name).join(', ')}</p>
       )}
     </section>
   );
