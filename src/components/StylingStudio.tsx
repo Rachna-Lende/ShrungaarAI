@@ -16,7 +16,7 @@ export default function StylingStudio() {
 
   useEffect(() => {
     if (!activeId) return;
-    for (const asset of LOOK_ASSETS.filter((a) => a.modelId === activeId)) new Image().src = asset.path;
+    for (const asset of LOOK_ASSETS.filter((a) => a.modelId === activeId && a.jewelleryId === 'none')) new Image().src = asset.path;
   }, [activeId]);
 
   if (!activeId) return <ModelPicker onSelect={(modelId) => dispatch({ type: 'selectModel', modelId })} />;
