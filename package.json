@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "validate": "node --experimental-strip-types scripts/validate-assets.mjs",
+    "thumbs": "node scripts/build-thumbs.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

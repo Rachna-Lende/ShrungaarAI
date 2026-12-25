@@ -1,50 +1,50 @@
 'use client';
 
+import { useState } from 'react';
 import { CATEGORIES, JEWELLERY, jewelleryById, type JewelleryId } from '../data/jewellery';
+import { matches } from '../lib/search';
 
 interface Props {
   worn: readonly JewelleryId[];
-  canUndo: boolean;
-  canRedo: boolean;
   onToggle: (id: JewelleryId) => void;
   onRemoveAll: () => void;
-  onUndo: () => void;
-  onRedo: () => void;
 }
 
-export default function JewellerySelector({ worn, canUndo, canRedo, onToggle, onRemoveAll, onUndo, onRedo }: Props) {
+export default function JewellerySelector({ worn, onToggle, onRemoveAll }: Props) {
+  const [query, setQuery] = useState('');
+
   return (
     <section aria-label="Jewellery">
-      <div className="toolbar">
-        <button type="button" className="link-btn" onClick={onUndo} disabled={!canUndo}>Undo</button>
-        <button type="button" className="link-btn" onClick={onRedo} disabled={!canRedo}>Redo</button>
-        <button type="button" className="link-btn" onClick={onRemoveAll} disabled={!worn.length}>Remove all jewellery</button>
-      </div>
-
       <h2>Currently wearing</h2>
       {worn.length ? (
-        <ul className="wearing">
-          {worn.map((id) => {
-            const j = jewelleryById(id)!;
-            return (
-              <li key={id}>
-                <button type="button" onClick={() => onToggle(id)} aria-label={`Remove ${j.name}${j.note.includes('wrist') ? `, ${j.note}` : ''}`}>
-                  {j.name}{j.note.includes('wrist') ? ` (${j.note.split(' ')[0]})` : ''} <span aria-hidden="true">×</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <ul className="wearing">
+            {worn.map((id) => {
+              const j = jewelleryById(id)!;
+              const side = j.category.startsWith('bangles') ? ` (${j.note.split(' ')[0].toLowerCase()})` : '';
+              return (
+                <li key={id}>
+                  <button type="button" onClick={() => onToggle(id)} aria-label={`Remove ${j.name}${side}`}>
+                    {j.name}{side} <span aria-hidden="true">×</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <button type="button" className="text-btn" onClick={onRemoveAll}>Remove all jewellery</button>
+        </>
       ) : (
         <p className="empty">No jewellery yet.</p>
       )}
 
       <h2>Jewellery</h2>
+      <input type="search" className="search" placeholder="Search: nath, temple, pearl…" aria-label="Search jewellery" value={query} onChange={(e) => setQuery(e.target.value)} />
       {CATEGORIES.map((c, index) => {
-        const items = JEWELLERY.filter((j) => j.category === c.id);
+        const items = JEWELLERY.filter((j) => j.category === c.id && matches(query, j.name, j.note, c.name));
+        if (!items.length) return null;
         const count = items.filter((j) => worn.includes(j.id)).length;
         return (
-          <details key={c.id} className="category" open={index < 2}>
+          <details key={`${c.id}-${query !== ''}`} className="category" open={query !== '' || index < 3}>
             <summary>
               {c.name}
               {count > 0 && <span className="count">{count}</span>}
@@ -53,8 +53,8 @@ export default function JewellerySelector({ worn, canUndo, canRedo, onToggle, on
               {items.map((j) => {
                 const on = worn.includes(j.id);
                 return (
-                  <button key={j.id} type="button" data-jewellery={j.id} aria-pressed={on} className={`chip jewel-chip${on ? ' is-worn' : ''}`} onClick={() => onToggle(j.id)}>
-                    <span className="thumb thumb-jewel">
+                  <button key={j.id} type="button" data-jewellery={j.id} aria-pressed={on} className={`card${on ? ' is-on' : ''}`} onClick={() => onToggle(j.id)}>
+                    <span className="card-art">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={j.art} alt="" loading="lazy" />
                     </span>

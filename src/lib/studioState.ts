@@ -23,7 +23,9 @@ export type StudioAction =
   | { type: 'removeAllJewellery' }
   | { type: 'undo' }
   | { type: 'redo' }
-  | { type: 'resetActive' };
+  | { type: 'resetActive' }
+  | { type: 'applyLook'; modelId: ModelId; garmentId: GarmentId; worn: readonly JewelleryId[] }
+  | { type: 'hydrate'; activeModelId: ModelId | null; garments: Partial<Record<ModelId, GarmentId>>; worn: readonly JewelleryId[] };
 
 const HISTORY_LIMIT = 50;
 
@@ -65,6 +67,13 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
       const worn = toggle(state.worn, action.jewelleryId);
       return worn === state.worn ? state : commit(state, { garments: state.garments, worn });
     }
+    case 'hydrate':
+      return { ...state, activeModelId: action.activeModelId, garments: { ...state.garments, ...action.garments }, worn: action.worn };
+    case 'applyLook':
+      return {
+        ...commit(state, { garments: { ...state.garments, [action.modelId]: action.garmentId }, worn: action.worn }),
+        activeModelId: action.modelId,
+      };
     case 'removeAllJewellery':
       return state.worn.length ? commit(state, { garments: state.garments, worn: [] }) : state;
     case 'resetActive':

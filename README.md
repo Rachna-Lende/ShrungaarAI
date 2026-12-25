@@ -2,6 +2,10 @@
 
 Clean-slate rebuild. The previous application is archived on the `archive/*-pre-rebuild-20261218` branches.
 
+## Adding looks
+
+After adding photographs: `node scripts/build-manifest.mjs`, `npm run thumbs`, `npm run validate`, `npm test`. If an outfit comes in a different colour on a model, record it in `src/data/garments.ts`.
+
 ## Jewellery layering and AI generation
 
 - Customers can wear many pieces at once. Only the chosen pieces are shown: an approved AI image of that exact set if one exists, and otherwise transparent artwork (`public/assets/layers/`) is layered on the photo and labelled as a preview.

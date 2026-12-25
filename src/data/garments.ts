@@ -9,22 +9,44 @@ export type GarmentId =
   | 'kerala-kasavu'
   | 'gujarati-ghagra';
 
+export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu';
+
 export interface GarmentInfo {
   id: GarmentId;
   name: string;
   note: string;
+  type: GarmentType;
+  region: string;
+  fabric: string;
+  colours: readonly string[];
+  /** Extra words people may search for, including Hindi transliterations. */
+  keywords: string;
 }
 
 export const GARMENTS: readonly GarmentInfo[] = [
-  { id: 'white', name: 'White Salwar Kameez', note: 'Reset' },
-  { id: 'green-lehenga', name: 'Emerald Green Lehenga', note: 'Silk & gold zari' },
-  { id: 'red-saree', name: 'Red Banarasi Saree', note: 'Uttar Pradesh' },
-  { id: 'kanjivaram-saree', name: 'Kanjivaram Silk Saree', note: 'Tamil Nadu' },
-  { id: 'assamese-mekhela', name: 'Mekhela Chador', note: 'Assam' },
-  { id: 'bengali-saree', name: 'Red-Border Tant Saree', note: 'West Bengal' },
-  { id: 'nauvari-saree', name: 'Nauvari Saree', note: 'Maharashtra' },
-  { id: 'kerala-kasavu', name: 'Kasavu Set-Mundu', note: 'Kerala' },
-  { id: 'gujarati-ghagra', name: 'Bandhani Ghagra Choli', note: 'Gujarat & Rajasthan' },
+  { id: 'white', name: 'White Salwar Kameez', note: 'Base look', type: 'Salwar suit', region: 'All India', fabric: 'Cotton', colours: ['White'], keywords: 'safed suti kurta' },
+  { id: 'green-lehenga', name: 'Emerald Green Lehenga', note: 'Silk & gold zari', type: 'Lehenga', region: 'All India', fabric: 'Silk', colours: ['Green', 'Gold'], keywords: 'hara ghagra zari' },
+  { id: 'red-saree', name: 'Red Banarasi Saree', note: 'Uttar Pradesh', type: 'Saree', region: 'Uttar Pradesh', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'lal banarsi sari bridal' },
+  { id: 'kanjivaram-saree', name: 'Kanjivaram Silk Saree', note: 'Tamil Nadu', type: 'Saree', region: 'Tamil Nadu', fabric: 'Silk', colours: ['Pink', 'Gold'], keywords: 'kanchipuram pattu sari' },
+  { id: 'assamese-mekhela', name: 'Mekhela Chador', note: 'Assam', type: 'Mekhela chador', region: 'Assam', fabric: 'Silk', colours: ['Cream', 'Red', 'Green'], keywords: 'assamese wedding dress' },
+  { id: 'bengali-saree', name: 'Bengali Tant Saree', note: 'West Bengal', type: 'Saree', region: 'West Bengal', fabric: 'Cotton', colours: ['Maroon', 'Green'], keywords: 'bangla tant sari' },
+  { id: 'nauvari-saree', name: 'Nauvari Saree', note: 'Maharashtra', type: 'Saree', region: 'Maharashtra', fabric: 'Silk', colours: ['Green', 'Orange'], keywords: 'maharashtrian kashta sari paithani border' },
+  { id: 'kerala-kasavu', name: 'Kasavu Set-Mundu', note: 'Kerala', type: 'Set-mundu', region: 'Kerala', fabric: 'Cotton', colours: ['White', 'Gold'], keywords: 'malayali onam' },
+  { id: 'gujarati-ghagra', name: 'Bandhani Ghagra Choli', note: 'Gujarat & Rajasthan', type: 'Lehenga', region: 'Gujarat & Rajasthan', fabric: 'Cotton', colours: ['Orange', 'Blue'], keywords: 'bandhej chaniya choli navratri mirror work' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
+
+// Some outfits were photographed in a different colour on each woman (models a to i, in order).
+const BY_MODEL: Partial<Record<GarmentId, readonly string[]>> = {
+  'kanjivaram-saree': ['Green', 'Pink', 'Purple', 'Blue', 'Maroon', 'Blue', 'Pink', 'Pink', 'Pink'],
+  'assamese-mekhela': ['Cream,Red', 'Gold,Red', 'Gold,Red', 'Green', 'White,Red', 'Maroon', 'Gold,Green', 'Blue', 'Cream,Red'],
+  'bengali-saree': ['White,Red', 'Yellow', 'Blue', 'White,Red', 'White,Red', 'Yellow,Red', 'Green,Maroon', 'White,Red', 'Pink,Red'],
+  'nauvari-saree': ['Purple', 'Blue', 'Purple', 'Yellow', 'Green', 'Green', 'Orange', 'Red', 'Green'],
+  'gujarati-ghagra': ['Red,Yellow', 'Pink,Green', 'Red,Green', 'Red,Yellow', 'Red,Yellow', 'Pink,Orange', 'Blue,Orange', 'Purple,Yellow', 'Green,Maroon'],
+};
+
+/** The colours of this outfit as this model wears it. */
+export function coloursFor(modelId: string, garment: GarmentInfo): readonly string[] {
+  return BY_MODEL[garment.id]?.['abcdefghi'.indexOf(modelId.slice(-1))]?.split(',') ?? garment.colours;
+}
