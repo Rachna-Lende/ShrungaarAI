@@ -8,7 +8,8 @@ export type GarmentId =
   | 'nauvari-saree'
   | 'kerala-kasavu'
   | 'gujarati-ghagra'
-  | 'gujarati-panetar';
+  | 'gujarati-panetar'
+  | 'rajasthani-poshak';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu';
 
@@ -35,6 +36,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'kerala-kasavu', name: 'Kasavu Set-Mundu', note: 'Kerala', type: 'Set-mundu', region: 'Kerala', fabric: 'Cotton', colours: ['White', 'Gold'], keywords: 'malayali onam' },
   { id: 'gujarati-ghagra', name: 'Bandhani Ghagra Choli', note: 'Gujarat & Rajasthan', type: 'Lehenga', region: 'Gujarat & Rajasthan', fabric: 'Cotton', colours: ['Orange', 'Blue'], keywords: 'bandhej chaniya choli navratri mirror work' },
   { id: 'gujarati-panetar', name: 'Panetar Bridal Saree', note: 'Gujarat', type: 'Saree', region: 'Gujarat', fabric: 'Silk', colours: ['White', 'Red'], keywords: 'panetar gujarati wedding dulhan bandhani seedha pallu sari' },
+  { id: 'rajasthani-poshak', name: 'Rajputi Bridal Poshak', note: 'Rajasthan', type: 'Lehenga', region: 'Rajasthan', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'poshak rajputi rajasthani wedding dulhan gota patti odhni bandhani' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';

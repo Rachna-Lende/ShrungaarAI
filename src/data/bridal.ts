@@ -17,7 +17,7 @@ const green = ['green-glass-bangles-left', 'green-glass-bangles-right'];
 export const BRIDAL_LOOKS: readonly BridalLook[] = [
   { id: 'maharashtrian', name: 'Maharashtrian bride', region: 'Maharashtra', garmentId: 'nauvari-saree', worn: ['mundavalya', 'thushi', 'kolhapuri-saaj', 'nath', 'jhumka', ...green, 'vaaki', 'jasmine-gajra'], missing: '' },
   { id: 'gujarati', name: 'Gujarati bride', region: 'Gujarat', garmentId: 'gujarati-panetar', worn: ['kundan-choker', 'matha-patti', 'nath', 'jhumka', ...bangles, 'gold-kamarband'], missing: 'Gharchola odhni' },
-  { id: 'rajasthani', name: 'Rajasthani bride', region: 'Rajasthan', garmentId: 'gujarati-ghagra', worn: ['rajasthani-aad', 'borla', 'hathphool', 'nath', 'jhumka', ...bangles, 'gold-bajuband', 'gold-kamarband'], missing: 'Poshak' },
+  { id: 'rajasthani', name: 'Rajasthani bride', region: 'Rajasthan', garmentId: 'rajasthani-poshak', worn: ['rajasthani-aad', 'borla', 'hathphool', 'nath', 'jhumka', ...bangles, 'gold-bajuband', 'gold-kamarband'], missing: '' },
   { id: 'north-indian', name: 'Banarasi bride', region: 'Uttar Pradesh', garmentId: 'red-saree', worn: ['kundan-choker', 'emerald-rani-haar', 'maang-tikka', 'nath', 'jhumka', ...glass, 'payal'], missing: 'Bridal dupatta' },
   { id: 'punjabi', name: 'Punjabi bride', region: 'Punjab', garmentId: 'green-lehenga', worn: ['kundan-choker', 'emerald-rani-haar', 'maang-tikka', 'nath', 'chandbali', 'chooda-left', 'chooda-right', 'kalire'], missing: 'Phulkari dupatta, juttis' },
   { id: 'bengali', name: 'Bengali bride', region: 'West Bengal', garmentId: 'red-saree', worn: ['bengali-chik', 'sitahar', 'mukut', 'nath', 'jhumka', 'shankha-pola-left', 'shankha-pola-right'], missing: 'Chandan designs, Bengali drape' },
