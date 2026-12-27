@@ -1,4 +1,6 @@
-// Turns flat product art into worn shapes. Run once after cut-sprites.mjs: node scripts/shape-layers.mjs
+// Turns flat product art into worn shapes. Run once after cut-sprites.mjs.
+// With no names it shapes the original pieces; pass bangle names to shape only those: node scripts/shape-layers.mjs chooda
+// Never run it twice on the same file: the curve would be applied again.
 import sharp from 'sharp';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -7,7 +9,11 @@ const load = async (file, transform = (s) => s) => transform(sharp(readFileSync(
 const save = async (file, data, w, h) => writeFileSync(new URL(file, dir), await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer());
 
 // Wrist pieces: curve downwards, round the ends and shade the sides so they wrap around the arm.
-for (const [file, height] of [['gold-bangles.png', 180], ['glass-bangles.png', 180], ['kundan-bracelet.png', 90]]) {
+const named = process.argv.slice(2);
+const wristArt = named.length
+  ? named.map((n) => [`${n}.png`, 200])
+  : [['gold-bangles.png', 180], ['glass-bangles.png', 180], ['kundan-bracelet.png', 90]];
+for (const [file, height] of wristArt) {
   const { data, info } = await load(file, (s) => s.resize(400, height, { fit: 'fill' }));
   const { width: w, height: h } = info, sag = Math.round(h * 0.28), out = Buffer.alloc(w * (h + sag) * 4);
   for (let x = 0; x < w; x++) {
@@ -23,6 +29,8 @@ for (const [file, height] of [['gold-bangles.png', 180], ['glass-bangles.png', 1
   }
   await save(file, out, w, h + sag);
 }
+
+if (named.length) process.exit(0);
 
 // Gajra: stand the garland on end and fade its top, as if it comes from behind the head.
 const turned = await sharp(readFileSync(new URL('jasmine-gajra.png', dir))).rotate(78, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
