@@ -56,7 +56,7 @@ export function composeLook(m: ModelId, g: GarmentId, worn: readonly JewelleryId
       const anchor = ANCHORS[m];
       const [x, y] = anchor.points[p.at];
       // Pieces sharing a wrist sit one above another up the forearm.
-      const stack = p.at === 'wristLeft' ? onLeftWrist++ : p.at === 'wristRight' ? onRightWrist++ : -1;
+      const stack = p.hang ? -1 : p.at === 'wristLeft' ? onLeftWrist++ : p.at === 'wristRight' ? onRightWrist++ : -1;
       const wrist = stack < 0 ? undefined : anchor.wrists![p.at as 'wristLeft' | 'wristRight'];
       // The gajra is pinned at the back: it falls from behind her right ear towards the shoulder.
       const behind = item.category === 'gajra';

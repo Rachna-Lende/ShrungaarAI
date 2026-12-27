@@ -6,7 +6,7 @@ export type AnchorPoint =
 export type CategoryId =
   | 'short-necklace' | 'long-necklace' | 'earrings' | 'nose' | 'maang-tikka' | 'matha-patti'
   | 'bangles-left' | 'bangles-right' | 'bracelet' | 'ring' | 'kamarband' | 'anklet'
-  | 'hair-ornament' | 'gajra' | 'bajuband';
+  | 'hair-ornament' | 'gajra' | 'bajuband' | 'kalire';
 
 export interface Category {
   id: CategoryId;
@@ -24,6 +24,7 @@ export const CATEGORIES: readonly Category[] = [
   { id: 'matha-patti', name: 'Matha Patti', max: 1 },
   { id: 'bangles-left', name: 'Left-hand bangles', max: 2 },
   { id: 'bangles-right', name: 'Right-hand bangles', max: 2 },
+  { id: 'kalire', name: 'Kalire', max: 1 },
   { id: 'bracelet', name: 'Bracelets', max: 1 },
   { id: 'ring', name: 'Finger rings', max: 1 },
   { id: 'kamarband', name: 'Kamarband', max: 1 },
@@ -40,6 +41,8 @@ export interface Placement {
   /** Which point of the art sits on the anchor (0 = top, 0.5 = middle). */
   originY: number;
   mirror: boolean;
+  /** Dangles from the wrist instead of circling it: sized by the face, and never stacked. */
+  hang?: boolean;
 }
 
 export interface JewelleryInfo {
@@ -57,6 +60,8 @@ const item = (
 ): JewelleryInfo => ({ id, category, name, note, placements, art: `/assets/layers/${art}.png` });
 
 const at = (point: AnchorPoint, width: number, originY = 0, mirror = false): Placement => ({ at: point, width, originY, mirror });
+
+const hang = (point: AnchorPoint, width: number, originY = 0, mirror = false): Placement => ({ ...at(point, width, originY, mirror), hang: true });
 
 export const JEWELLERY: readonly JewelleryInfo[] = [
   item('kundan-choker', 'short-necklace', 'Gold Kundan Choker', 'Polki & pearls', [at('neck', 0.82, 0.35)]),
@@ -78,6 +83,7 @@ export const JEWELLERY: readonly JewelleryInfo[] = [
   item('maang-tikka', 'maang-tikka', 'Kundan Maang Tikka', 'Centre parting', [at('hairline', 0.2, 0.55)]),
   item('borla', 'maang-tikka', 'Borla', 'Rajasthani round tikka', [at('hairline', 0.22, 0.6)]),
   item('mundavalya', 'matha-patti', 'Mundavalya', 'Maharashtrian pearl strings', [at('forehead', 1.02, 0.06)]),
+  item('nethi-chutti', 'maang-tikka', 'Nethi Chutti', 'South Indian ruby pendant', [at('hairline', 0.19, 0.62)]),
   item('matha-patti', 'matha-patti', 'Matha Patti', 'Forehead chains', [at('forehead', 0.98, 0.45)]),
   item('gold-bangles-left', 'bangles-left', 'Gold Bangles', 'Left wrist', [at('wristLeft', 1.14, 0.5)], 'gold-bangles'),
   item('glass-bangles-left', 'bangles-left', 'Red Glass Bangles', 'Left wrist', [at('wristLeft', 1.14, 0.5)], 'glass-bangles'),
@@ -89,13 +95,18 @@ export const JEWELLERY: readonly JewelleryInfo[] = [
   item('chooda-right', 'bangles-right', 'Bridal Chooda', 'Right wrist', [at('wristRight', 1.14, 0.5, true)], 'chooda'),
   item('shankha-pola-left', 'bangles-left', 'Shankha Pola', 'Left wrist', [at('wristLeft', 1.14, 0.5)], 'shankha-pola'),
   item('shankha-pola-right', 'bangles-right', 'Shankha Pola', 'Right wrist', [at('wristRight', 1.14, 0.5, true)], 'shankha-pola'),
+  item('kalire', 'kalire', 'Kalire', 'Punjabi, both wrists', [hang('wristLeft', 0.34, 0.02), hang('wristRight', 0.34, 0.02, true)], 'kalira'),
+  item('hathphool', 'bracelet', 'Hathphool', 'Left hand', [hang('wristLeft', 0.42, 0.08)]),
   item('kundan-bracelet', 'bracelet', 'Kundan Bracelet', 'Left wrist', [at('wristLeft', 1.1, 0.5)]),
   item('gold-ring', 'ring', 'Kundan Ring', 'Left hand', [at('fingerLeft', 0.13, 0.5)]),
   item('gold-kamarband', 'kamarband', 'Gold Kamarband', 'Waist chain', [at('waist', 1.9, 0.2)]),
   item('vaddanam', 'kamarband', 'Vaddanam', 'South Indian temple belt', [at('waist', 1.9, 0.3)]),
   item('payal', 'anklet', 'Payal', 'Silver anklets', [at('ankleLeft', 0.38, 0.4), at('ankleRight', 0.38, 0.4, true)]),
   item('hair-pin', 'hair-ornament', 'Gold Hair Flower', 'Side ornament', [at('hairSide', 0.34, 0.5)]),
+  item('mukut', 'hair-ornament', 'Mukut', 'Bengali bridal crown', [at('hairline', 0.98, 0.82)]),
+  item('passa', 'hair-ornament', 'Passa (Jhoomar)', 'Side head ornament', [at('earLeft', 0.3, 1.95)]),
   item('jasmine-gajra', 'gajra', 'Jasmine Gajra', 'Fresh mogra', [at('earRight', 0.34, 0)]),
+  item('vaaki', 'bajuband', 'Vaaki', 'Maharashtra armlet', [at('armRight', 0.46, 0.45)]),
   item('gold-bajuband', 'bajuband', 'Gold Bajuband', 'Upper arm', [at('armRight', 0.42, 0.5)]),
 ];
 
