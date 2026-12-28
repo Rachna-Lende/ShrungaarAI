@@ -38,7 +38,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'gujarati-ghagra', name: 'Bandhani Ghagra Choli', note: 'Gujarat & Rajasthan', type: 'Lehenga', region: 'Gujarat & Rajasthan', fabric: 'Cotton', colours: ['Orange', 'Blue'], keywords: 'bandhej chaniya choli navratri mirror work' },
   { id: 'gujarati-panetar', name: 'Panetar Bridal Saree', note: 'Gujarat', type: 'Saree', region: 'Gujarat', fabric: 'Silk', colours: ['White', 'Red'], keywords: 'panetar gujarati wedding dulhan bandhani seedha pallu sari' },
   { id: 'rajasthani-poshak', name: 'Rajputi Bridal Poshak', note: 'Rajasthan', type: 'Lehenga', region: 'Rajasthan', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'poshak rajputi rajasthani wedding dulhan gota patti odhni bandhani' },
-  { id: 'punjabi-phulkari', name: 'Phulkari Bridal Lehenga', note: 'Punjab', type: 'Lehenga', region: 'Punjab', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'phulkari punjabi wedding dulhan dupatta chunni embroidery' },
+  { id: 'punjabi-phulkari', name: 'Phulkari Bridal Lehenga', note: 'Punjab', type: 'Lehenga', region: 'Punjab', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'phulkari punjabi wedding dulhan dupatta chunni embroidery jutti juttis footwear' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
