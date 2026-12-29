@@ -10,6 +10,7 @@ export default function SiteHeader() {
         <Link href="/stylist">Stylist</Link>
         <Link href="/planner">Planner</Link>
         <Link href="/studio">Start styling</Link>
+        <Link href="/hi" lang="hi">हिन्दी</Link>
       </nav>
       <ThemeToggle />
     </header>
