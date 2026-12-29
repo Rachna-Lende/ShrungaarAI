@@ -65,6 +65,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Sambalpuri sari', 'Sambalpuri_sari')],
   },
   {
+    slug: 'karnataka', name: 'Karnataka', lookId: 'kannada', textile: 'Ilkal sari',
+    about: 'The Ilkal sari takes its name from the town of Ilkal in Bagalkot district. The body and pallu warps are joined with a series of loops, a technique called tope teni, and the border is usually red or maroon.',
+    sources: [wiki('Ilkal sari', 'Ilkal_sari')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],

@@ -14,7 +14,8 @@ export type GarmentId =
   | 'christian-saree'
   | 'muslim-gharara'
   | 'sikh-suit'
-  | 'sambalpuri-saree';
+  | 'sambalpuri-saree'
+  | 'ilkal-saree';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu' | 'Gharara';
 
@@ -47,6 +48,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'muslim-gharara', name: 'Bridal Gharara', note: 'Muslim bridal tradition', type: 'Gharara', region: 'All India', fabric: 'Silk', colours: ['Maroon', 'Red', 'Gold'], keywords: 'muslim nikah dulhan gharara zardozi dupatta awadhi hyderabadi' },
   { id: 'sikh-suit', name: 'Anand Karaj Bridal Suit', note: 'Sikh wedding', type: 'Salwar suit', region: 'Punjab', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'sikh anand karaj gurdwara punjabi dulhan salwar kameez suit dupatta zardozi' },
   { id: 'sambalpuri-saree', name: 'Sambalpuri Bridal Saree', note: 'Odisha', type: 'Saree', region: 'Odisha', fabric: 'Silk', colours: ['Red', 'Cream'], keywords: 'sambalpuri odia odisha ikat bandha wedding dulhan sari shankha chakra phula' },
+  { id: 'ilkal-saree', name: 'Ilkal Bridal Saree', note: 'Karnataka', type: 'Saree', region: 'Karnataka', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'ilkal ilkal seere karnataka kannada wedding dulhan sari tope teni bagalkot' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
