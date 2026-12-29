@@ -10,7 +10,8 @@ export type GarmentId =
   | 'gujarati-ghagra'
   | 'gujarati-panetar'
   | 'rajasthani-poshak'
-  | 'punjabi-phulkari';
+  | 'punjabi-phulkari'
+  | 'christian-saree';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu';
 
@@ -39,6 +40,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'gujarati-panetar', name: 'Panetar Bridal Saree', note: 'Gujarat', type: 'Saree', region: 'Gujarat', fabric: 'Silk', colours: ['White', 'Red'], keywords: 'panetar gujarati wedding dulhan bandhani seedha pallu sari' },
   { id: 'rajasthani-poshak', name: 'Rajputi Bridal Poshak', note: 'Rajasthan', type: 'Lehenga', region: 'Rajasthan', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'poshak rajputi rajasthani wedding dulhan gota patti odhni bandhani' },
   { id: 'punjabi-phulkari', name: 'Phulkari Bridal Lehenga', note: 'Punjab', type: 'Lehenga', region: 'Punjab', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'phulkari punjabi wedding dulhan dupatta chunni embroidery jutti juttis footwear' },
+  { id: 'christian-saree', name: 'Christian Bridal Saree & Veil', note: 'Indian Christian wedding', type: 'Saree', region: 'All India', fabric: 'Silk', colours: ['White', 'Gold'], keywords: 'christian church wedding ivory veil lace white saree dulhan goa kerala' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
