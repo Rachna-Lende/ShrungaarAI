@@ -5,6 +5,8 @@ const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], v
 const sans = Inter({ subsets: ['latin'], variable: '--sans' });
 
 export const metadata = {
+  metadataBase: new URL('https://shrungaar-ai.vercel.app'),
+  openGraph: { siteName: 'Shrungaar AI', type: 'website', images: ['/assets/thumbs/model-f-punjabi-phulkari.webp'] },
   title: 'Shrungaar AI — Virtual Indian Fashion Studio',
   description: 'Try Indian outfits and jewellery on diverse models. Every shade. Every tradition. Every kind of beautiful.',
 };

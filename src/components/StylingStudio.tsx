@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { MODELS } from '../data/models';
 import { composeLook } from '../lib/composeLook';
@@ -66,7 +67,7 @@ export default function StylingStudio() {
   return (
     <div className="app">
       <header className="app-head">
-        <span className="brand">Shrungaar AI</span>
+        <Link href="/" className="brand">Shrungaar AI</Link>
         <span className="tagline">Every shade. Every tradition. Every kind of beautiful.</span>
         <ThemeToggle />
       </header>
