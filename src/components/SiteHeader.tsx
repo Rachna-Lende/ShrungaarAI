@@ -7,6 +7,8 @@ export default function SiteHeader() {
       <Link href="/" className="brand">Shrungaar AI</Link>
       <nav aria-label="Main">
         <Link href="/heritage">Bridal heritage</Link>
+        <Link href="/stylist">Stylist</Link>
+        <Link href="/planner">Planner</Link>
         <Link href="/studio">Start styling</Link>
       </nav>
       <ThemeToggle />

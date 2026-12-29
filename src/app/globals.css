@@ -175,3 +175,13 @@ a { color: var(--burgundy); }
 .picker-filters select { padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
 @media (max-width: 720px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-preview { max-width: 320px; margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ── Stylist and planner ── */
+.quiz { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-items: end; margin: 16px 0; }
+.quiz label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+.quiz label.check { flex-direction: row; align-items: center; gap: 8px; }
+.quiz select, .quiz input[type='date'], .looks select { width: 100%; min-width: 0; padding: 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
+.looks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.looks .stage { margin-top: 8px; border-radius: 6px; overflow: hidden; background: var(--photo); }
+.looks h2 { margin: 10px 0 4px; font-size: 22px; }
+.looks .btn { padding: 8px 14px; font-size: 14px; cursor: pointer; }

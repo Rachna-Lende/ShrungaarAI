@@ -38,6 +38,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
           <HeroPreview name="Kavya" looks={HERO} />
         </section>
         <section>
+          <h2>Not sure where to start?</h2>
+          <p><Link href="/stylist">Let the stylist suggest three complete looks</Link>, or <Link href="/planner">plan an outfit for every wedding occasion</Link>.</p>
+        </section>
+        <section>
           <h2>Start from a tradition</h2>
           <ul className="region-links">
             {REGIONS.map((r) => (
