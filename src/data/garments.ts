@@ -12,7 +12,8 @@ export type GarmentId =
   | 'rajasthani-poshak'
   | 'punjabi-phulkari'
   | 'christian-saree'
-  | 'muslim-gharara';
+  | 'muslim-gharara'
+  | 'sikh-suit';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu' | 'Gharara';
 
@@ -43,6 +44,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'punjabi-phulkari', name: 'Phulkari Bridal Lehenga', note: 'Punjab', type: 'Lehenga', region: 'Punjab', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'phulkari punjabi wedding dulhan dupatta chunni embroidery jutti juttis footwear' },
   { id: 'christian-saree', name: 'Christian Bridal Saree & Veil', note: 'Indian Christian wedding', type: 'Saree', region: 'All India', fabric: 'Silk', colours: ['White', 'Gold'], keywords: 'christian church wedding ivory veil lace white saree dulhan goa kerala' },
   { id: 'muslim-gharara', name: 'Bridal Gharara', note: 'Muslim bridal tradition', type: 'Gharara', region: 'All India', fabric: 'Silk', colours: ['Maroon', 'Red', 'Gold'], keywords: 'muslim nikah dulhan gharara zardozi dupatta awadhi hyderabadi' },
+  { id: 'sikh-suit', name: 'Anand Karaj Bridal Suit', note: 'Sikh wedding', type: 'Salwar suit', region: 'Punjab', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'sikh anand karaj gurdwara punjabi dulhan salwar kameez suit dupatta zardozi' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
