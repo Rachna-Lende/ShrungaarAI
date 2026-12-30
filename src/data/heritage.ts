@@ -70,6 +70,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Ilkal sari', 'Ilkal_sari')],
   },
   {
+    slug: 'telangana', name: 'Telangana', lookId: 'telangana', textile: 'Pochampally ikat',
+    about: 'The Pochampally sari is an ikat sari made in Bhoodan Pochampally in Yadadri Bhuvanagiri district, known for traditional geometric patterns. This catalogue styles it as a bridal look.',
+    sources: [wiki('Pochampally sari', 'Pochampally_Saree')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],
