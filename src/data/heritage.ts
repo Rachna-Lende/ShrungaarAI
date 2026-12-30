@@ -80,6 +80,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Goan Catholics', 'Goan_Catholics')],
   },
   {
+    slug: 'jammu-and-kashmir', name: 'Jammu and Kashmir', lookId: 'kashmiri', textile: 'Pheran with tilla embroidery',
+    about: 'The pheran is a traditional Kashmiri outfit. Tilla, gold or silver threadwork, is popular on festive and bridal pherans. This look is inspired by that embroidery; Kashmiri communities have their own wedding dress and headgear, which are not shown.',
+    sources: [wiki('Pheran', 'Pheran')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],
