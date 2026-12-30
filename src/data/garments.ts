@@ -16,7 +16,8 @@ export type GarmentId =
   | 'sikh-suit'
   | 'sambalpuri-saree'
   | 'ilkal-saree'
-  | 'pochampally-saree';
+  | 'pochampally-saree'
+  | 'saddo-saree';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu' | 'Gharara';
 
@@ -51,6 +52,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'sambalpuri-saree', name: 'Sambalpuri Bridal Saree', note: 'Odisha', type: 'Saree', region: 'Odisha', fabric: 'Silk', colours: ['Red', 'Cream'], keywords: 'sambalpuri odia odisha ikat bandha wedding dulhan sari shankha chakra phula' },
   { id: 'ilkal-saree', name: 'Ilkal Bridal Saree', note: 'Karnataka', type: 'Saree', region: 'Karnataka', fabric: 'Silk', colours: ['Green', 'Red'], keywords: 'ilkal ilkal seere karnataka kannada wedding dulhan sari tope teni bagalkot' },
   { id: 'pochampally-saree', name: 'Pochampally Bridal Saree', note: 'Telangana', type: 'Saree', region: 'Telangana', fabric: 'Silk', colours: ['Gold', 'Red'], keywords: 'pochampally pochampalli ikat telangana telugu wedding dulhan sari' },
+  { id: 'saddo-saree', name: 'Goan Bridal Saddo Saree', note: 'Goa', type: 'Saree', region: 'Goa', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'saddo goa goan catholic konkani wedding red dulhan sari' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';

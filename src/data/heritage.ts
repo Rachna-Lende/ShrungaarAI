@@ -75,6 +75,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Pochampally sari', 'Pochampally_Saree')],
   },
   {
+    slug: 'goa', name: 'Goa', lookId: 'goan', textile: 'Red saddo sari',
+    about: 'In the early period of Portuguese rule, Goan Catholic women married in a white sari and later changed at home into a red dress or sari known as the saddo. This look is inspired by that red sari; many Goan brides today and in other communities dress differently.',
+    sources: [wiki('Goan Catholics', 'Goan_Catholics')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],
