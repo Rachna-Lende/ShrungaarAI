@@ -1,1 +1,1 @@
-export const SITE_URL = 'https://shrungaar-ai.vercel.app';
+export const SITE_URL = 'https://shrungaarai.in';

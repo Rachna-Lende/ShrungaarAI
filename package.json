@@ -11,6 +11,7 @@
     "thumbs": "node scripts/build-thumbs.mjs"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.3",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
