@@ -95,6 +95,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Meitei marriage', 'Meitei_marriage')],
   },
   {
+    slug: 'himachal-pradesh', name: 'Himachal Pradesh', lookId: 'gaddi', textile: 'Luanchari',
+    about: 'The luanchari is a traditional one-piece garment of the Gaddi community: a choli stitched to a very full skirt. The source does not describe it as bridal wear; this bridal styling is ours, and other Himachali communities dress differently.',
+    sources: [wiki('Ghagra choli', 'Ghagra_choli')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],

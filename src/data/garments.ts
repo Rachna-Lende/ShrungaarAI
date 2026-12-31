@@ -20,7 +20,8 @@ export type GarmentId =
   | 'saddo-saree'
   | 'tilla-pheran'
   | 'dharmavaram-saree'
-  | 'potloi';
+  | 'potloi'
+  | 'luanchari';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu' | 'Gharara';
 
@@ -59,6 +60,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'tilla-pheran', name: 'Kashmiri Bridal Pheran', note: 'Jammu and Kashmir', type: 'Salwar suit', region: 'Jammu and Kashmir', fabric: 'Velvet', colours: ['Maroon', 'Gold'], keywords: 'pheran phiran tilla kashmiri kashmir wedding dulhan' },
   { id: 'dharmavaram-saree', name: 'Dharmavaram Silk Saree', note: 'Andhra Pradesh', type: 'Saree', region: 'Andhra Pradesh', fabric: 'Silk', colours: ['Purple', 'Gold'], keywords: 'dharmavaram pattu andhra telugu pelli wedding' },
   { id: 'potloi', name: 'Manipuri Potloi', note: 'Manipur', type: 'Lehenga', region: 'Manipur', fabric: 'Silk', colours: ['Red', 'Green', 'Gold'], keywords: 'potloi meitei manipuri luhongba wedding' },
+  { id: 'luanchari', name: 'Gaddi Luanchari', note: 'Himachal Pradesh', type: 'Lehenga', region: 'Himachal Pradesh', fabric: 'Cotton', colours: ['Red', 'Black'], keywords: 'luanchari gaddi himachali himachal pahari wedding' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';
