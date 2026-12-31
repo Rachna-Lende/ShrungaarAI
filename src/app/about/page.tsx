@@ -19,8 +19,8 @@ export default function Page() {
         <p>{"With love and blessings,"}</p>
         <p><strong>Rachna Lende</strong><br />Founder</p>
         <h2>Help and payments</h2>
-        <p>{"Shrungaar AI is free today and takes no payments. If you ever see a charge in our name, or need any help, write to support@shrungaarai.in. Please do not send card numbers, PINs or OTPs."}</p>
-        <p><a href="mailto:support@shrungaarai.in">support@shrungaarai.in</a></p>
+        <p>{"Shrungaar AI is free today and takes no payments. If you ever see a charge in our name, or need any help, write to rachna.lende@gmail.com. Please do not send card numbers, PINs or OTPs."}</p>
+        <p><a href="mailto:rachna.lende@gmail.com">rachna.lende@gmail.com</a></p>
       </main>
     </>
   );
