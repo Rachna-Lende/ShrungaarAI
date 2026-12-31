@@ -85,6 +85,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Pheran', 'Pheran')],
   },
   {
+    slug: 'andhra-pradesh', name: 'Andhra Pradesh', lookId: 'andhra', textile: 'Dharmavaram silk',
+    about: 'Dharmavaram silk sarees are handwoven with mulberry silk and zari in Dharmavaram, Andhra Pradesh, and are a registered geographical indication. The source describes the weave; the bridal styling here is ours.',
+    sources: [wiki('Dharmavaram silk sari', 'Dharmavaram_silk_sari')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],

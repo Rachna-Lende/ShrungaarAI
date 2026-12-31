@@ -18,7 +18,8 @@ export type GarmentId =
   | 'ilkal-saree'
   | 'pochampally-saree'
   | 'saddo-saree'
-  | 'tilla-pheran';
+  | 'tilla-pheran'
+  | 'dharmavaram-saree';
 
 export type GarmentType = 'Salwar suit' | 'Saree' | 'Lehenga' | 'Mekhela chador' | 'Set-mundu' | 'Gharara';
 
@@ -55,6 +56,7 @@ export const GARMENTS: readonly GarmentInfo[] = [
   { id: 'pochampally-saree', name: 'Pochampally Bridal Saree', note: 'Telangana', type: 'Saree', region: 'Telangana', fabric: 'Silk', colours: ['Gold', 'Red'], keywords: 'pochampally pochampalli ikat telangana telugu wedding dulhan sari' },
   { id: 'saddo-saree', name: 'Goan Bridal Saddo Saree', note: 'Goa', type: 'Saree', region: 'Goa', fabric: 'Silk', colours: ['Red', 'Gold'], keywords: 'saddo goa goan catholic konkani wedding red dulhan sari' },
   { id: 'tilla-pheran', name: 'Kashmiri Bridal Pheran', note: 'Jammu and Kashmir', type: 'Salwar suit', region: 'Jammu and Kashmir', fabric: 'Velvet', colours: ['Maroon', 'Gold'], keywords: 'pheran phiran tilla kashmiri kashmir wedding dulhan' },
+  { id: 'dharmavaram-saree', name: 'Dharmavaram Silk Saree', note: 'Andhra Pradesh', type: 'Saree', region: 'Andhra Pradesh', fabric: 'Silk', colours: ['Purple', 'Gold'], keywords: 'dharmavaram pattu andhra telugu pelli wedding' },
 ];
 
 export const DEFAULT_GARMENT_ID: GarmentId = 'white';

@@ -32,5 +32,6 @@ export const BRIDAL_LOOKS: readonly BridalLook[] = [
   { id: 'telangana', name: 'Telangana bride', region: 'Telangana', garmentId: 'pochampally-saree', worn: ['kundan-choker', 'temple-haram', 'maang-tikka', 'nath', 'jhumka', ...bangles], missing: 'Regional jewellery and drape' },
   { id: 'goan', name: 'Goan bride', region: 'Goa', garmentId: 'saddo-saree', worn: ['jhumka', 'kundan-choker', ...bangles], missing: 'Cordao wedding necklace, chuddo glass bangles' },
   { id: 'kashmiri', name: 'Kashmiri bride', region: 'Jammu and Kashmir', garmentId: 'tilla-pheran', worn: ['kundan-choker', 'maang-tikka', 'jhumka', ...bangles], missing: 'Dejhoor, traditional headgear; community variations' },
+  { id: 'andhra', name: 'Andhra bride', region: 'Andhra Pradesh', garmentId: 'dharmavaram-saree', worn: ['kundan-choker', 'temple-haram', 'maang-tikka', 'nath', 'jhumka', ...bangles], missing: 'Regional jewellery and drape' },
   { id: 'fusion', name: 'Contemporary lehenga', region: 'Fusion', garmentId: 'green-lehenga', worn: ['emerald-rani-haar', 'maang-tikka', 'jhumka', 'kundan-bracelet'], missing: '' },
 ];
