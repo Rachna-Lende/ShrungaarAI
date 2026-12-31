@@ -90,6 +90,11 @@ export const REGIONS: readonly Region[] = [
     sources: [wiki('Dharmavaram silk sari', 'Dharmavaram_silk_sari')],
   },
   {
+    slug: 'manipur', name: 'Manipur', lookId: 'meitei', textile: 'Potloi',
+    about: 'A bride from a Hindu Meitei family wears the potloi, a round embroidered skirt. A bride following the traditional Meitei religion (Sanamahism) wears a striped phanek mayek naiba instead, which is not shown here.',
+    sources: [wiki('Meitei marriage', 'Meitei_marriage')],
+  },
+  {
     slug: 'assam', name: 'Assam', lookId: 'assamese', textile: 'Mekhela sador',
     about: 'The mekhela sador is a two-piece garment worn by women in Assam, generally of Assam silk such as muga, eri or pat. Assamese jewellery is traditionally made of gold, or gold-plated silver, often with gemstones or enamel.',
     sources: [wiki('Mekhela sador', 'Mekhela_sador'), wiki('Assamese jewellery', 'Assamese_jewellery')],
