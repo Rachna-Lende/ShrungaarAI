@@ -30,12 +30,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
             <h1>Your Wedding. Your Heritage. Your Shrungaar.</h1>
             <p>Explore Indian bridal fashion, discover looks that celebrate your individuality, and put together your wedding ensemble.</p>
             <p className="cta">
-              <Link className="btn" href="/studio">Start Styling — Free</Link>
+              <Link className="btn btn-hero" href="/studio">Open the Studio — Free <span aria-hidden="true">→</span></Link>
               <Link className="btn btn-quiet" href="/heritage">Explore Bridal Traditions</Link>
             </p>
             <p className="fine">Nine women of different shades, heights and body shapes. All photographs are AI-generated previews, not a guarantee of how a garment will fit or look. <Link href="/guides/winter-wedding-guest-outfit-ideas">Wedding guest guide</Link> · <Link href="/about">About</Link> · <Link href="/privacy">Privacy</Link></p>
           </div>
-          <HeroPreview name="Kavya" looks={HERO} />
+          <div className="hero-side">
+            <HeroPreview name="Kavya" looks={HERO} />
+            <Link className="btn btn-hero btn-block" href="/studio">Try outfits in the Studio <span aria-hidden="true">→</span></Link>
+          </div>
         </section>
         <section>
           <h2>Not sure where to start?</h2>
